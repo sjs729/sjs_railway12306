@@ -1,0 +1,39 @@
+# 忽略规则
+# 项目：铁路12306 移动端网站模仿
+# 作者：申家硕　学号：24001011009　班级：计算机24010
+# 创建：2026-10-08　修改：2026-12-03
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+
+# 依赖与构建产物（本项目建设不使用第三方依赖，留作规范）
+node_modules/
+dist/
+*.log
+
+# 测试中间产物（最终测试截图保留在 screenshots/ 目录并纳入版本管理）
+test-output/
+*.tmp
+
+# Python 虚拟环境（本地依赖，不提交）
+venv/
+.venv/
+.venv-win/
+__pycache__/
+*.py[cod]
+
+# 大模型密钥：绝不提交
+.sjs_llm_key
+.env
+*.env
+
+# 本地数据库导出（体积大，按需单独提交）
+*.sql.bak
