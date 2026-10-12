@@ -1,0 +1,106 @@
+/* ==========================================================================
+   pages/news-detail.css —— 公告资讯详情页专属样式
+   项目：铁路12306 移动端模仿
+   作者：申家硕　学号：24001011009　班级：计算机24010
+   创建：2026-10-08　修改：2026-12-03
+   ========================================================================== */
+
+.sjs_news_main {
+  padding: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 正文
+   -------------------------------------------------------------------------- */
+.sjs_news_article {
+  margin-bottom: 10px;
+  padding: 18px 16px 22px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+}
+
+.sjs_news_title {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--sjs-color-text);
+}
+
+.sjs_news_meta {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_news_cover {
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  border-radius: 10px;
+  background-color: var(--sjs-color-bg);
+}
+
+.sjs_news_content {
+  margin-top: 18px;
+}
+
+.sjs_news_content p {
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #3a3a3a;
+  text-align: justify;
+}
+
+.sjs_news_content p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. 相关资讯
+   -------------------------------------------------------------------------- */
+.sjs_news_related {
+  padding: 0 16px 10px;
+}
+
+.sjs_news_related_item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sjs-color-border);
+}
+
+.sjs_news_related_item:last-child {
+  border-bottom: 0;
+}
+
+.sjs_news_related_cover {
+  flex-shrink: 0;
+  width: 84px;
+  height: 63px;
+  object-fit: cover;
+  background-color: var(--sjs-color-bg);
+  border-radius: 8px;
+}
+
+.sjs_news_related_body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sjs_news_related_title {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_news_related_date {
+  font-size: 12px;
+  color: var(--sjs-color-text-light);
+}

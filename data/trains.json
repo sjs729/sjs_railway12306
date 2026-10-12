@@ -1,0 +1,154 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "from": "郑州东",
+    "to": "上海",
+    "date": "2026-10-13",
+    "total": 83,
+    "updated": "2026-10-12 21:20",
+    "list": [
+      {
+        "no": "K558",
+        "type": "普速",
+        "badge": "",
+        "fromStation": "郑州",
+        "toStation": "上海",
+        "fromTag": "始",
+        "toTag": "终",
+        "departTime": "00:18",
+        "arriveTime": "14:12",
+        "duration": "13小时54分",
+        "seats": [
+          { "code": "hard", "name": "硬座", "price": 128.5, "remain": 0 },
+          { "code": "hard_sleeper", "name": "硬卧", "price": 236.5, "remain": 0 },
+          { "code": "soft_sleeper", "name": "软卧", "price": 368.5, "remain": 0 },
+          { "code": "no_seat", "name": "无座", "price": 128.5, "remain": 26 }
+        ]
+      },
+      {
+        "no": "D128",
+        "type": "动车",
+        "badge": "复兴号",
+        "fromStation": "郑州",
+        "toStation": "上海松江",
+        "fromTag": "过",
+        "toTag": "终",
+        "departTime": "01:29",
+        "arriveTime": "10:22",
+        "duration": "8小时53分",
+        "seats": [
+          { "code": "second", "name": "二等", "price": 288.5, "remain": 0 },
+          { "code": "second_sleeper", "name": "二等卧", "price": 428.5, "remain": 0 },
+          { "code": "first_sleeper", "name": "一等卧", "price": 566.5, "remain": 0 },
+          { "code": "no_seat", "name": "无座", "price": 288.5, "remain": 0 }
+        ]
+      },
+      {
+        "no": "Z378",
+        "type": "普速",
+        "badge": "",
+        "fromStation": "郑州",
+        "toStation": "上海",
+        "fromTag": "始",
+        "toTag": "终",
+        "departTime": "02:52",
+        "arriveTime": "13:29",
+        "duration": "10小时37分",
+        "seats": [
+          { "code": "hard", "name": "硬座", "price": 128.5, "remain": 0 },
+          { "code": "hard_sleeper", "name": "硬卧", "price": 236.5, "remain": 0 },
+          { "code": "soft_sleeper", "name": "软卧", "price": 368.5, "remain": 0 },
+          { "code": "no_seat", "name": "无座", "price": 128.5, "remain": 12 }
+        ]
+      },
+      {
+        "no": "Z166",
+        "type": "普速",
+        "badge": "",
+        "fromStation": "郑州",
+        "toStation": "上海",
+        "fromTag": "过",
+        "toTag": "终",
+        "departTime": "02:58",
+        "arriveTime": "12:03",
+        "duration": "9小时5分",
+        "seats": [
+          { "code": "hard", "name": "硬座", "price": 128.5, "remain": 0 },
+          { "code": "hard_sleeper", "name": "硬卧", "price": 236.5, "remain": 0 },
+          { "code": "soft_sleeper", "name": "软卧", "price": 368.5, "remain": 0 },
+          { "code": "no_seat", "name": "无座", "price": 128.5, "remain": 8 }
+        ]
+      },
+      {
+        "no": "K1102",
+        "type": "普速",
+        "badge": "",
+        "fromStation": "郑州",
+        "toStation": "上海",
+        "fromTag": "始",
+        "toTag": "过",
+        "departTime": "03:40",
+        "arriveTime": "19:52",
+        "duration": "16小时12分",
+        "seats": [
+          { "code": "hard", "name": "硬座", "price": 127.5, "remain": 86 },
+          { "code": "hard_sleeper", "name": "硬卧", "price": 234.5, "remain": 14 },
+          { "code": "soft_sleeper", "name": "软卧", "price": 365.5, "remain": 3 },
+          { "code": "no_seat", "name": "无座", "price": 127.5, "remain": 120 }
+        ]
+      },
+      {
+        "no": "G1972",
+        "type": "高铁",
+        "badge": "复兴号",
+        "fromStation": "郑州东",
+        "toStation": "上海虹桥",
+        "fromTag": "始",
+        "toTag": "终",
+        "departTime": "06:12",
+        "arriveTime": "10:38",
+        "duration": "4小时26分",
+        "seats": [
+          { "code": "second", "name": "二等座", "price": 447.5, "remain": 32 },
+          { "code": "first", "name": "一等座", "price": 736.5, "remain": 9 },
+          { "code": "business", "name": "商务座", "price": 1390.5, "remain": 0 }
+        ]
+      },
+      {
+        "no": "G1804",
+        "type": "高铁",
+        "badge": "复兴号",
+        "fromStation": "郑州东",
+        "toStation": "上海虹桥",
+        "fromTag": "始",
+        "toTag": "终",
+        "departTime": "07:05",
+        "arriveTime": "11:42",
+        "duration": "4小时37分",
+        "seats": [
+          { "code": "second", "name": "二等座", "price": 447.5, "remain": 5 },
+          { "code": "first", "name": "一等座", "price": 736.5, "remain": 0 },
+          { "code": "business", "name": "商务座", "price": 1390.5, "remain": 0 }
+        ]
+      },
+      {
+        "no": "D292",
+        "type": "动车",
+        "badge": "",
+        "fromStation": "郑州东",
+        "toStation": "上海虹桥",
+        "fromTag": "过",
+        "toTag": "终",
+        "departTime": "08:20",
+        "arriveTime": "16:30",
+        "duration": "8小时10分",
+        "seats": [
+          { "code": "second", "name": "二等座", "price": 288.5, "remain": 168 },
+          { "code": "first", "name": "一等座", "price": 462.5, "remain": 24 },
+          { "code": "no_seat", "name": "无座", "price": 288.5, "remain": 60 }
+        ]
+      }
+    ]
+  }
+}

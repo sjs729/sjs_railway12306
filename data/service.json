@@ -1,0 +1,35 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "trip": {
+      "empty": true,
+      "title": "您还没有行程哦 ~",
+      "desc": "购票后将显示待出行的行程信息",
+      "action": "去购票",
+      "link": "./tickets.html"
+    },
+    "entries": [
+      { "id": "rentcar", "name": "租车·约车", "icon": "rentcar", "tag": "限时优惠", "link": "#" },
+      { "id": "hotel", "name": "酒店住宿", "icon": "hotelstay", "link": "#" },
+      { "id": "mall", "name": "铁路商城", "icon": "mall", "link": "#" }
+    ],
+    "journeyTitle": "精彩旅程 尽在12306",
+    "featured": {
+      "title": "旅游专列",
+      "tag": "旅游专列",
+      "desc": "跟随列车去看山河",
+      "cover": "./images/goods/travel.svg"
+    },
+    "specials": {
+      "title": "限时抢购",
+      "subtitle": "天天特价",
+      "list": [
+        { "id": "p1", "name": "中秋专场", "cover": "./images/goods/moon.svg" },
+        { "id": "p2", "name": "铁路文创专场", "cover": "./images/goods/wenchuang.svg" },
+        { "id": "p3", "name": "砀山酥梨", "cover": "./images/goods/pear.svg" },
+        { "id": "p4", "name": "蜜桔", "cover": "./images/goods/orange.svg" }
+      ]
+    }
+  }
+}

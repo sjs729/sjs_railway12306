@@ -1,0 +1,43 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": "E20261008002",
+    "status": "paid",
+    "statusText": "已支付",
+    "statusTip": "请在开车前 30 分钟到达车站，凭身份证件检票乘车",
+    "no": "G705",
+    "type": "高铁",
+    "date": "2026-10-13",
+    "weekday": "周二",
+    "fromStation": "大连北",
+    "toStation": "北京朝阳",
+    "departTime": "09:05",
+    "arriveTime": "13:26",
+    "duration": "4小时21分",
+    "passengers": [
+      {
+        "name": "申家硕",
+        "idType": "中国居民身份证",
+        "idNo": "2102**********0037",
+        "ticketType": "成人票",
+        "seatName": "一等座",
+        "seatNo": "03车05A",
+        "price": 705.5
+      }
+    ],
+    "fees": {
+      "ticketTotal": 705.5,
+      "insurance": 0,
+      "serviceFee": 0,
+      "total": 705.5
+    },
+    "orderInfo": {
+      "orderNo": "E20261008002",
+      "createdAt": "2026-10-08 14:22:31",
+      "payMethod": "微信支付",
+      "payTime": "2026-10-08 14:23:02"
+    },
+    "actions": ["退票", "改签", "查看电子客票"]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "sectionTitle": "火车票订单",
+    "tipText": "温馨提示",
+    "tabs": [
+      { "id": "unpaid",   "name": "待支付",   "icon": "t_pending" },
+      { "id": "paid",     "name": "已支付",   "icon": "t_paid" },
+      { "id": "waitlist", "name": "候补订单", "icon": "t_waitlist" },
+      { "id": "booking",  "name": "预约订单", "icon": "t_booking" },
+      { "id": "mine",     "name": "本人车票", "icon": "t_myticket" }
+    ],
+    "businesses": [
+      { "id": "custom",    "name": "定制化需求订单", "icon": "custom",      "color": "#f7c948" },
+      { "id": "catering",  "name": "餐饮·特产订单",  "icon": "catering",    "color": "#6dc97a" },
+      { "id": "insurance", "name": "保险订单",       "icon": "insurance",   "color": "#f2765a" },
+      { "id": "hotel",     "name": "酒店订单",       "icon": "hotel",       "color": "#a3d977" },
+      { "id": "airtrain",  "name": "空铁联运订单",   "icon": "airtrain",    "color": "#7db8f0" },
+      { "id": "period",    "name": "计次·定期票订单", "icon": "periodorder", "color": "#5aa9f0" },
+      { "id": "busboat",   "name": "汽车·船票订单",  "icon": "busboat",     "color": "#5aa9f0" },
+      { "id": "pickup",    "name": "接送站订单",     "icon": "taxi",        "color": "#7db8f0" },
+      { "id": "tour",      "name": "旅游专列订单",   "icon": "travel",      "color": "#a3d977" }
+    ],
+    "moreText": "查看更多",
+    "orders": [
+      {
+        "id": "E20261008001",
+        "status": "paid",
+        "statusText": "已支付",
+        "no": "G701",
+        "type": "高铁",
+        "date": "2026-10-13",
+        "weekday": "周二",
+        "fromStation": "大连北",
+        "toStation": "北京朝阳",
+        "departTime": "07:20",
+        "arriveTime": "11:38",
+        "seatName": "二等座",
+        "seatNo": "08车12F",
+        "passenger": "申家硕",
+        "price": 428.5
+      },
+      {
+        "id": "E20261008002",
+        "status": "paid",
+        "statusText": "已支付",
+        "no": "G705",
+        "type": "高铁",
+        "date": "2026-10-13",
+        "weekday": "周二",
+        "fromStation": "大连北",
+        "toStation": "北京朝阳",
+        "departTime": "09:05",
+        "arriveTime": "13:26",
+        "seatName": "一等座",
+        "seatNo": "03车05A",
+        "passenger": "申家硕",
+        "price": 705.5
+      },
+      {
+        "id": "E20260926003",
+        "status": "mine",
+        "statusText": "已出行",
+        "no": "D7721",
+        "type": "动车",
+        "date": "2026-09-26",
+        "weekday": "周六",
+        "fromStation": "大连",
+        "toStation": "沈阳北",
+        "departTime": "10:42",
+        "arriveTime": "13:08",
+        "seatName": "二等座",
+        "seatNo": "11车02C",
+        "passenger": "申家硕",
+        "price": 152.5
+      },
+      {
+        "id": "E20260915004",
+        "status": "mine",
+        "statusText": "已出行",
+        "no": "K55",
+        "type": "普速",
+        "date": "2026-09-15",
+        "weekday": "周二",
+        "fromStation": "大连",
+        "toStation": "北京",
+        "departTime": "17:12",
+        "arriveTime": "05:36",
+        "seatName": "硬卧",
+        "seatNo": "07车下铺",
+        "passenger": "申家硕",
+        "price": 236.5
+      }
+    ]
+  }
+}

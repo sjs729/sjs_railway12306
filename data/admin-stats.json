@@ -1,0 +1,26 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "admin": { "name": "申家硕", "role": "系统管理员", "lastLogin": "2026-10-12 17:58" },
+    "stats": [
+      { "id": "train", "label": "在售车次", "value": 1268, "unit": "趟", "trend": 3.2 },
+      { "id": "order", "label": "今日订单", "value": 8431, "unit": "笔", "trend": -1.6 },
+      { "id": "user", "label": "注册用户", "value": 52304, "unit": "人", "trend": 2.1 },
+      { "id": "refund", "label": "今日退票", "value": 216, "unit": "笔", "trend": -0.8 }
+    ],
+    "trains": [
+      { "no": "G701", "route": "大连北 - 北京朝阳", "departTime": "07:20", "status": "正常", "sold": 612, "capacity": 720 },
+      { "no": "G705", "route": "大连北 - 北京朝阳", "departTime": "09:05", "status": "正常", "sold": 688, "capacity": 720 },
+      { "no": "D7721", "route": "大连 - 北京朝阳", "departTime": "10:42", "status": "晚点 12 分", "sold": 503, "capacity": 610 },
+      { "no": "G711", "route": "大连北 - 北京朝阳", "departTime": "13:18", "status": "停止售票", "sold": 720, "capacity": 720 },
+      { "no": "K55", "route": "大连 - 北京", "departTime": "17:12", "status": "正常", "sold": 411, "capacity": 980 }
+    ],
+    "orders": [
+      { "id": "E20261013001", "passenger": "申家硕", "no": "G701", "amount": 428.5, "status": "待支付" },
+      { "id": "E20261008002", "passenger": "申家硕", "no": "G705", "amount": 705.5, "status": "已支付" },
+      { "id": "E20260926003", "passenger": "李思远", "no": "D7721", "amount": 152.5, "status": "已完成" },
+      { "id": "E20260915004", "passenger": "王雨桐", "no": "K55", "amount": 236.5, "status": "已取消" }
+    ]
+  }
+}

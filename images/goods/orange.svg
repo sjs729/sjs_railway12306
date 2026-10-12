@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="蜜桔">
+  <rect width="120" height="120" fill="#fff6e8"/>
+  <circle cx="58" cy="66" r="30" fill="#f5a33c"/>
+  <circle cx="58" cy="66" r="30" fill="none" stroke="#e08a1f" stroke-width="2"/>
+  <path d="M58 40v-10" stroke="#8a7a63" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58 32c7-7 16-5 18-1-5 5-14 7-18 1z" fill="#6f9166"/>
+  <path d="M40 56c-5 6-7 14-6 22" stroke="#ffc47a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="92" cy="92" r="18" fill="#f7b95e"/>
+  <path d="M92 78v-6" stroke="#8a7a63" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="26" cy="94" r="14" fill="#ef932a"/>
+</svg>

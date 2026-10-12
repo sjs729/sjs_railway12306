@@ -1,0 +1,28 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "levelName": "二星会员",
+    "assigneeText": "受让人",
+    "expireText": "480乘车积分将于2027年1月10日到期",
+    "progress": 0.16,
+    "upgradeText": "升级三星会员还需35579乘车积分",
+    "points": [
+      { "id": "ride", "value": "14421", "label": "乘车积分", "actionText": "" },
+      { "id": "meal", "value": "0", "label": "订餐积分", "actionText": "兑换餐饮" }
+    ],
+    "rightsTitle": "会员权益",
+    "rights": [
+      { "id": "r1", "title": "积分权益", "desc": "购票畅享积分",   "actionText": "去查看", "theme": "blue" },
+      { "id": "r2", "title": "兑换车票", "desc": "畅行积分兑换车票", "actionText": "去查看", "theme": "amber" },
+      { "id": "r3", "title": "无票候补", "desc": "候补车票免核验",   "actionText": "去查看", "theme": "coral" },
+      { "id": "r4", "title": "会员活动", "desc": "不定期会员活动",   "actionText": "去查看", "theme": "blue", "tag": "积分兑换" }
+    ],
+    "activityTitle": "精彩会员活动",
+    "activity": {
+      "title": "平安银行积分 兑换 12306订餐积分",
+      "desc": "订餐积分可用于铁路餐饮支付",
+      "dots": 2
+    }
+  }
+}

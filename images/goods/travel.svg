@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" width="260" height="300" role="img" aria-label="旅游专列">
+  <rect width="260" height="300" fill="#cfe3f4"/>
+  <rect y="150" width="260" height="150" fill="#a8c6a0"/>
+  <path d="M0 190h260v110H0z" fill="#8fae87"/>
+  <path d="M40 130 130 60l90 70z" fill="#6b5b4a"/>
+  <path d="M30 132h200l-14 20H44z" fill="#4f4437"/>
+  <rect x="60" y="152" width="140" height="80" fill="#e8e2d6"/>
+  <rect x="60" y="152" width="140" height="10" fill="#c9bfae"/>
+  <rect x="78" y="176" width="26" height="30" fill="#8a7a63"/>
+  <rect x="116" y="176" width="26" height="30" fill="#8a7a63"/>
+  <rect x="154" y="176" width="26" height="30" fill="#8a7a63"/>
+  <rect x="60" y="232" width="140" height="8" fill="#b9ad99"/>
+  <path d="M126 60v-16" stroke="#6b5b4a" stroke-width="3"/>
+  <circle cx="126" cy="40" r="7" fill="#d9534f"/>
+  <ellipse cx="46" cy="272" rx="26" ry="12" fill="#7fa074"/>
+  <ellipse cx="214" cy="278" rx="30" ry="13" fill="#7fa074"/>
+  <ellipse cx="150" cy="286" rx="22" ry="10" fill="#6f9166"/>
+  <circle cx="216" cy="66" r="18" fill="#ffffff" opacity=".7"/>
+  <circle cx="44" cy="86" r="13" fill="#ffffff" opacity=".6"/>
+</svg>

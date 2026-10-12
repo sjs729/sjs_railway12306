@@ -1,0 +1,57 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "city": "北京",
+    "cityPicker": {
+      "title": "选择城市",
+      "currentLabel": "当前定位",
+      "hotLabel": "热门城市",
+      "placeholder": "输入城市名或拼音",
+      "hot": [
+        "北京", "上海", "广州", "深圳", "杭州", "南京",
+        "成都", "武汉", "西安", "重庆", "天津", "长沙",
+        "郑州", "沈阳", "大连", "哈尔滨", "青岛", "厦门",
+        "昆明", "济南", "合肥", "福州", "南昌", "贵阳"
+      ]
+    },
+    "searchPlaceholder": "宠物托运",
+    "notice": {
+      "prefix": "请及时确认",
+      "highlight": "12306",
+      "suffix": "注册用户及乘车人手机号",
+      "tag": "铁路通知",
+      "sub": "预留真实有效联系方式，接收停运、席位调整等重要通知"
+    },
+    "query": {
+      "tabs": ["火车票", "飞机票", "汽车票"],
+      "from": "郑州东",
+      "to": "上海",
+      "date": "2026-10-12",
+      "history": ["普兰店--大连", "大石桥--大连", "盘锦--大连"]
+    },
+    "book": {
+      "title": "预约购票试点专区",
+      "head": "提前预约，出行无忧",
+      "desc": "京沪高铁、京沪铁路沿线19个城市间始发终到的旅客列车",
+      "action": "预约"
+    },
+    "services": [
+      { "id": "station",   "name": "车站大屏",   "icon": "station" },
+      { "id": "periodic",  "name": "计次·定期票", "icon": "periodic" },
+      { "id": "ecard",     "name": "铁路e卡通",  "icon": "ecard" },
+      { "id": "timetable", "name": "时刻表",     "icon": "timetable" },
+      { "id": "warm",      "name": "温馨服务",   "icon": "warm" },
+      { "id": "rentcar",   "name": "租车",       "icon": "car",      "tag": "优惠" },
+      { "id": "elder",     "name": "敬老版",     "icon": "heart" },
+      { "id": "hotel",     "name": "酒店住宿",   "icon": "hotel",    "tag": "直降" },
+      { "id": "taxi",      "name": "约车",       "icon": "taxi" },
+      { "id": "travel",    "name": "铁路旅游",   "icon": "travel",   "tag": "专列" },
+      { "id": "dining",    "name": "餐饮·特产",  "icon": "dining" },
+      { "id": "busboat",   "name": "汽车·船票",  "icon": "busboat" },
+      { "id": "shop",      "name": "铁路商城",   "icon": "shop" },
+      { "id": "invoice",   "name": "电子发票",   "icon": "invoice",  "tag": "上新" },
+      { "id": "insurance", "name": "出行保险",   "icon": "insurance" }
+    ]
+  }
+}

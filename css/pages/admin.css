@@ -1,0 +1,596 @@
+/* ==========================================================================
+   pages/admin.css —— 后台管理页专属样式
+   项目：铁路12306 移动端模仿
+   作者：申家硕　学号：24001011009　班级：计算机24010
+   创建：2026-10-08　修改：2026-12-03
+   说明：后台页不复用 App 端卡片风格，采用更接近管理系统的表格式排版；
+        但受课程要求限制不使用 <table>，改用 grid 模拟表格行。
+   ========================================================================== */
+
+.sjs_ad_main {
+  padding: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 管理员信息
+   -------------------------------------------------------------------------- */
+.sjs_ad_admin {
+  margin-bottom: 10px;
+  padding: 18px 16px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #334155 0%, #1f2b3d 100%);
+  border-radius: 14px;
+}
+
+.sjs_ad_admin_name {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.sjs_ad_admin_role {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #9fb0c6;
+}
+
+.sjs_ad_admin_login {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8697ad;
+}
+
+/* --------------------------------------------------------------------------
+   2. 数据概览
+   -------------------------------------------------------------------------- */
+.sjs_ad_stats {
+  margin-bottom: 10px;
+  padding: 0 14px 14px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+}
+
+.sjs_ad_block_title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_ad_block_count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_ad_stats_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sjs_ad_stat {
+  padding: 14px 12px;
+  background-color: #f6f8fb;
+  border-radius: 10px;
+}
+
+.sjs_ad_stat_label {
+  font-size: 12.5px;
+  color: #7a8798;
+}
+
+.sjs_ad_stat_value {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2b3d;
+}
+
+.sjs_ad_stat_unit {
+  margin-left: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #7a8798;
+}
+
+.sjs_ad_stat_trend {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.sjs_ad_stat_trend.is_up {
+  color: #e64545;
+}
+
+.sjs_ad_stat_trend.is_down {
+  color: #2fa36b;
+}
+
+.sjs_ad_stats_placeholder {
+  height: 88px;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   3. 列表块（车次 / 订单）
+   -------------------------------------------------------------------------- */
+.sjs_ad_block {
+  margin-bottom: 10px;
+  padding: 0 14px 10px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+}
+
+.sjs_ad_head_row,
+.sjs_ad_row {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0;
+  font-size: 13px;
+}
+
+.sjs_ad_head_row {
+  font-size: 12px;
+  color: #9aa5b1;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.sjs_ad_row {
+  color: #334155;
+  border-bottom: 1px solid #f4f6f8;
+}
+
+.sjs_ad_row:last-child {
+  border-bottom: 0;
+}
+
+.sjs_ad_train_head,
+.sjs_ad_train_row {
+  grid-template-columns: 54px 1fr 46px 62px;
+}
+
+.sjs_ad_order_head,
+.sjs_ad_order_row {
+  grid-template-columns: 1fr 52px 62px 52px;
+}
+
+.sjs_ad_no {
+  font-weight: 600;
+  color: #1f2b3d;
+}
+
+.sjs_ad_route {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sjs_ad_status {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 11.5px;
+  border-radius: var(--sjs-radius-sm);
+  white-space: nowrap;
+}
+
+.sjs_ad_status.is_ok {
+  color: #2fa36b;
+  background-color: #eaf7f0;
+}
+
+.sjs_ad_status.is_warn {
+  color: #c98314;
+  background-color: #fdf3e2;
+}
+
+.sjs_ad_status.is_stop {
+  color: #9aa5b1;
+  background-color: #f2f4f6;
+}
+
+.sjs_ad_amount {
+  font-weight: 600;
+  color: #1f2b3d;
+  text-align: right;
+}
+
+.sjs_ad_capacity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sjs_ad_capacity_text {
+  font-size: 11px;
+  color: #7a8798;
+}
+
+.sjs_ad_capacity_track {
+  height: 4px;
+  background-color: #eef1f4;
+  border-radius: var(--sjs-radius-full);
+  overflow: hidden;
+}
+
+.sjs_ad_capacity_bar {
+  display: block;
+  height: 100%;
+  background-color: var(--sjs-color-primary);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_ad_row_placeholder {
+  height: 42px;
+  margin: 6px 0;
+  border-radius: 8px;
+}
+
+@media (max-width: 360px) {
+  .sjs_ad_train_head,
+  .sjs_ad_train_row {
+    grid-template-columns: 46px 1fr 42px 54px;
+    font-size: 12px;
+  }
+
+  .sjs_ad_order_head,
+  .sjs_ad_order_row {
+    font-size: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. 数据管理：Tab、搜索、列表、分页
+   -------------------------------------------------------------------------- */
+.sjs_ad_tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 3px;
+  background-color: #f2f4f7;
+  border-radius: 9px;
+}
+
+.sjs_ad_tab {
+  padding: 8px 0;
+  font-size: 13px;
+  color: #5b6b7f;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color var(--sjs-duration) var(--sjs-ease),
+              color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ad_tab.is_active {
+  color: var(--sjs-color-primary);
+  background-color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+.sjs_ad_search {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sjs_ad_search_input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--sjs-color-text);
+  background-color: #f7f9fb;
+  border: 1px solid #e6ebf1;
+  border-radius: 8px;
+}
+
+.sjs_ad_search_input:focus {
+  background-color: #ffffff;
+  border-color: var(--sjs-color-primary);
+  outline: none;
+}
+
+.sjs_ad_search_btn,
+.sjs_ad_add_btn {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ad_search_btn {
+  color: #ffffff;
+  background-color: #4a5b70;
+}
+
+.sjs_ad_add_btn {
+  color: #ffffff;
+  background-color: var(--sjs-color-primary);
+}
+
+.sjs_ad_search_btn:active,
+.sjs_ad_add_btn:active {
+  opacity: .82;
+}
+
+.sjs_ad_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sjs_ad_cell {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sjs_ad_ops {
+  display: flex;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.sjs_ad_op {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  color: var(--sjs-color-primary);
+  background-color: #eaf4ff;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ad_op:active {
+  background-color: #d6ebff;
+}
+
+.sjs_ad_op.is_danger {
+  color: #e04b4b;
+  background-color: #fdeeee;
+}
+
+.sjs_ad_op.is_danger:active {
+  background-color: #fbdada;
+}
+
+.sjs_ad_empty {
+  padding: 28px 0;
+  font-size: 13px;
+  color: var(--sjs-color-text-light);
+  text-align: center;
+  list-style: none;
+}
+
+.sjs_ad_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 0 4px;
+}
+
+.sjs_ad_pager_btn {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: #4a5b70;
+  background-color: #f2f4f7;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: opacity var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ad_pager_btn:disabled {
+  color: #b9c2cc;
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.sjs_ad_pager_info {
+  font-size: 12.5px;
+  color: #7a8798;
+  min-width: 54px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. 仪表盘
+   -------------------------------------------------------------------------- */
+.sjs_ad_summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sjs_ad_summary_cell {
+  padding: 10px 8px;
+  background-color: #f6f8fb;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.sjs_ad_summary_label {
+  font-size: 11px;
+  color: #7a8798;
+}
+
+.sjs_ad_summary_value {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2b3d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sjs_ad_chart_title {
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a5b70;
+}
+
+.sjs_ad_canvas {
+  display: block;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   6. 弹层表单
+   -------------------------------------------------------------------------- */
+.sjs_modal[hidden] {
+  display: none;
+}
+
+.sjs_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.sjs_modal_mask {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 35, .45);
+  animation: sjs_fade_in .2s var(--sjs-ease);
+}
+
+.sjs_modal_panel {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--sjs-page-max);
+  max-height: 86vh;
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  background-color: #ffffff;
+  border-radius: 16px 16px 0 0;
+  transform: translateX(-50%);
+  overflow-y: auto;
+  animation: sjs_slide_up .28s var(--sjs-ease);
+}
+
+.sjs_modal_title {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_modal_fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sjs_modal_field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sjs_modal_label {
+  font-size: 12.5px;
+  color: #5b6b7f;
+}
+
+.sjs_modal_req {
+  margin-left: 2px;
+  color: #e04b4b;
+  font-style: normal;
+}
+
+.sjs_modal_input {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--sjs-color-text);
+  background-color: #f7f9fb;
+  border: 1px solid #e6ebf1;
+  border-radius: 8px;
+}
+
+.sjs_modal_input:focus {
+  background-color: #ffffff;
+  border-color: var(--sjs-color-primary);
+  outline: none;
+}
+
+.sjs_modal_textarea {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.sjs_modal_error {
+  min-height: 16px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #e04b4b;
+}
+
+.sjs_modal_actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.sjs_modal_btn {
+  height: 42px;
+  font-size: 14px;
+  color: #4a5b70;
+  background-color: #f2f4f7;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: opacity var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_modal_btn.is_primary {
+  color: #ffffff;
+  background-color: var(--sjs-color-primary);
+}
+
+.sjs_modal_btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   7. 动画
+   -------------------------------------------------------------------------- */
+@keyframes sjs_fade_in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes sjs_slide_up {
+  from { transform: translate(-50%, 100%); }
+  to   { transform: translate(-50%, 0); }
+}
+
+.sjs_modal_form {
+  display: block;
+}

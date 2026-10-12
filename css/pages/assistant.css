@@ -1,0 +1,170 @@
+/* ==========================================================================
+   pages/assistant.css —— 行程助手页专属样式
+   项目：铁路12306 移动端网站模仿
+   作者：申家硕　学号：24001011009　班级：计算机24010
+   创建：2026-12-03　修改：2026-12-03
+   ========================================================================== */
+
+.sjs_ai_main {
+  padding: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 顶部说明
+   -------------------------------------------------------------------------- */
+.sjs_ai_intro {
+  margin-bottom: 10px;
+  padding: 18px 16px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #2f6fb5 0%, #3b99fb 100%);
+  border-radius: 14px;
+}
+
+.sjs_ai_intro_title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sjs_ai_intro_desc {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .88);
+}
+
+/* --------------------------------------------------------------------------
+   2. 表单
+   -------------------------------------------------------------------------- */
+.sjs_ai_form_card {
+  margin-bottom: 10px;
+  padding: 14px 14px 16px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+  box-shadow: var(--sjs-shadow-card);
+}
+
+.sjs_ai_form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sjs_ai_row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sjs_ai_label {
+  font-size: 12.5px;
+  color: var(--sjs-color-text-sub);
+}
+
+.sjs_ai_input {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--sjs-color-text);
+  background-color: #f7f9fb;
+  border: 1px solid #e8eef5;
+  border-radius: 9px;
+  transition: border-color var(--sjs-duration) var(--sjs-ease),
+              background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ai_input:focus {
+  background-color: #ffffff;
+  border-color: var(--sjs-color-primary);
+  outline: none;
+}
+
+.sjs_ai_error {
+  min-height: 16px;
+  font-size: 12.5px;
+  color: #e04b4b;
+}
+
+.sjs_ai_submit {
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. 结果
+   -------------------------------------------------------------------------- */
+.sjs_ai_result_card {
+  margin-bottom: 10px;
+  padding: 14px 14px 12px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+  box-shadow: var(--sjs-shadow-card);
+  animation: sjs_ai_rise .3s var(--sjs-ease) both;
+}
+
+.sjs_ai_result_card[hidden] {
+  display: none;
+}
+
+.sjs_ai_result_title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+  border-bottom: 1px solid #f2f5f8;
+}
+
+.sjs_ai_result_badge {
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #8a939e;
+  background-color: #f2f4f6;
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_ai_result_badge.is_live {
+  color: #2fa36b;
+  background-color: #eaf7f0;
+}
+
+.sjs_ai_result_body {
+  padding-top: 10px;
+}
+
+.sjs_ai_line {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--sjs-color-text-strong);
+  word-break: break-word;
+}
+
+.sjs_ai_line.is_item {
+  padding-left: 2px;
+  color: var(--sjs-color-text);
+}
+
+.sjs_ai_result_meta {
+  margin-top: 10px;
+  padding-top: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--sjs-color-text-light);
+  border-top: 1px dashed #eef1f4;
+  word-break: break-all;
+}
+
+/* 顶栏右侧的模式标签 */
+.sjs_header_action.is_live {
+  color: #d3f5e3;
+}
+
+/* --------------------------------------------------------------------------
+   4. 动画
+   -------------------------------------------------------------------------- */
+@keyframes sjs_ai_rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,382 @@
+/* ==========================================================================
+   pages/member.css —— 铁路会员页专属样式
+   项目：铁路12306 移动端模仿
+   作者：申家硕　学号：24001011009　班级：计算机24010
+   创建：2026-10-08　修改：2026-12-03
+   ========================================================================== */
+
+.sjs_member_main {
+  padding: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 会员卡
+   -------------------------------------------------------------------------- */
+.sjs_member_card {
+  margin-bottom: 10px;
+  padding: 16px 14px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f8fe 55%, #e8f1fb 100%);
+  border-radius: 14px;
+}
+
+.sjs_member_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sjs_member_level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_member_diamond {
+  width: 26px;
+  height: 26px;
+}
+
+.sjs_member_arrow {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #b8b8b8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_member_assignee {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_member_assignee_icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_member_expire {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_member_progress {
+  height: 6px;
+  margin: 14px 0 10px;
+  background-color: #dfe6ee;
+  border-radius: var(--sjs-radius-full);
+  overflow: hidden;
+}
+
+.sjs_member_progress_bar {
+  display: block;
+  width: 16%;
+  height: 100%;
+  background-color: #f0a33c;
+  border-radius: var(--sjs-radius-full);
+  transition: width .6s var(--sjs-ease);
+}
+
+.sjs_member_upgrade {
+  font-size: 14px;
+  color: var(--sjs-color-text-soft);
+}
+
+/* 积分面板 */
+.sjs_member_points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin-top: 14px;
+  padding: 16px 0;
+  background-color: #e8f1fb;
+  border-radius: 10px;
+}
+
+.sjs_member_point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sjs_member_point + .sjs_member_point {
+  position: relative;
+}
+
+.sjs_member_point + .sjs_member_point::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 1px;
+  background-color: #cfdcea;
+}
+
+.sjs_member_point_value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+  line-height: 1.1;
+}
+
+.sjs_member_point_label {
+  font-size: 13px;
+  color: #7a7a7a;
+}
+
+.sjs_member_point_action {
+  padding: 2px 7px;
+  font-size: 11px;
+  color: #ffffff;
+  background-color: #e60012;
+  border-radius: 4px;
+}
+
+.sjs_member_point_action::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 8px;
+  border: 2px solid transparent;
+  border-top-color: #e60012;
+}
+
+.sjs_member_point_placeholder {
+  height: 52px;
+  margin: 0 24px;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   2. 会员权益
+   -------------------------------------------------------------------------- */
+.sjs_rights {
+  padding-bottom: 16px;
+}
+
+.sjs_rights_title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #2b6cd4;
+  letter-spacing: 2px;
+}
+
+.sjs_rights_deco {
+  width: 22px;
+  height: 16px;
+}
+
+.sjs_rights_deco_flip {
+  transform: scaleX(-1);
+}
+
+.sjs_rights_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sjs_rights_item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 14px 14px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sjs_rights_item::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 74px;
+  height: 74px;
+  background-color: rgba(255, 255, 255, .45);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_rights_theme_blue  { background: linear-gradient(135deg, #e6f1fe, #d3e6fd); }
+.sjs_rights_theme_amber { background: linear-gradient(135deg, #fdf2dc, #fbe6c2); }
+.sjs_rights_theme_coral { background: linear-gradient(135deg, #fde7e1, #fbd6cb); }
+
+.sjs_rights_name {
+  position: relative;
+  z-index: 1;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.sjs_rights_theme_blue  .sjs_rights_name { color: #2b6cd4; }
+.sjs_rights_theme_amber .sjs_rights_name { color: #c07d12; }
+.sjs_rights_theme_coral .sjs_rights_name { color: #d2573c; }
+
+.sjs_rights_desc {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: #5f6b7a;
+}
+
+.sjs_rights_btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: #ffffff;
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_rights_theme_blue  .sjs_rights_btn { background-color: var(--sjs-color-primary); }
+.sjs_rights_theme_amber .sjs_rights_btn { background-color: #f0a33c; }
+.sjs_rights_theme_coral .sjs_rights_btn { background-color: #f2765a; }
+
+.sjs_rights_btn_icon {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_rights_tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 2px 7px;
+  font-size: 11px;
+  color: #ffffff;
+  background-color: #e60012;
+  border-radius: 4px 4px 4px 1px;
+}
+
+.sjs_rights_placeholder {
+  height: 120px;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   3. 精彩会员活动
+   -------------------------------------------------------------------------- */
+.sjs_activity {
+  padding-bottom: 14px;
+}
+
+.sjs_activity_title {
+  padding: 14px 0 12px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_activity_banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding: 16px 14px;
+  background: linear-gradient(120deg, #4f8ef7 0%, #2f6fe8 60%, #4a8bf2 100%);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sjs_activity_text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 72%;
+}
+
+.sjs_activity_name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.sjs_activity_desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, .88);
+}
+
+.sjs_activity_art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 140px;
+  height: 96px;
+  pointer-events: none;
+}
+
+.sjs_activity_dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.sjs_activity_dot {
+  width: 6px;
+  height: 6px;
+  background-color: #d0d5dc;
+  border-radius: var(--sjs-radius-full);
+  transition: width var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_activity_dot.is_active {
+  width: 16px;
+  background-color: var(--sjs-color-primary);
+}
+
+@media (max-width: 360px) {
+  .sjs_member_level {
+    font-size: 19px;
+  }
+
+  .sjs_member_point_value {
+    font-size: 24px;
+  }
+
+  .sjs_rights_name {
+    font-size: 16px;
+  }
+
+  .sjs_rights_desc {
+    font-size: 12.5px;
+  }
+}

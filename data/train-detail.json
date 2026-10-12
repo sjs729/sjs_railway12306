@@ -1,0 +1,32 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "no": "K558",
+    "type": "普速",
+    "fromStation": "郑州",
+    "toStation": "上海",
+    "departTime": "00:18",
+    "arriveTime": "14:12",
+    "duration": "13小时54分",
+    "date": "2026-10-13",
+    "mileage": 998,
+    "stops": [
+      { "order": 1, "station": "郑州",  "arrive": "—",     "depart": "00:18", "stay": "始发" },
+      { "order": 2, "station": "商丘",  "arrive": "02:30", "depart": "02:40", "stay": "10分" },
+      { "order": 3, "station": "徐州",  "arrive": "04:30", "depart": "04:40", "stay": "10分" },
+      { "order": 4, "station": "蚌埠",  "arrive": "06:40", "depart": "06:50", "stay": "10分" },
+      { "order": 5, "station": "南京",  "arrive": "09:20", "depart": "09:32", "stay": "12分" },
+      { "order": 6, "station": "常州",  "arrive": "11:20", "depart": "11:26", "stay": "6分" },
+      { "order": 7, "station": "无锡",  "arrive": "11:56", "depart": "12:02", "stay": "6分" },
+      { "order": 8, "station": "苏州",  "arrive": "12:36", "depart": "12:42", "stay": "6分" },
+      { "order": 9, "station": "上海",  "arrive": "14:12", "depart": "—",     "stay": "终到" }
+    ],
+    "seats": [
+      { "code": "hard",         "name": "硬座", "price": 128.5, "remain": 0 },
+      { "code": "hard_sleeper", "name": "硬卧", "price": 236.5, "remain": 0 },
+      { "code": "soft_sleeper", "name": "软卧", "price": 368.5, "remain": 0 },
+      { "code": "no_seat",      "name": "无座", "price": 128.5, "remain": 26 }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="铁路文创礼盒">
+  <rect width="120" height="120" fill="#eaf2fd"/>
+  <rect x="16" y="30" width="88" height="60" rx="6" fill="#ffffff"/>
+  <rect x="22" y="38" width="34" height="24" rx="3" fill="#3b99fb"/>
+  <rect x="62" y="38" width="34" height="24" rx="3" fill="#9fc9f5"/>
+  <rect x="22" y="68" width="34" height="16" rx="3" fill="#9fc9f5"/>
+  <rect x="62" y="68" width="34" height="16" rx="3" fill="#3b99fb"/>
+  <circle cx="39" cy="50" r="6" fill="#ffffff"/>
+  <rect x="72" y="44" width="16" height="3" rx="1.5" fill="#ffffff"/>
+  <rect x="72" y="51" width="12" height="3" rx="1.5" fill="#ffffff"/>
+  <rect x="28" y="74" width="22" height="4" rx="2" fill="#ffffff"/>
+  <rect x="68" y="74" width="22" height="4" rx="2" fill="#ffffff"/>
+</svg>

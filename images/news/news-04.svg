@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="高铁座位指示灯">
+  <rect width="120" height="90" fill="#f1efe8"/>
+  <rect x="14" y="24" width="92" height="42" rx="8" fill="#ffffff"/>
+  <circle cx="36" cy="45" r="10" fill="#e24b4a"/>
+  <circle cx="60" cy="45" r="10" fill="#ef9f27"/>
+  <circle cx="84" cy="45" r="10" fill="#639922"/>
+  <rect x="30" y="60" width="12" height="3" rx="1.5" fill="#d3d1c7"/>
+  <rect x="54" y="60" width="12" height="3" rx="1.5" fill="#d3d1c7"/>
+  <rect x="78" y="60" width="12" height="3" rx="1.5" fill="#d3d1c7"/>
+  <path d="M20 78h80" stroke="#b4b2a9" stroke-width="2" stroke-linecap="round"/>
+</svg>

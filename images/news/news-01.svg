@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="高铁列车">
+  <rect width="120" height="90" fill="#dbe8fa"/>
+  <circle cx="96" cy="20" r="10" fill="#b5d4f4"/>
+  <path d="M12 68h96" stroke="#85b7eb" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 76h96" stroke="#b5d4f4" stroke-width="2" stroke-linecap="round"/>
+  <rect x="22" y="30" width="76" height="26" rx="8" fill="#2b6cd4"/>
+  <path d="M22 42h76" stroke="#2359b2" stroke-width="1.5"/>
+  <rect x="30" y="35" width="13" height="10" rx="2" fill="#ffffff"/>
+  <rect x="48" y="35" width="13" height="10" rx="2" fill="#ffffff"/>
+  <rect x="66" y="35" width="13" height="10" rx="2" fill="#ffffff"/>
+  <rect x="84" y="35" width="8" height="10" rx="2" fill="#b5d4f4"/>
+  <path d="M34 56v8M86 56v8" stroke="#2359b2" stroke-width="3" stroke-linecap="round"/>
+</svg>

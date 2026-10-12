@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="学生优惠资质核验">
+  <rect width="120" height="90" fill="#faeeda"/>
+  <rect x="30" y="20" width="60" height="50" rx="7" fill="#ba7517"/>
+  <rect x="40" y="32" width="40" height="5" rx="2.5" fill="#faeeda"/>
+  <rect x="40" y="43" width="30" height="5" rx="2.5" fill="#faeeda"/>
+  <rect x="40" y="54" width="20" height="5" rx="2.5" fill="#fac775"/>
+  <circle cx="82" cy="60" r="12" fill="#ffffff"/>
+  <path d="M76 60l4 4 8-8" stroke="#639922" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 8l4.5 9.5 10.5 1.5-7.5 7.5 1.8 10.4-9.3-5-9.3 5 1.8-10.4-7.5-7.5 10.5-1.5z" fill="#ef9f27"/>
+</svg>
