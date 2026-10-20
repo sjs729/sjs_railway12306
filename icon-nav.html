@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 学号：24001011009  姓名：申家硕  班级：计算机24010 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>下导航图标复刻 · 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <meta name="author" content="24001011009 申家硕">
+  <style>
+    /* ==========================================================================
+       下导航图标 1:1 复刻
+       项目：铁路12306 移动端模仿   作者：24001011009 申家硕
+       几何数据来源：docs/reference/01-home.jpg 真机截图（862×1920，2 倍图）
+       截图量取（图片像素 ÷ 2 = CSS 像素）：
+         导航条顶边 y=1752 → 条高 (1920-1752)/2 = 84，其中底部安全区 34，内容区 50
+         图标墨迹 y=1772~1813 → 距导航顶 10，墨迹高 21
+         文字墨迹 y=1828~1853 → 距导航顶 38，字面高 13
+         五等分：项宽 431/5 = 86.2，图标中心 86/258/431/603/775
+       图标全部为内联 SVG，不依赖任何网络字体或图片
+       ========================================================================== */
+
+    :root {
+      --sjs-color-primary: #3b99fb;   /* 选中蓝（真机取样 59,157,244 ~ 62,152,249） */
+      --sjs-bar-bg: #f9f9f9;          /* 导航条底色（取样 249,249,249） */
+      --sjs-ink: #000;                /* 未选中图标与文字（取样 0,0,0） */
+      --sjs-page-max: 431px;          /* 真机 CSS 宽度 */
+      --sjs-bar-h: 52px;              /* 导航内容区高度 */
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background-color: #f7f7f7;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 页面主体：留出底部导航的空间 */
+    .sjs_page {
+      width: 100%;
+      max-width: var(--sjs-page-max);
+      min-height: 100%;
+      margin: 0 auto;
+      padding: 24px 16px calc(var(--sjs-bar-h) + 24px);
+      background-color: #fff;
+    }
+
+    .sjs_page_title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .sjs_page_desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #8a8a8a;
+    }
+
+    /* --------------------------------------------------------------------------
+       底部导航：固定、自适应宽度、五等分
+       -------------------------------------------------------------------------- */
+    .sjs_tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      z-index: 100;
+      display: flex;
+      width: 100%;
+      max-width: var(--sjs-page-max);
+      height: calc(var(--sjs-bar-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background-color: var(--sjs-bar-bg);
+      border-top: .5px solid #e6e6e6;
+      transform: translateX(-50%);
+    }
+
+    .sjs_tabbar_item {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 8px;
+      color: var(--sjs-ink);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sjs_tabbar_item.is_active {
+      color: var(--sjs-color-primary);
+    }
+
+    .sjs_tabbar_icon {
+      display: block;
+      flex: none;
+      width: 24px;
+      height: 24px;
+    }
+
+    .sjs_tabbar_label {
+      margin-top: 5.5px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="sjs_page">
+    <h1 class="sjs_page_title">下导航图标复刻</h1>
+    <p class="sjs_page_desc">
+      24001011009 申家硕 · 铁路12306 移动端模仿<br>
+      五个图标均为内联 SVG，按真机截图量取的坐标 1:1 绘制；导航条固定、五等分自适应宽度。
+    </p>
+  </div>
+
+  <!-- ========================= 底部导航 ========================= -->
+  <nav class="sjs_tabbar" aria-label="主导航">
+    <!-- 首页：外环（底部开口、顶端凸起）+ 中部横条 + 立柱 + 底轨 -->
+    <a class="sjs_tabbar_item is_active" href="#" aria-current="page">
+      <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.6 18.2A7.75 7.75 0 1 1 15.9 18.2"/>
+        <rect x="10.6" y="1.5" width="2.8" height="3.3" rx="1.2" fill="currentColor" stroke="none"/>
+        <rect x="8.6" y="10.1" width="6.3" height="3.3" rx="1.6" fill="currentColor" stroke="none"/>
+        <path d="M11.95 13.2V21" stroke-width="1.8"/>
+        <rect x="6.1" y="21" width="11.8" height="1.4" rx=".7" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="sjs_tabbar_label">首页</span>
+    </a>
+
+    <!-- 出行服务：行李箱（提手 + 箱体 + 两条竖向拉链 + 两只脚） -->
+    <a class="sjs_tabbar_item" href="#">
+      <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.6" y="5.6" width="16.75" height="13.75" rx="1.2"/>
+        <path d="M8.1 5.6V3.6a1.1 1.1 0 0 1 1.1-1.1h5.2a1.1 1.1 0 0 1 1.1 1.1v2"/>
+        <path d="M9 9.4v6.7"/>
+        <path d="M15 9.4v6.7"/>
+        <path d="M7.6 19.4V21.6" stroke-linecap="butt"/>
+        <path d="M15.1 19.4V21.6" stroke-linecap="butt"/>
+      </svg>
+      <span class="sjs_tabbar_label">出行服务</span>
+    </a>
+
+    <!-- 订单：单据（外框 + 一短一长两条文字线） -->
+    <a class="sjs_tabbar_item" href="#">
+      <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.9" y="2.6" width="16.2" height="18.8" rx="1.2"/>
+        <path d="M8.4 7.6h3.7" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M8.1 12.9h7.5" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="sjs_tabbar_label">订单</span>
+    </a>
+
+    <!-- 铁路会员：菱形徽章 + 微笑弧线 -->
+    <a class="sjs_tabbar_item" href="#">
+      <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1.4 9.1 11.4 3.4 22.6 9.4 11.4 21.1Z"/>
+        <path d="M7.7 8.8A4.1 2.2 0 0 0 15.9 8.8" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="sjs_tabbar_label">铁路会员</span>
+    </a>
+
+    <!-- 我的：头像圆 + 肩部弧 -->
+    <a class="sjs_tabbar_item" href="#">
+      <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="butt" aria-hidden="true">
+        <circle cx="11.75" cy="6.5" r="4"/>
+        <path d="M3.25 22A8.8 6.5 0 0 1 20.85 22"/>
+      </svg>
+      <span class="sjs_tabbar_label">我的</span>
+    </a>
+  </nav>
+</body>
+</html>

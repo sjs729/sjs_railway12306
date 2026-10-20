@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 订单页面模仿 —— 高级网页设计I 课程项目">
+  <!-- 高级网页设计I · 申家硕 24001011009 · 计算机24010 · 创建 2026-10-11 · 修改 2026-12-03 -->
+  <title>订单 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/orders.css">
+</head>
+<body>
+  <div class="sjs_page">
+    <header class="sjs_header_blue">
+      <span class="sjs_header_blue_side"></span>
+      <h1 class="sjs_header_blue_title">订单</h1>
+      <button class="sjs_order_invoice" id="sjsOrderInvoice" type="button">
+        <svg class="sjs_order_invoice_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5.6 2.8h12.8v18.4l-2.56-1.7-2.56 1.7-2.56-1.7-2.56 1.7-2.56-1.7z"/>
+          <path d="M8.6 7.6h6.8"/><path d="M8.6 11h6.8"/><path d="M8.6 14.4h4.4"/>
+        </svg>
+        <span>电子发票</span>
+      </button>
+    </header>
+
+    <main class="sjs_main sjs_main_flush sjs_order_main">
+      <!-- 分区标题 -->
+      <div class="sjs_order_bar">
+        <h2 class="sjs_order_bar_title" id="sjsOrderSectionTitle">火车票订单</h2>
+        <a class="sjs_order_bar_tip" href="#" id="sjsOrderTip">温馨提示</a>
+      </div>
+
+      <!-- 状态标签 -->
+      <nav class="sjs_order_tabs" aria-label="订单状态">
+        <ul class="sjs_order_tabs_list" id="sjsOrderTabs">
+          <li class="sjs_skeleton sjs_order_tab_placeholder"></li>
+        </ul>
+      </nav>
+
+      <!-- 当前状态下的订单 -->
+      <section class="sjs_order_result" aria-label="订单列表">
+        <ul class="sjs_order_list" id="sjsOrderList"></ul>
+      </section>
+
+      <!-- 其他业务订单入口 -->
+      <nav class="sjs_order_business" aria-label="其他订单类型">
+        <ul id="sjsOrderBusiness">
+          <li class="sjs_skeleton sjs_order_biz_placeholder"></li>
+        </ul>
+      </nav>
+
+      <button class="sjs_order_more" id="sjsOrderMore" type="button">
+        <span>查看更多</span>
+        <svg class="sjs_order_more_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>
+        </svg>
+      </button>
+
+      <footer class="sjs_footer">
+        <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+      </footer>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="sjs_tabbar" aria-label="主导航">
+      <a class="sjs_tabbar_item" href="./index.html" data-tab="index.html">
+        <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.6 18.2A7.75 7.75 0 1 1 15.9 18.2" stroke-width="1.8"/>
+          <rect x="10.6" y="1.5" width="2.8" height="3.3" rx="1.2" fill="currentColor" stroke="none"/>
+          <rect x="8.6" y="10.1" width="6.3" height="3.3" rx="1.6" fill="currentColor" stroke="none"/>
+          <path d="M11.95 13.2V21" stroke-width="1.8"/>
+          <rect x="6.1" y="21" width="11.8" height="1.4" rx=".7" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>首页</span>
+      </a>
+      <a class="sjs_tabbar_item" href="./service.html" data-tab="service.html">
+        <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.6" y="5.6" width="16.75" height="13.75" rx="1.2" stroke-width="2"/>
+          <path d="M8.1 5.6V3.6a1.1 1.1 0 0 1 1.1-1.1h5.2a1.1 1.1 0 0 1 1.1 1.1v2" stroke-width="2"/>
+          <path d="M9 9.4v6.7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 9.4v6.7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7.6 19.4V21.6" stroke-width="2" stroke-linecap="butt"/>
+          <path d="M15.1 19.4V21.6" stroke-width="2" stroke-linecap="butt"/>
+        </svg>
+        <span>出行服务</span>
+      </a>
+      <a class="sjs_tabbar_item is_active" href="./orders.html" data-tab="orders.html" aria-current="page">
+        <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.9" y="2.6" width="16.2" height="18.8" rx="1.2" stroke-width="2"/>
+          <path d="M8.4 7.6h3.7" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M8.1 12.9h7.5" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span>订单</span>
+      </a>
+      <a class="sjs_tabbar_item" href="./member.html" data-tab="member.html">
+        <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1.4 9.1 11.4 3.4 22.6 9.4 11.4 21.1Z" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M7.7 8.8A4.1 2.2 0 0 0 15.9 8.8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>铁路会员</span>
+      </a>
+      <a class="sjs_tabbar_item" href="./mine.html" data-tab="mine.html">
+        <svg class="sjs_tabbar_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11.75" cy="6.5" r="4" stroke-width="2"/>
+          <path d="M3.25 22A8.8 6.5 0 0 1 20.85 22" stroke-width="2" stroke-linecap="butt"/>
+        </svg>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pages/orders.js"></script>
+</body>
+</html>
