@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 行程助手（大模型能力演示）—— 高级网页设计I 课程项目">
+  <!-- 高级网页设计I · 申家硕 24001011009 · 计算机24010 · 创建 2026-12-03 · 修改 2026-12-03 -->
+  <title>行程助手 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/assistant.css">
+</head>
+<body>
+  <div class="sjs_page sjs_page_no_tabbar">
+    <header class="sjs_header">
+      <a class="sjs_header_back sjs_header_action_left" href="./index.html" aria-label="返回首页">
+        <svg class="sjs_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4.8 7.8 12 15 19.2"/>
+        </svg>
+      </a>
+      <h1 class="sjs_header_title">行程助手</h1>
+      <span class="sjs_header_action sjs_header_action_right" id="sjsAiMode">检测中</span>
+    </header>
+
+    <main class="sjs_main sjs_ai_main">
+
+      <!-- 说明 -->
+      <section class="sjs_ai_intro">
+        <p class="sjs_ai_intro_title">AI 出行建议</p>
+        <p class="sjs_ai_intro_desc">
+          填写出发地、目的地和日期，由大模型给出乘车方案与出行提示。
+          模型密钥保存在本地服务端，不会下发到浏览器。
+        </p>
+      </section>
+
+      <!-- 表单 -->
+      <section class="sjs_ai_form_card" aria-labelledby="sjsAiFormTitle">
+        <h2 class="sjs_sr_only" id="sjsAiFormTitle">填写出行信息</h2>
+
+        <form class="sjs_ai_form" id="sjsAiForm">
+          <div class="sjs_ai_row">
+            <label class="sjs_ai_label" for="sjsAiFrom">出发城市</label>
+            <input class="sjs_ai_input" id="sjsAiFrom" type="text"
+                   placeholder="如 郑州东" maxlength="16" value="郑州东">
+          </div>
+
+          <div class="sjs_ai_row">
+            <label class="sjs_ai_label" for="sjsAiTo">到达城市</label>
+            <input class="sjs_ai_input" id="sjsAiTo" type="text"
+                   placeholder="如 上海虹桥" maxlength="16" value="上海虹桥">
+          </div>
+
+          <div class="sjs_ai_row">
+            <label class="sjs_ai_label" for="sjsAiDate">出行日期</label>
+            <input class="sjs_ai_input" id="sjsAiDate" type="date">
+          </div>
+
+          <div class="sjs_ai_row">
+            <label class="sjs_ai_label" for="sjsAiNote">补充说明</label>
+            <input class="sjs_ai_input" id="sjsAiNote" type="text"
+                   placeholder="选填，如 带老人、想坐晚上车" maxlength="40">
+          </div>
+
+          <p class="sjs_ai_error" id="sjsAiError"></p>
+
+          <button class="sjs_btn sjs_btn_primary sjs_btn_block sjs_ai_submit"
+                  id="sjsAiSubmit" type="submit">获取出行建议</button>
+        </form>
+      </section>
+
+      <!-- 结果 -->
+      <section class="sjs_ai_result_card" id="sjsAiResultCard" hidden
+               aria-labelledby="sjsAiResultTitle" aria-live="polite">
+        <h2 class="sjs_ai_result_title" id="sjsAiResultTitle">
+          <span>建议</span>
+          <span class="sjs_ai_result_badge" id="sjsAiResultMode"></span>
+        </h2>
+        <div class="sjs_ai_result_body" id="sjsAiResult"></div>
+        <p class="sjs_ai_result_meta" id="sjsAiResultMeta"></p>
+      </section>
+
+      <footer class="sjs_footer">
+        <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+        <p>大模型能力由本地代理转发，密钥不进入前端代码</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pages/assistant.js"></script>
+</body>
+</html>

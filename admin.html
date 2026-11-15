@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 后台管理页面 —— 高级网页设计I 课程项目">
+  <!-- 高级网页设计I · 申家硕 24001011009 · 计算机24010 · 创建 2026-10-12 · 修改 2026-12-03 -->
+  <title>后台管理 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/admin.css">
+</head>
+<body>
+  <div class="sjs_page sjs_page_no_tabbar">
+    <header class="sjs_header">
+      <a class="sjs_header_back sjs_header_action_left" href="./index.html" aria-label="返回首页">
+        <svg class="sjs_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4.8 7.8 12 15 19.2"/>
+        </svg>
+      </a>
+      <h1 class="sjs_header_title">后台管理</h1>
+      <button class="sjs_header_action sjs_header_action_right" id="sjsAdLogout"
+              type="button">退出</button>
+    </header>
+
+    <main class="sjs_main sjs_ad_main">
+
+      <!-- 管理员信息 -->
+      <section class="sjs_ad_admin" aria-labelledby="sjsAdName">
+        <p class="sjs_ad_admin_name" id="sjsAdName">--</p>
+        <p class="sjs_ad_admin_role" id="sjsAdRole">--</p>
+        <p class="sjs_ad_admin_login" id="sjsAdLogin">最后登录：--</p>
+      </section>
+
+      <!-- 仪表盘：原生 Canvas 图表，数据来自 /api/admin/dashboard -->
+      <section class="sjs_ad_block" aria-labelledby="sjsAdDashTitle">
+        <h2 class="sjs_ad_block_title" id="sjsAdDashTitle">
+          <span>仪表盘</span>
+          <span class="sjs_ad_block_count" id="sjsAdDashHint">数据来自统计接口</span>
+        </h2>
+
+        <div class="sjs_ad_summary" id="sjsAdSummary">
+          <div class="sjs_ad_summary_cell">
+            <p class="sjs_ad_summary_label">订单总数</p>
+            <p class="sjs_ad_summary_value" id="sjsAdSumOrder">--</p>
+          </div>
+          <div class="sjs_ad_summary_cell">
+            <p class="sjs_ad_summary_label">成交金额</p>
+            <p class="sjs_ad_summary_value" id="sjsAdSumAmount">--</p>
+          </div>
+          <div class="sjs_ad_summary_cell">
+            <p class="sjs_ad_summary_label">车次总数</p>
+            <p class="sjs_ad_summary_value" id="sjsAdSumTrain">--</p>
+          </div>
+          <div class="sjs_ad_summary_cell">
+            <p class="sjs_ad_summary_label">站点总数</p>
+            <p class="sjs_ad_summary_value" id="sjsAdSumCity">--</p>
+          </div>
+        </div>
+
+        <p class="sjs_ad_chart_title">车次售出率</p>
+        <canvas class="sjs_ad_canvas" id="sjsAdBarChart" height="180"></canvas>
+
+        <p class="sjs_ad_chart_title">订单状态分布</p>
+        <canvas class="sjs_ad_canvas" id="sjsAdDonutChart" height="200"></canvas>
+
+        <p class="sjs_ad_chart_title">近 7 天订单量</p>
+        <canvas class="sjs_ad_canvas" id="sjsAdLineChart" height="160"></canvas>
+      </section>
+
+      <!-- 实体管理：三个 Tab -->
+      <section class="sjs_ad_block" aria-labelledby="sjsAdManageTitle">
+        <h2 class="sjs_ad_block_title" id="sjsAdManageTitle">
+          <span>数据管理</span>
+          <span class="sjs_ad_block_count" id="sjsAdManageCount"></span>
+        </h2>
+
+        <div class="sjs_ad_tabs" role="tablist">
+          <button class="sjs_ad_tab is_active" type="button" role="tab"
+                  aria-selected="true" data-entity="trains">车次</button>
+          <button class="sjs_ad_tab" type="button" role="tab"
+                  aria-selected="false" data-entity="orders">订单</button>
+          <button class="sjs_ad_tab" type="button" role="tab"
+                  aria-selected="false" data-entity="news">资讯</button>
+        </div>
+
+        <form class="sjs_ad_search" id="sjsAdSearchForm" role="search">
+          <input class="sjs_ad_search_input" id="sjsAdSearchInput" type="search"
+                 placeholder="输入关键词搜索" aria-label="搜索">
+          <button class="sjs_ad_search_btn" type="submit">搜索</button>
+          <button class="sjs_ad_add_btn" id="sjsAdAdd" type="button">+ 新增</button>
+        </form>
+
+        <div class="sjs_ad_head_row" id="sjsAdHeadRow"></div>
+        <ul class="sjs_ad_list" id="sjsAdList">
+          <li class="sjs_skeleton sjs_ad_row_placeholder"></li>
+        </ul>
+
+        <div class="sjs_ad_pager" id="sjsAdPager">
+          <button class="sjs_ad_pager_btn" id="sjsAdPrev" type="button">上一页</button>
+          <span class="sjs_ad_pager_info" id="sjsAdPageInfo">1 / 1</span>
+          <button class="sjs_ad_pager_btn" id="sjsAdNext" type="button">下一页</button>
+        </div>
+      </section>
+
+      <footer class="sjs_footer">
+        <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+        <p>后台管理页面为课程演示页面，数据均为虚构内容</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ================= 编辑弹层 ================= -->
+  <div class="sjs_modal" id="sjsAdModal" role="dialog" aria-modal="true"
+       aria-labelledby="sjsAdModalTitle" hidden>
+    <div class="sjs_modal_mask" id="sjsAdModalMask"></div>
+    <div class="sjs_modal_panel">
+      <h2 class="sjs_modal_title" id="sjsAdModalTitle">新增</h2>
+      <form class="sjs_modal_form" id="sjsAdForm">
+        <div class="sjs_modal_fields" id="sjsAdFields"></div>
+        <p class="sjs_modal_error" id="sjsAdFormError"></p>
+        <div class="sjs_modal_actions">
+          <button class="sjs_modal_btn" id="sjsAdCancel" type="button">取消</button>
+          <button class="sjs_modal_btn is_primary" id="sjsAdSubmit" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/chart.js"></script>
+  <script src="./js/pages/admin.js"></script>
+</body>
+</html>
