@@ -579,3 +579,26 @@
   pointer-events: none;
   z-index: 0;
 }
+
+/* --------------------------------------------------------------------------
+   宫格项可点击（2026-12-03 新增）
+   li 负责占位，内部的 a / button 铺满整格，保证点击热区正常
+   -------------------------------------------------------------------------- */
+.sjs_services_link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sjs_services_item .sjs_services_tag {
+  pointer-events: none;
+}

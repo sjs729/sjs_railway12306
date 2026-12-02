@@ -315,3 +315,92 @@
     font-size: 22px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   AI 行程助手入口（2026-12-03 新增）
+   -------------------------------------------------------------------------- */
+.sjs_ai_entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 14px 14px;
+  background: linear-gradient(120deg, #f0f7ff 0%, #e4f0fe 100%);
+  border: 1px solid #d8e8fb;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ai_entry:active {
+  transform: scale(.985);
+}
+
+.sjs_ai_entry_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background-color: var(--sjs-color-primary);
+  border-radius: 11px;
+}
+
+.sjs_ai_entry_icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_ai_entry_text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sjs_ai_entry_title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_ai_entry_desc {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--sjs-color-text-sub);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sjs_ai_entry_tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(120deg, #6bb4ff 0%, #3b99fb 100%);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_ai_entry_arrow {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.sjs_ai_entry_arrow svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #b9cde5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

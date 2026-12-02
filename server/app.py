@@ -156,7 +156,7 @@ def api_home(_params):
     hq = query_one('SELECT * FROM sjs_home_query LIMIT 1') or {}
 
     cities = query('SELECT name FROM sjs_cities WHERE is_hot = 1 ORDER BY sort_order')
-    services = query('SELECT id, name, icon, tag FROM sjs_home_services ORDER BY sort_order')
+    services = query('SELECT id, name, icon, tag, link FROM sjs_home_services ORDER BY sort_order')
     history = query('SELECT route FROM sjs_query_history ORDER BY sort_order')
     tabs = query("SELECT name FROM sjs_page_tabs WHERE scene = 'home' ORDER BY sort_order")
 
@@ -190,7 +190,8 @@ def api_home(_params):
             'desc': book.get('description', ''),
             'action': book.get('action_text', ''),
         },
-        'services': [compact(s, ['id', 'name', 'icon', 'tag']) for s in services],
+        'services': [compact(s, ['id', 'name', 'icon', 'tag', 'link'])
+                    for s in services],
     }
 
 

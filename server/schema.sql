@@ -92,6 +92,7 @@ CREATE TABLE sjs_home_services (
   name        VARCHAR(32) NOT NULL COMMENT '名称',
   icon        VARCHAR(32) NOT NULL COMMENT '图标名',
   tag         VARCHAR(16) DEFAULT NULL COMMENT '角标，如 优惠/直降',
+  link        VARCHAR(64) DEFAULT NULL COMMENT '点击跳转地址，为空表示演示占位',
   sort_order  INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='首页功能宫格';
 

@@ -164,8 +164,10 @@ def seed_home(conn, home):
                   book.get('desc', ''), book.get('action', ''))], '预约购票专区')
 
     services = home.get('services', [])
-    insert_many(conn, 'sjs_home_services', ['id', 'name', 'icon', 'tag', 'sort_order'],
-                [(s['id'], s['name'], s['icon'], s.get('tag'), i)
+    insert_many(conn, 'sjs_home_services',
+                ['id', 'name', 'icon', 'tag', 'link', 'sort_order'],
+                [(s['id'], s['name'], s['icon'], s.get('tag'),
+                  s.get('link'), i)
                  for i, s in enumerate(services)], '首页功能宫格')
 
 
@@ -355,6 +357,38 @@ def seed_admin(conn, admin):
                   t['sold'], t['capacity']) for t in trains], '后台车次管理')
 
 
+def seed_accounts(conn):
+    """
+    建立演示账号。
+    密码用 PBKDF2 加盐哈希，与 sjs_auth.hash_password 完全一致，
+    所以这些账号可以直接在前端登录页登录，数据库里看不到明文。
+    """
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sjs_auth
+
+    demos = [
+        ('sjsadmin', 'admin123456', '申家硕', 'admin'),
+        ('sjstest', 'test123456', '测试用户', 'user'),
+    ]
+
+    rows = []
+    for username, password, nickname, role in demos:
+        salt = sjs_auth.make_salt()
+        rows.append((
+            username,
+            sjs_auth.hash_password(password, salt),
+            salt,
+            nickname,
+            role,
+            datetime.now().replace(microsecond=0),
+        ))
+
+    insert_many(conn, 'sjs_accounts',
+                ['username', 'password_hash', 'salt', 'nickname', 'role', 'created_at'],
+                rows, '演示账号')
+
+
 def seed_news(conn, news):
     items = news.get('list', [])
     insert_many(conn, 'sjs_news', ['id', 'title', 'summary', 'publish_date', 'source', 'cover', 'sort_order'],
@@ -395,6 +429,7 @@ def main():
         seed_member(conn, load_json('member'))
         seed_admin(conn, load_json('admin-stats'))
         seed_news(conn, load_json('news'))
+        seed_accounts(conn)
 
         with conn.cursor() as cur:
             cur.execute('SET FOREIGN_KEY_CHECKS = 1')

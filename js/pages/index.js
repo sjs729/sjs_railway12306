@@ -154,7 +154,7 @@
     if (btnText && data.action) btnText.textContent = data.action;
   }
 
-  /** 常用功能宫格（15 项） */
+  /** 常用功能宫格（16 项，含 AI 行程助手） */
   function renderServices(list) {
     var box = ui.$('#sjsHomeServices');
     if (!box) return;
@@ -164,12 +164,40 @@
         ? '<span class="sjs_tag sjs_services_tag">' + ui.escapeHtml(item.tag) + '</span>'
         : '';
 
+      /* 有 link 的输出成 <a>，没有的输出成 <li>，点击逻辑在 initServicesClick 里统一处理 */
+      var inner =
+        tag +
+        '<span class="sjs_services_icon">' + iconSvg(item.icon) + '</span>' +
+        '<span class="sjs_services_name">' + ui.escapeHtml(item.name) + '</span>';
+
+      if (item.link) {
+        return '<li class="sjs_services_item">' +
+                 '<a class="sjs_services_link" href="' + ui.escapeHtml(item.link) + '"' +
+                 ' data-name="' + ui.escapeHtml(item.name) + '">' + inner + '</a>' +
+               '</li>';
+      }
+
       return '<li class="sjs_services_item">' +
-               tag +
-               '<span class="sjs_services_icon">' + iconSvg(item.icon) + '</span>' +
-               '<span class="sjs_services_name">' + ui.escapeHtml(item.name) + '</span>' +
+               '<button class="sjs_services_link" type="button"' +
+               ' data-name="' + ui.escapeHtml(item.name) + '">' + inner + '</button>' +
              '</li>';
     }).join('');
+  }
+
+  /** 宫格点击：有链接的直接跳，没有的给「演示占位」提示 */
+  function initServicesClick() {
+    var box = ui.$('#sjsHomeServices');
+    if (!box) return;
+
+    box.addEventListener('click', function (event) {
+      var link = event.target.closest('.sjs_services_link');
+      if (!link) return;
+
+      /* 真链接交给浏览器跳转，这里不用拦 */
+      if (link.tagName === 'A') return;
+
+      ui.toast(link.getAttribute('data-name') + '功能为演示占位，可先体验查询车票');
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -368,6 +396,7 @@
     }
   }
 
+  initServicesClick();
   initSwapStation();
   initQueryTabs();
   initDatePicker();
