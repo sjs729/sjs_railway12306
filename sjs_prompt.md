@@ -376,3 +376,19 @@ sk-107daf278acc430d8513b99fcb6e68ac 这个是我的 DeepSeek 的 API key，你�
   deepseek-v4-pro, but you passed DeepSeek-V4.1-Flash`，说明模型名不合法。
   把默认模型名改为 `deepseek-flash` 后返回 200，真实调用跑通。
   代理启动时显示「模式：真实调用」，前端页面右上角同步显示「真实调用」。
+
+---
+
+## 第 22 条 · 2026-12-03 20:15 —— 发布到 GitHub 并开启 Pages
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+发布网址在线访问这个用 github 吧，你帮我创建一个新的仓库
+```
+
+- **产出与修改**：仓库 `sjs729/sjs_railway12306` 已创建（公开），
+  本地 8 次提交推送为 `main` 分支；开启 GitHub Pages 后站点地址为
+  `https://sjs729.github.io/sjs_railway12306/`，14 个页面与 10 个静态资源全部返回 200。
+  线上没有本机接口服务，页面自动降级读 `data/*.json`，正好验证了双数据源设计。
