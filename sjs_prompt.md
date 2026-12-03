@@ -359,3 +359,20 @@
   `data/home.json`、`sjs_home_services` 表、`app.py` 查询三处同步；
   宫格项支持 `link` 字段，有链接的直接跳转，没有的给轻提示；
   我的页面新增「行程助手」入口卡片。
+
+---
+
+## 第 21 条 · 2026-12-03 19:45 —— 配置大模型密钥并修正模型名
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+sk-107daf278acc430d8513b99fcb6e68ac 这个是我的 DeepSeek 的 API key，你给我填上去吧
+```
+
+- **产出与修改**：密钥写入 `server/.sjs_llm_key`（已被 `.gitignore` 排除，不进仓库）。
+  首次调用返回 400，报错为 `The supported API model names are deepseek-flash,
+  deepseek-v4-pro, but you passed DeepSeek-V4.1-Flash`，说明模型名不合法。
+  把默认模型名改为 `deepseek-flash` 后返回 200，真实调用跑通。
+  代理启动时显示「模式：真实调用」，前端页面右上角同步显示「真实调用」。

@@ -21,7 +21,7 @@ sjs_llm_proxy.py —— 大模型行程助手（本地代理，密钥不进前�
 
 可选环境变量：
   SJS_LLM_ENDPOINT  模型服务地址，默认 https://api.deepseek.com/chat/completions
-  SJS_LLM_MODEL     模型名称，默认 DeepSeek-V4.1-Flash
+  SJS_LLM_MODEL     模型名称，默认 deepseek-flash
   SJS_LLM_PORT      本代理端口，默认 8010
 """
 import json
@@ -39,7 +39,7 @@ HOST = os.environ.get('SJS_LLM_HOST', '127.0.0.1')
 PORT = int(os.environ.get('SJS_LLM_PORT', '8010'))
 ENDPOINT = os.environ.get(
     'SJS_LLM_ENDPOINT', 'https://api.deepseek.com/chat/completions')
-MODEL = os.environ.get('SJS_LLM_MODEL', 'DeepSeek-V4.1-Flash')
+MODEL = os.environ.get('SJS_LLM_MODEL', 'deepseek-flash')
 
 # 系统提示词：约束模型只回答出行相关、只输出简洁建议
 SYSTEM_PROMPT = (

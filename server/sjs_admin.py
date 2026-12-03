@@ -345,10 +345,19 @@ def list_news(conn, params):
 def create_news(conn, payload):
     news_id = (payload.get('id') or '').strip()
     if not news_id:
+        # 统一生成 n1 / n2 / n3 这样的编号。
+        # 不能直接 CAST(id AS UNSIGNED)：现有 id 是 'n1' 这类带前缀的字符串，
+        # CAST 后全是 0，会导致新编号永远是 1。
         with conn.cursor() as cur:
-            cur.execute('SELECT MAX(CAST(id AS UNSIGNED)) AS m FROM sjs_news')
-            row = cur.fetchone()
-        news_id = str((row['m'] or 0) + 1)
+            cur.execute(
+                "SELECT id FROM sjs_news WHERE id REGEXP '^n[0-9]+$'")
+            numbers = []
+            for row in cur.fetchall():
+                try:
+                    numbers.append(int(str(row['id'])[1:]))
+                except (TypeError, ValueError):
+                    continue
+        news_id = 'n' + str((max(numbers) if numbers else 0) + 1)
 
     with conn.cursor() as cur:
         cur.execute('SELECT id FROM sjs_news WHERE id = %s', (news_id,))
