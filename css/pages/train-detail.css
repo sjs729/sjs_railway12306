@@ -100,55 +100,107 @@
   padding-bottom: 8px;
 }
 
-.sjs_td_seat {
+/* 四宫格：与确认订单页保持同一套视觉语言 */
+.sjs_td_seat_list {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sjs_td_seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--sjs-color-border);
+  padding: 13px 4px 11px;
+  background-color: #ffffff;
+  border: 1px solid #e6e9ee;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color var(--sjs-duration) var(--sjs-ease),
+              background-color var(--sjs-duration) var(--sjs-ease);
 }
 
-.sjs_td_seat:last-child {
-  border-bottom: 0;
+/* 选中态：蓝框 + 右下角对勾 */
+.sjs_td_seat.is_active {
+  background-color: #f4faff;
+  border-color: var(--sjs-color-primary);
 }
 
-.sjs_td_seat_radio {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--sjs-color-primary);
+.sjs_td_seat.is_active::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--sjs-color-primary);
+  border-radius: 0 0 8px 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.sjs_td_seat.is_active::before {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  z-index: 1;
+  width: 7px;
+  height: 4px;
+  border-left: 1.6px solid #ffffff;
+  border-bottom: 1.6px solid #ffffff;
+  transform: rotate(-45deg);
+}
+
+/* 无票：整格置灰，不可点 */
+.sjs_td_seat.is_sold {
+  background-color: #fafbfc;
+  border-color: #edeff2;
+  cursor: not-allowed;
+}
+
+.sjs_td_seat.is_sold .sjs_td_seat_name,
+.sjs_td_seat.is_sold .sjs_td_seat_price {
+  color: #c3c9d1;
 }
 
 .sjs_td_seat_name {
-  font-size: 15px;
-  color: var(--sjs-color-text-strong);
-}
-
-.sjs_td_seat_remain {
-  font-size: 13px;
-  color: var(--sjs-color-success);
-}
-
-.sjs_td_seat_remain.is_sold {
-  color: var(--sjs-color-text-weak);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
 }
 
 .sjs_td_seat_price {
-  min-width: 76px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--sjs-color-accent);
-  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e8721f;
 }
 
-.sjs_td_seat.is_disabled {
-  opacity: .55;
+.sjs_td_seat_remain {
+  font-size: 11.5px;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_td_seat_remain.is_sold {
+  color: #c3c9d1;
 }
 
 .sjs_td_seat_placeholder {
-  height: 50px;
-  margin: 6px 0;
+  height: 92px;
   border-radius: 8px;
+}
+
+/* 经停站无数据时的空态提示 */
+.sjs_td_stop_empty {
+  padding: 20px 0;
+  font-size: 13px;
+  color: var(--sjs-color-text-light);
+  text-align: center;
+  list-style: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -274,7 +326,8 @@
     font-size: 23px;
   }
 
-  .sjs_td_seat_price {
-    min-width: 64px;
+  /* 窄屏四宫格挤不下，改为两列两行 */
+  .sjs_td_seat_list {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

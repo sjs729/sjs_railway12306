@@ -17,6 +17,9 @@
 
   var WEEK = '日一二三四五六';
 
+  /* 当前选中的席别对象 { name, price, remain, code } */
+  var selectedSeat = null;
+
   /** 把 2026-10-13 显示成 2026-10-13 周二 */
   function withWeekday(isoDate) {
     var date = new Date(isoDate + 'T00:00:00');
@@ -44,27 +47,36 @@
     });
   }
 
-  /** 渲染席别余票 */
+  /** 渲染席别余票：四宫格，与确认订单页保持一致的视觉语言 */
   function renderSeats(list) {
     var box = ui.$('#sjsTdSeatList');
     if (!box) return;
 
-    box.innerHTML = list.map(function (item, index) {
-      var sold = item.remain <= 0;
-      var disabled = sold ? ' disabled' : '';
-      var checked = !sold && index === 2 ? ' checked' : '';
+    /* 默认选中第一个有票的席别 */
+    var firstAvailable = list.filter(function (s) { return s.remain > 0; })[0];
+    selectedSeat = firstAvailable || null;
 
-      return '<li class="sjs_td_seat' + (sold ? ' is_disabled' : '') + '">' +
-               '<input class="sjs_td_seat_radio" type="radio" name="seat" ' +
-                 'id="seat-' + ui.escapeHtml(item.code) + '" ' +
-                 'value="' + ui.escapeHtml(item.name) + '" ' +
-                 'data-price="' + item.price + '" data-remain="' + item.remain + '"' +
-                 ' data-name="' + ui.escapeHtml(item.name) + '"' + checked + disabled + '>' +
-               '<label class="sjs_td_seat_name" for="seat-' + ui.escapeHtml(item.code) + '">' +
-                 ui.escapeHtml(item.name) + '</label>' +
+    box.innerHTML = list.map(function (item) {
+      var sold = item.remain <= 0;
+      var active = !sold && selectedSeat && selectedSeat.code === item.code;
+
+      /* 卧铺类价格随铺位浮动，真机显示「起」；座席类不带 */
+      var isBerth = item.name.indexOf('卧') !== -1;
+
+      var cls = 'sjs_td_seat';
+      if (sold) cls += ' is_sold';
+      if (active) cls += ' is_active';
+
+      return '<li class="' + cls + '" data-code="' + ui.escapeHtml(item.code) + '"' +
+               ' data-name="' + ui.escapeHtml(item.name) + '"' +
+               ' data-price="' + item.price + '"' +
+               ' data-remain="' + item.remain + '"' +
+               (sold ? ' aria-disabled="true"' : ' role="radio" tabindex="0"') + '>' +
+               '<span class="sjs_td_seat_name">' + ui.escapeHtml(item.name) + '</span>' +
+               '<span class="sjs_td_seat_price">&#165;' + ui.formatMoney(item.price) +
+                 (isBerth ? '起' : '') + '</span>' +
                '<span class="sjs_td_seat_remain' + (sold ? ' is_sold' : '') + '">' +
-                 (sold ? '无票' : '余票 ' + item.remain + ' 张') + '</span>' +
-               '<span class="sjs_td_seat_price">&#165;' + ui.formatMoney(item.price) + '</span>' +
+                 (sold ? '无' : item.remain + '张') + '</span>' +
              '</li>';
     }).join('');
   }
@@ -73,6 +85,12 @@
   function renderStops(list) {
     var box = ui.$('#sjsTdStopList');
     if (!box) return;
+
+    /* 没有经停站数据时给明确提示，避免只留一个空标题 */
+    if (!list || !list.length) {
+      box.innerHTML = '<li class="sjs_td_stop_empty">该车次暂无经停站数据</li>';
+      return;
+    }
 
     box.innerHTML = list.map(function (item) {
       var terminal = item.order === 1 || item.arrive === '终到';
@@ -91,27 +109,52 @@
     }).join('');
   }
 
-  /** 效果 2：席别选择联动底部预订栏 */
-  function initSeatPicker() {
+  /** 效果 2：点击席别格子，联动底部预订栏的价格与余票 */
+  function initSeatPicker(list) {
     var box = ui.$('#sjsTdSeatList');
-    var price = ui.$('#sjsTdBarPrice');
-    var tip = ui.$('#sjsTdBarTip');
     if (!box) return;
 
-    function sync(input) {
-      if (!input) return;
-      if (price) price.innerHTML = '&#165;' + ui.formatMoney(input.getAttribute('data-price')) + ' 起';
-      if (tip) {
-        tip.textContent = input.getAttribute('data-name') + ' 余票 ' +
-                          input.getAttribute('data-remain') + ' 张';
-      }
-    }
+    box.addEventListener('click', function (event) {
+      var cell = event.target.closest('.sjs_td_seat');
+      if (!cell || cell.classList.contains('is_sold')) return;
 
-    box.addEventListener('change', function (event) {
-      if (event.target.name === 'seat') sync(event.target);
+      var code = cell.getAttribute('data-code');
+      var seat = list.filter(function (s) { return s.code === code; })[0];
+      if (!seat) return;
+
+      selectedSeat = seat;
+
+      ui.$$('.sjs_td_seat', box).forEach(function (node) {
+        node.classList.toggle('is_active',
+          node.getAttribute('data-code') === code);
+      });
+
+      syncBar();
     });
 
-    sync(box.querySelector('.sjs_td_seat_radio:checked'));
+    syncBar();
+  }
+
+  /** 把选中席别同步到底部预订栏 */
+  function syncBar() {
+    var price = ui.$('#sjsTdBarPrice');
+    var tip = ui.$('#sjsTdBarTip');
+
+    if (!selectedSeat) {
+      if (price) price.textContent = '--';
+      if (tip) tip.textContent = '当前车次暂无余票';
+      return;
+    }
+
+    var isBerth = selectedSeat.name.indexOf('卧') !== -1;
+
+    if (price) {
+      price.innerHTML = '&#165;' + ui.formatMoney(selectedSeat.price) +
+                        (isBerth ? ' 起' : '');
+    }
+    if (tip) {
+      tip.textContent = selectedSeat.name + ' 余票 ' + selectedSeat.remain + ' 张';
+    }
   }
 
   /**
@@ -123,16 +166,15 @@
     if (!button) return;
 
     button.addEventListener('click', function () {
-      var input = ui.$('.sjs_td_seat_radio:checked');
-      if (!input) {
-        ui.toast('当前车次所选席别无票，请更换席别');
+      if (!selectedSeat) {
+        ui.toast('当前车次暂无余票，请更换车次');
         return;
       }
 
       var params = new URLSearchParams();
       params.set('no', trainInfo.no || 'K558');
       if (trainInfo.date) params.set('date', trainInfo.date);
-      params.set('seat', input.getAttribute('data-name'));
+      params.set('seat', selectedSeat.name);
 
       window.location.href = './booking.html?' + params.toString();
     });
@@ -148,10 +190,10 @@
     try {
       var data = await api.getTrainDetail(no);
       renderHead(data);
-      renderSeats(data.seats);
-      renderStops(data.stops);
+      renderSeats(data.seats || []);
+      renderStops(data.stops || []);
 
-      initSeatPicker();
+      initSeatPicker(data.seats || []);
       initBook({ no: data.no, date: data.date });
     } catch (error) {
       ui.renderError(box, error.message);

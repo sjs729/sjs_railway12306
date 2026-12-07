@@ -244,6 +244,99 @@ def seed_trains(conn, trains, train_detail):
                  for s in stops], '经停站')
 
 
+def seed_all_stops(conn, trains):
+    """
+    为每个车次补齐经停站。
+
+    数据来源是 sjs_trains 里已有的始发/终到与历时，
+    中间站的到达与出发时间按站序线性分配，停留时间取 3-12 分钟，
+    保证时间轴首尾与车次主记录一致。
+    """
+    # 各线路的中间停靠站（按郑州 → 上海方向由北往南的实际顺序）
+    MIDDLE_STOPS = {
+        'G1972': ['商丘', '徐州东', '蚌埠南', '南京南', '常州北', '苏州北'],
+        'G1804': ['开封北', '商丘', '徐州东', '南京南', '镇江南', '苏州北'],
+        'D292':  ['开封北', '商丘', '徐州', '蚌埠', '南京', '无锡', '苏州'],
+        'D128':  ['商丘', '徐州', '淮安', '盐城', '南通', '太仓'],
+        'Z378':  ['商丘', '徐州', '蚌埠', '南京', '镇江', '常州', '无锡', '苏州'],
+        'Z166':  ['商丘', '徐州', '南京', '常州', '无锡', '苏州'],
+        'K1102': ['开封', '商丘', '徐州', '宿州', '蚌埠', '滁州', '南京',
+                  '镇江', '常州', '无锡', '苏州'],
+        'K558':  ['商丘', '徐州', '蚌埠', '南京', '常州', '无锡', '苏州'],
+    }
+
+    # 先查出已有经停站的车次，只补缺失的，避免与 seed_trains 重复插入
+    with conn.cursor() as cur:
+        cur.execute('SELECT DISTINCT train_no FROM sjs_train_stops')
+        already = {row['train_no'] if isinstance(row, dict) else row[0]
+                   for row in cur.fetchall()}
+
+    rows = []
+    for train in trains.get('list', []):
+        no = train['no']
+
+        # seed_trains 已经用 train-detail.json 灌过 K558 的经停站，这里跳过
+        if no in already:
+            continue
+
+        middles = MIDDLE_STOPS.get(no)
+        if not middles:
+            continue
+
+        # 始发与终到时间：从车次记录里解析出分钟数
+        def to_minutes(hhmm):
+            if not hhmm or ':' not in hhmm:
+                return None
+            parts = hhmm.split(':')
+            return int(parts[0]) * 60 + int(parts[1])
+
+        depart = to_minutes(train.get('departTime'))
+        arrive = to_minutes(train.get('arriveTime'))
+        if depart is None or arrive is None:
+            continue
+        # 跨零点的情况（如 00:18 → 14:12 不跨；03:40 → 19:52 不跨）
+        if arrive < depart:
+            arrive += 24 * 60
+
+        total = arrive - depart
+        count = len(middles) + 2          # 含首尾
+        step = total / (count - 1)        # 相邻站平均间隔
+
+        def fmt(minutes):
+            minutes = int(minutes) % (24 * 60)
+            return '%02d:%02d' % (minutes // 60, minutes % 60)
+
+        # 首站
+        rows.append((no, 1, train['fromStation'], '—',
+                     fmt(depart), '始发'))
+
+        # 中间站
+        for index, station in enumerate(middles, start=1):
+            arrive_at = depart + step * index
+            stay = 3 if 'K' in no else 4
+            if no.startswith('G'):
+                stay = 3
+            elif no.startswith('D'):
+                stay = 4
+            elif no.startswith('Z'):
+                stay = 5
+            else:
+                stay = 8
+
+            rows.append((no, index + 1, station,
+                         fmt(arrive_at - stay * 0.6),
+                         fmt(arrive_at + stay * 0.4),
+                         '%d分' % stay))
+
+        # 末站
+        rows.append((no, count, train['toStation'], fmt(arrive), '—', '终到'))
+
+    insert_many(conn, 'sjs_train_stops',
+                ['train_no', 'stop_order', 'station',
+                 'arrive_text', 'depart_text', 'stay'],
+                rows, '经停站')
+
+
 def seed_orders(conn, orders, order_detail):
     tabs = orders.get('tabs', [])
     insert_many(conn, 'sjs_page_tabs', ['id', 'scene', 'name', 'icon', 'sort_order'],
@@ -438,6 +531,7 @@ def main():
         seed_home(conn, load_json('home'))
         seed_service(conn, load_json('service'))
         seed_trains(conn, load_json('trains'), load_json('train-detail'))
+        seed_all_stops(conn, load_json('trains'))
         seed_orders(conn, load_json('orders'), load_json('order-detail'))
         seed_user(conn, load_json('user'))
         seed_member(conn, load_json('member'))
