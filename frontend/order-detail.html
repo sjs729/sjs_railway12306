@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 高级网页设计I · 姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 订单详情页面模仿 —— 高级网页设计I 课程项目">
+  <title>订单详情 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/order-detail.css">
+</head>
+<body>
+  <div class="sjs_page sjs_page_no_tabbar">
+    <header class="sjs_header">
+      <a class="sjs_header_back sjs_header_action_left" href="./orders.html" aria-label="返回订单列表">
+        <svg class="sjs_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4.8 7.8 12 15 19.2"/>
+        </svg>
+      </a>
+      <h1 class="sjs_header_title">订单详情</h1>
+      <span class="sjs_header_action"></span>
+    </header>
+
+    <main class="sjs_main sjs_main_flush sjs_od_main">
+
+      <!-- 状态区 -->
+      <section class="sjs_od_status" aria-labelledby="sjsOdStatus">
+        <p class="sjs_od_status_text" id="sjsOdStatus">已支付</p>
+        <p class="sjs_od_status_tip" id="sjsOdStatusTip">请在开车前 30 分钟到达车站，凭身份证件检票乘车</p>
+      </section>
+
+      <!-- 车次信息 -->
+      <section class="sjs_section sjs_od_train" aria-labelledby="sjsOdTrainTitle">
+        <h2 class="sjs_section_title sjs_sr_only" id="sjsOdTrainTitle">车次信息</h2>
+        <div class="sjs_od_train_head">
+          <span class="sjs_od_no" id="sjsOdNo">G705</span>
+          <span class="sjs_tag sjs_tag_blue" id="sjsOdType">高铁</span>
+          <span class="sjs_od_date" id="sjsOdDate">2026-10-13 周二</span>
+        </div>
+        <div class="sjs_od_route">
+          <div class="sjs_od_station">
+            <p class="sjs_od_time" id="sjsOdDepartTime">09:05</p>
+            <p class="sjs_od_station_name" id="sjsOdFrom">大连北</p>
+          </div>
+          <div class="sjs_od_duration" id="sjsOdDuration">4小时21分</div>
+          <div class="sjs_od_station sjs_od_station_right">
+            <p class="sjs_od_time" id="sjsOdArriveTime">13:26</p>
+            <p class="sjs_od_station_name" id="sjsOdTo">北京朝阳</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 乘客信息 -->
+      <section class="sjs_section" aria-labelledby="sjsOdPassengerTitle">
+        <h2 class="sjs_section_title" id="sjsOdPassengerTitle">乘客信息</h2>
+        <ul class="sjs_od_list" id="sjsOdPassengers">
+          <li class="sjs_skeleton sjs_skeleton_line"></li>
+        </ul>
+      </section>
+
+      <!-- 票价明细 -->
+      <section class="sjs_section" aria-labelledby="sjsOdFeeTitle">
+        <h2 class="sjs_section_title" id="sjsOdFeeTitle">票价明细</h2>
+        <ul class="sjs_od_list" id="sjsOdFees">
+          <li class="sjs_skeleton sjs_skeleton_line"></li>
+        </ul>
+      </section>
+
+      <!-- 订单信息 -->
+      <section class="sjs_section" aria-labelledby="sjsOdInfoTitle">
+        <h2 class="sjs_section_title" id="sjsOdInfoTitle">订单信息</h2>
+        <ul class="sjs_od_list" id="sjsOdInfo">
+          <li class="sjs_skeleton sjs_skeleton_line"></li>
+        </ul>
+      </section>
+
+      <footer class="sjs_footer">
+        <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+      </footer>
+    </main>
+
+    <!-- 底部操作栏 -->
+    <div class="sjs_od_bar" id="sjsOdActions">
+      <button class="sjs_btn sjs_btn_soft" type="button" disabled>加载中</button>
+    </div>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pages/order-detail.js"></script>
+</body>
+</html>

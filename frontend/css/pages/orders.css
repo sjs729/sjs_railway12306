@@ -1,0 +1,318 @@
+/* ==========================================================================
+   orders.css —— 样式文件
+   姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. 顶部电子发票入口
+   -------------------------------------------------------------------------- */
+.sjs_order_invoice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.sjs_order_invoice_icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   2. 分区标题条
+   -------------------------------------------------------------------------- */
+.sjs_order_main {
+  padding: 0 0 10px;
+}
+
+.sjs_order_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_order_bar_title {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_order_bar_tip {
+  font-size: 14px;
+  color: var(--sjs-color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. 状态标签
+   -------------------------------------------------------------------------- */
+.sjs_order_tabs {
+  background-color: var(--sjs-color-card);
+  border-bottom: 10px solid var(--sjs-color-bg);
+}
+
+.sjs_order_tabs_list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 16px 0 18px;
+}
+
+.sjs_order_tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-size: 14.5px;
+  color: var(--sjs-color-text-strong);
+  transition: color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_order_tab_icon {
+  width: 28px;
+  height: 28px;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_order_tab_icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sjs_order_tab.is_active {
+  color: var(--sjs-color-primary);
+  font-weight: 500;
+}
+
+.sjs_order_tab.is_active .sjs_order_tab_icon {
+  color: var(--sjs-color-primary);
+}
+
+.sjs_order_tab_placeholder {
+  height: 62px;
+  margin: 0 8px;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   4. 订单卡片
+   -------------------------------------------------------------------------- */
+.sjs_order_result {
+  background-color: var(--sjs-color-bg);
+}
+
+.sjs_order_result:empty,
+.sjs_order_list:empty {
+  display: none;
+}
+
+.sjs_order_list {
+  padding: 10px 10px 0;
+}
+
+.sjs_order_card {
+  display: block;
+  margin-bottom: 10px;
+  padding: 14px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_order_card:active {
+  transform: scale(.99);
+}
+
+.sjs_order_card_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sjs-color-border);
+}
+
+.sjs_order_card_date {
+  font-size: 13px;
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_order_card_status {
+  font-size: 13px;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_order_card_body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.sjs_order_station {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sjs_order_station_right {
+  text-align: right;
+}
+
+.sjs_order_station_time {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_order_station_name {
+  font-size: 12.5px;
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_order_card_middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_order_card_train {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_order_card_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--sjs-color-border);
+  font-size: 13px;
+  color: var(--sjs-color-text-sub);
+}
+
+.sjs_order_card_price {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sjs-color-accent);
+}
+
+.sjs_order_empty {
+  padding: 26px 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--sjs-color-text-light);
+  background-color: var(--sjs-color-card);
+}
+
+/* --------------------------------------------------------------------------
+   5. 其他业务订单入口
+   -------------------------------------------------------------------------- */
+.sjs_order_business {
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_order_biz_item {
+  position: relative;
+}
+
+.sjs_order_biz_item + .sjs_order_biz_item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 62px;
+  right: 14px;
+  height: 1px;
+  background-color: var(--sjs-color-border);
+}
+
+.sjs_order_biz_link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_order_biz_link:active {
+  background-color: #fafafa;
+}
+
+.sjs_order_biz_icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+  background-color: var(--biz-color, #f7c948);
+  border-radius: 9px;
+}
+
+.sjs_order_biz_icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sjs_order_biz_name {
+  font-size: 17px;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_order_biz_placeholder {
+  height: 62px;
+  margin: 6px 14px;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   6. 查看更多
+   -------------------------------------------------------------------------- */
+.sjs_order_more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 0 20px;
+  font-size: 15px;
+  color: var(--sjs-color-text-sub);
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_order_more_icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_order_more.is_open .sjs_order_more_icon {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 360px) {
+  .sjs_order_tab {
+    font-size: 12.5px;
+  }
+
+  .sjs_order_biz_name {
+    font-size: 15px;
+  }
+}

@@ -1,202 +1,132 @@
-# agents.md —— 项目规则
+# AGENTS.md —— 项目规则
 
-> 项目：铁路12306 移动端网站模仿 ·《高级网页设计I》三级项目
-> 作者：申家硕　学号：24001011009　班级：计算机24010
 > 本文件是给人和 AI 协作者看的项目约定，新增代码必须遵守。
+> 姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 
 ---
 
-## 一、命名约定
+## 项目结构与技术栈
 
-### 1.1 统一前缀 `sjs_`
+- 前端：`frontend/` 目录
+  - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接
+  - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；
+    `fonts/` 存放 iconfont 图标文件（如果有）
+- 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格，
+  所有接口以 `/api/` 为前缀，端口固定为 **8009**
+  （学号 24001011009 最后三位为 009，故 8xxx = 8009）
+- 使用 `express.static` 托管 `frontend/` 静态资源目录
+- 后端通过 `cors` 中间件开放全部跨域访问，本配置仅用于课程作业
+- 后端依赖安装：预先将 npm 源切换为国内镜像
 
-**本项目所有自定义标识符一律以 `sjs_` 开头。** `sjs` 取自作者姓名「申家硕」（Shen Jia Shuo）。
+  ```bash
+  npm config set registry https://registry.npmmirror.com
+  ```
 
-| 类别 | 规则 | 示例 |
-|---|---|---|
-| CSS 类名 | `sjs_模块_子元素`，最多三级 | `.sjs_page`、`.sjs_tabbar_item`、`.sjs_query_history_cell` |
-| CSS 自定义属性 | `--sjs-分类-用途` | `--sjs-color-primary`、`--sjs-space-md` |
-| HTML 的 id | `sjs` + 大驼峰 | `id="sjsQueryFrom"`、`id="sjsAdTrains"` |
-| JS 变量 / 函数 | `sjs` + 大驼峰（仅导出到全局时） | `sjsRenderTrainList()` |
-| JS 常量 | `SJS_` 全大写下划线 | `SJS_API_BASE`、`SJS_ROUTES` |
-| 全局命名空间 | `Sjs` + 大驼峰 | `SjsApi`、`SjsUI`、`SjsIcons`、`SjsCityPicker` |
-| 数据库表名 | `sjs_` 小写下划线 | `sjs_trains`、`sjs_orders` |
-| 状态类 | `is_` 开头，挂在 `sjs_` 类后 | `.sjs_tabbar_item.is_active` |
-
-**说明**：函数内部的作用域局部变量可以不加大驼峰前缀，但只要有意义、能读懂，
-且不与全局命名空间冲突即可；**凡是要挂到 `window` 上的，必须以 `Sjs` 开头。**
-
-### 1.2 禁止事项
-
-- 禁止出现 `shen_`、`Shen` 等历史前缀（历史记录文件 `sjs_prompt.md` 除外）
-- 禁止使用无意义命名：`div1`、`box2`、`a`、`temp`、`aaa`
-- 禁止中文文件名、中文目录名（`data/cities.json` 里的中文是数据内容，不是命名）
+- 后端依赖安装：`npm i 包名`
+- 数据库：MySQL（用户名 root、密码：`****`）
+- 数据库凭据写入 `backend/.env`（变量名：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），
+  **不得出现在代码或 AGENTS.md 中**；`.env` 同时加入 `.gitignore`
+- 根据后端的要求自行建立和修改数据库表，每张表建立后，
+  插入至少 **8 条**有真实业务意义的测试数据
 
 ---
 
-## 二、目录约定
+## 命名与注释
+
+- CSS 类名、JS 变量名、JS 函数名、数据库表名（及字段相关命名）
+  一律以 `sjs_` 开头
+- 每个文件头部包含注释块，格式固定为一行：
+
+  ```
+  姓名：sjs | 学号：24001011009 | 时间：yyyy-mm-dd | 大模型：DeepSeek-V4.1-Flash
+  ```
+
+---
+
+## 记录文件（一律追加写入，禁止覆盖已有内容）
+
+- `sjs_prompt.md`（项目根目录）：每次向 AI 发出开发指令后，
+  追加记录：时间 | 提示词全文 | 大模型名称
+- `backend/sjs_interface.md`：每次创建或修改接口后，追加：
+  接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间
+- `backend/sjs_database.md`：每次建表、改表或插入数据后，
+  按执行顺序追加对应 SQL 语句（含测试数据的 INSERT），
+  要求仅凭此文件即可在新机器上完整重建数据库
+- 统一 JSON 响应格式：
+
+  ```json
+  { "code": 0, "msg": "提示信息", "data": {} }
+  ```
+
+  `code=0` 表示成功，非 `0` 表示失败
+
+---
+
+## 前端约定
+
+- 服务器返回的数据和错误信息输出到浏览器控制台
+  （`console.log` / `console.error`）
+- 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；
+  文件名包含 `detail` 的页面除外
+
+---
+
+## 目录结构
 
 ```
 railway12306/
-├── *.html            各页面，首页固定为 index.html
-├── agents.md         本文件
-├── README.md         项目说明
-├── sjs_prompt.md     提示词记录（只追加，不覆盖）
-├── css/
-│   ├── base.css      设计令牌、重置、通用类
-│   ├── layout.css    页面骨架与导航
-│   ├── components.css 公共组件
-│   └── pages/        各页面专属样式，一页一个文件
-├── js/
-│   ├── api.js             统一接口层（SjsApi）
-│   ├── common.js          公共交互（SjsUI）
-│   ├── icons.js           图标库（SjsIcons）
-│   ├── citypicker.js      城市选择器（SjsCityPicker）
-│   ├── datepicker.js      日期选择器（SjsDatePicker）
-│   └── pages/             各页面脚本，一页一个文件
-├── data/             本地 mock 数据（模拟接口响应体）
-├── images/           图片资源，按 banner / news / icons 分类
-├── server/           数据库与接口服务
-│   ├── schema.sql    建表脚本
-│   ├── init_db.py    初始化数据
-│   └── app.py        接口服务
-├── tools/            开发辅助脚本
-└── docs/             文档
+├── frontend/                 前端（原生 HTML / CSS / JS）
+│   ├── css/
+│   │   ├── base.css          设计令牌、重置、通用类
+│   │   ├── layout.css        页面骨架、顶部栏、底部导航
+│   │   ├── components.css    公共组件
+│   │   └── pages/            各页面专属样式
+│   ├── js/
+│   │   ├── api.js            统一接口层
+│   │   ├── common.js         公共交互
+│   │   ├── icons.js          图标库（内联 SVG）
+│   │   ├── citypicker.js     全国站点选择器
+│   │   ├── datepicker.js     日期选择器
+│   │   ├── chart.js          原生 Canvas 图表
+│   │   ├── particle.js       粒子动画
+│   │   └── pages/            各页面脚本
+│   ├── fonts/                iconfont（本项目图标为内联 SVG，目录预留给字体图标）
+│   ├── images/               图片资源
+│   ├── data/                 本地 mock 数据（后端不可用时降级）
+│   └── *.html                页面
+├── backend/                  后端（Node.js + Express + MVC）
+│   ├── app.js                服务入口
+│   ├── config/db.js          MySQL 连接池
+│   ├── controllers/          控制器
+│   ├── models/               数据访问
+│   ├── routes/               路由
+│   ├── middlewares/          鉴权与错误处理
+│   ├── utils/                响应、密码、时间工具
+│   ├── seed/                 测试数据与测试脚本
+│   ├── .env                  数据库凭据（不提交）
+│   ├── sjs_interface.md      接口文档
+│   └── sjs_database.md       数据库文档
+├── tools/                    辅助脚本
+├── docs/                     参考文档
+├── AGENTS.md                 本文件
+└── sjs_prompt.md             提示词记录
 ```
 
 ---
 
-## 三、代码风格
+## 常用命令
 
-### 3.1 文件头注释
+```bash
+# 启动服务
+node backend/app.js
+# 或双击 start.bat
 
-**每个源文件开头必须有注释块，写明：项目名、作者、学号、创建时间。**
-HTML 用 `<!-- -->`，CSS 用 `/* */`，JS/Python 用对应注释。
+# 端到端接口测试（41 项断言）
+node backend/seed/sjs_test.js
 
-格式：
+# 补足测试数据（幂等）
+node backend/seed/sjs_seed_extra.js
 
-```js
-/* ==========================================================================
-   sjs_api.js —— 统一接口层
-   项目：铁路12306 移动端网站模仿
-   作者：申家硕　学号：24001011009　班级：计算机24010
-   创建：2026-10-08
-   修改：2026-12-03
-   ========================================================================== */
+# 前端静态一致性校验
+python tools/sjs_verify.py
 ```
-
-### 3.2 HTML
-
-- 每个页面必须有 `<header>`、`<main>`、`<footer>` 三部分
-- `<head>` 中必须有 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
-- 语义化标签优先：`<nav>`、`<section>`、`<article>`、`<ul>/<li>`
-- 图片必须有 `alt`，纯装饰性 SVG 加 `aria-hidden="true"`
-- 按钮用 `<button type="button">`，避免表单误提交
-
-### 3.3 CSS
-
-- **全站不使用 `float`，不使用 `<table>` 布局**；布局一律 Flexbox / Grid
-- 颜色、字号、间距、圆角**优先引用 `--sjs-*` 变量**，不写死数值
-- 字号用 `clamp()` 做流式缩放
-- 移动端优先，页面最大宽度 `--sjs-page-max: 480px`
-- 选择器嵌套层级不超过 3 层
-
-### 3.4 JavaScript
-
-- 严格模式：每个 IIFE 内 `'use strict';`
-- 使用 `const` / `let`，不用 `var`（历史遗留除外）
-- DOM 查询统一走 `SjsUI.$()` / `SjsUI.$$()`
-- 事件绑定统一 `addEventListener`，不用 `onclick` 属性
-- 页面脚本不直接调用 `fetch`，一律走 `SjsApi.*()`
-- 数据渲染前必须对用户可见文本做 `SjsUI.escapeHtml()`
-
-### 3.5 Python
-
-- 编码声明 `# -*- coding: utf-8 -*-`
-- 函数与变量小写加下划线
-- 常量全大写
-
----
-
-## 四、数据与接口约定
-
-- 所有接口返回统一结构：
-
-```json
-{ "code": 0, "message": "success", "data": { } }
-```
-
-- `code` 为 `0` 表示成功，非 `0` 为错误，`message` 给出原因
-- 前端 `SjsApi.request()` 自动拆包，页面只拿到 `data`
-- 接口路径接近 RESTful：列表 `/api/xxx`、详情 `/api/xxx/:id`
-- 需要登录的接口必须携带 token，未登录返回 `401`
-
----
-
-## 五、提示词记录约定
-
-**每次向 AI 提问前，先把记录追加写入 `sjs_prompt.md`，只追加不覆盖。**
-
-每条记录必须包含：
-
-1. 序号与时间（精确到分钟）
-2. 使用的模型名称
-3. 提示词全文
-4. 产出与修改说明
-
-模板：
-
-```markdown
-## 第 N 条 · 2026-12-03 18:20 —— 一句话概括
-
-- **使用模型**：模型名
-- **提示词**：
-
-```
-（提示词原文，不要改写）
-```
-
-- **产出与修改**：AI 给了什么，我改了什么，为什么改。
-```
-
----
-
-## 六、提交约定
-
-- 每次完成一个完整功能点提交一次，**禁止一次性大包提交**
-- 提交信息使用 Conventional Commits 前缀：
-  - `feat:` 新功能
-  - `fix:` 修复缺陷
-  - `docs:` 文档
-  - `style:` 样式调整
-  - `refactor:` 重构
-  - `chore:` 杂项
-- 示例：`feat: 新增后台车次管理增删改查`
-- 提交前确认：无 `node_modules`、无 `.env`、无 `.DS_Store`、无 `venv`
-
----
-
-## 七、禁止使用的技术与资源
-
-| 禁止项 | 说明 |
-|---|---|
-| Vue / React / Angular | 任何前端框架 |
-| jQuery | 任何 JS 库 |
-| Bootstrap / Tailwind | 任何 UI 框架或 CSS 框架 |
-| CDN 在线资源 | 所有资源必须本地存放 |
-| 带文字的截图当页面图片 | 页面文字一律由 HTML + CSS 实现 |
-
-**允许使用**：原生 HTML5 / CSS3 / ES6+，`ECharts`（图表，需本地引入）。
-
----
-
-## 八、检查清单
-
-提交前自检：
-
-- [ ] 新增的类名、id、变量都以 `sjs_` / `Sjs` / `SJS_` 开头
-- [ ] 文件头注释含姓名、学号、时间
-- [ ] 没有引入任何 CDN 或第三方框架
-- [ ] 没有 `float` 布局
-- [ ] 页面在 390×844 视口下显示正常
-- [ ] 提示词已追加到 `sjs_prompt.md`

@@ -1,0 +1,403 @@
+/* ==========================================================================
+   mine.css —— 样式文件
+   姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. 顶部用户信息（渐变蓝）
+   -------------------------------------------------------------------------- */
+.sjs_mine_header {
+  position: relative;
+  padding: 6px 14px 16px;
+  background: linear-gradient(180deg, #2489fb 0%, var(--sjs-color-primary) 62%, #56a9fb 100%);
+}
+
+.sjs_mine_tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  height: 40px;
+}
+
+.sjs_mine_tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #ffffff;
+  transition: opacity var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_mine_tool:active {
+  opacity: .6;
+}
+
+.sjs_mine_tool_icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_mine_profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sjs_mine_avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background-color: var(--sjs-color-card);
+  border: 2px solid rgba(255, 255, 255, .85);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_mine_info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sjs_mine_name {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: .5px;
+}
+
+.sjs_mine_badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sjs_mine_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 5px 0 10px;
+  font-size: 12.5px;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, .22);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_mine_badge_check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.sjs_mine_badge_placeholder {
+  width: 120px;
+  height: 24px;
+  border-radius: var(--sjs-radius-full);
+}
+
+/* --------------------------------------------------------------------------
+   2. 正文区
+   -------------------------------------------------------------------------- */
+.sjs_mine_main {
+  padding: 10px;
+}
+
+/* 快捷三项 */
+.sjs_shortcut {
+  padding: 0;
+}
+
+.sjs_shortcut_list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 14px 0;
+}
+
+.sjs_shortcut_item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_shortcut_item:active {
+  transform: scale(.94);
+}
+
+.sjs_shortcut_item + .sjs_shortcut_item::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 1px;
+  background-color: #ededed;
+}
+
+.sjs_shortcut_icon {
+  width: 36px;
+  height: 36px;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_shortcut_icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sjs_shortcut_name {
+  font-size: 15px;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_shortcut_placeholder {
+  height: 60px;
+  margin: 0 20px;
+  border-radius: 10px;
+}
+
+/* 学生预约购票服务横幅 */
+.sjs_mine_banner {
+  position: relative;
+  display: block;
+  margin-bottom: 10px;
+  padding: 30px 16px 34px;
+  text-align: center;
+  background: linear-gradient(120deg, #4fa2fb 0%, #2f7ef0 55%, #3f8ff5 100%);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sjs_mine_banner_title {
+  position: relative;
+  z-index: 2;
+  z-index: 2;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(20, 70, 150, .25);
+}
+
+.sjs_mine_banner_desc {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, .95);
+  letter-spacing: 3px;
+}
+
+.sjs_mine_banner_art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. 出行向导 / 常用功能
+   -------------------------------------------------------------------------- */
+.sjs_guide,
+.sjs_function {
+  padding: 0 10px 4px;
+}
+
+.sjs_guide_title {
+  padding: 14px 4px 12px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_guide_grid,
+.sjs_function_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sjs_guide_grid {
+  padding: 16px 0 12px;
+  background-color: #f4f9ff;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.sjs_function_grid {
+  padding: 16px 0 12px;
+}
+
+.sjs_guide_item,
+.sjs_function_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_guide_item:active,
+.sjs_function_item:active {
+  transform: scale(.94);
+}
+
+.sjs_guide_icon,
+.sjs_function_icon {
+  width: 34px;
+  height: 34px;
+}
+
+.sjs_guide_icon svg,
+.sjs_function_icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.sjs_guide_icon {
+  color: var(--sjs-color-primary);
+}
+
+.sjs_guide_icon svg {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_function_icon {
+  color: #3a3a3a;
+}
+
+.sjs_function_icon svg {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_guide_name,
+.sjs_function_name {
+  font-size: clamp(11px, 3.1vw, 13.5px);
+  color: var(--sjs-color-text-strong);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sjs_guide_placeholder,
+.sjs_function_placeholder {
+  height: 76px;
+  margin: 6px 8px;
+  border-radius: 10px;
+}
+
+@media (max-width: 360px) {
+  .sjs_mine_name {
+    font-size: 19px;
+  }
+
+  .sjs_mine_banner_title {
+    font-size: 22px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   AI 行程助手入口（2026-12-03 新增）
+   -------------------------------------------------------------------------- */
+.sjs_ai_entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 14px 14px;
+  background: linear-gradient(120deg, #f0f7ff 0%, #e4f0fe 100%);
+  border: 1px solid #d8e8fb;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_ai_entry:active {
+  transform: scale(.985);
+}
+
+.sjs_ai_entry_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background-color: var(--sjs-color-primary);
+  border-radius: 11px;
+}
+
+.sjs_ai_entry_icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_ai_entry_text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sjs_ai_entry_title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_ai_entry_desc {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--sjs-color-text-sub);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sjs_ai_entry_tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(120deg, #6bb4ff 0%, #3b99fb 100%);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_ai_entry_arrow {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.sjs_ai_entry_arrow svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #b9cde5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

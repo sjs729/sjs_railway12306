@@ -37,3 +37,7 @@ __pycache__/
 
 # 本地数据库导出（体积大，按需单独提交）
 *.sql.bak
+
+# pnpm 本地存储
+.pnpm-home/
+*.log

@@ -1,0 +1,290 @@
+/* ==========================================================================
+   login.css —— 样式文件
+   姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. 品牌头部
+   -------------------------------------------------------------------------- */
+.sjs_login_head {
+  position: relative;
+  padding: 0 20px 34px;
+  color: #ffffff;
+  text-align: center;
+  background: linear-gradient(180deg, #2f7fe8 0%, var(--sjs-color-primary) 60%, #6fb4f8 100%);
+  border-radius: 0 0 22px 22px;
+}
+
+.sjs_login_back {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+}
+
+.sjs_login_brand {
+  padding-top: 26px;
+}
+
+.sjs_login_logo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+}
+
+.sjs_login_title {
+  margin-top: 16px;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.sjs_login_sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .86);
+}
+
+/* --------------------------------------------------------------------------
+   2. 表单
+   -------------------------------------------------------------------------- */
+.sjs_login_main {
+  padding: 16px 16px 0;
+}
+
+.sjs_login_form {
+  padding: 20px 16px 24px;
+  background-color: var(--sjs-color-card);
+  border-radius: 16px;
+}
+
+.sjs_login_field {
+  margin-bottom: 18px;
+}
+
+.sjs_login_label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #7a7a7a;
+}
+
+.sjs_login_control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  background-color: #f5f7fa;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: border-color var(--sjs-duration) var(--sjs-ease),
+              background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_login_field.is_focus .sjs_login_control {
+  background-color: var(--sjs-color-card);
+  border-color: var(--sjs-color-primary);
+}
+
+.sjs_login_field.is_error .sjs_login_control {
+  background-color: #fff6f6;
+  border-color: #e64545;
+}
+
+.sjs_login_prefix {
+  flex-shrink: 0;
+  padding-right: 10px;
+  font-size: 15px;
+  color: var(--sjs-color-text-strong);
+  border-right: 1px solid #e2e6ea;
+}
+
+.sjs_login_input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  letter-spacing: .5px;
+  color: var(--sjs-color-text);
+}
+
+.sjs_login_input::placeholder {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--sjs-color-text-weak);
+}
+
+.sjs_login_code_btn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--sjs-color-primary);
+  background-color: var(--sjs-color-primary-soft);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_login_code_btn[disabled] {
+  color: #a8b2bd;
+  background-color: #eef1f4;
+  cursor: not-allowed;
+}
+
+.sjs_login_error {
+  min-height: 16px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #e64545;
+}
+
+/* --------------------------------------------------------------------------
+   3. 协议与提交
+   -------------------------------------------------------------------------- */
+.sjs_login_agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 18px;
+  font-size: 13px;
+  color: #7a7a7a;
+  cursor: pointer;
+}
+
+.sjs_login_agree_input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--sjs-color-primary);
+}
+
+.sjs_login_agree_text {
+  line-height: 1.5;
+}
+
+.sjs_login_link {
+  color: var(--sjs-color-primary);
+}
+
+.sjs_login_submit {
+  height: 50px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.sjs_login_tip {
+  margin-top: 14px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--sjs-color-text-light);
+}
+
+/* --------------------------------------------------------------------------
+   登录/注册：Tab 切换与图形验证码（2026-12-03 新增）
+   -------------------------------------------------------------------------- */
+.sjs_login_tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 3px;
+  background-color: #eef3fa;
+  border-radius: 10px;
+}
+
+.sjs_login_tab {
+  padding: 9px 0;
+  font-size: 14px;
+  color: #5b7593;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color var(--sjs-duration) var(--sjs-ease),
+              color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_login_tab.is_active {
+  color: var(--sjs-color-primary);
+  background-color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(59, 153, 251, .16);
+}
+
+.sjs_login_field.is_hidden {
+  display: none;
+}
+
+.sjs_login_eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sjs_login_eye svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #b3c2d4;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_login_eye.is_on svg {
+  stroke: var(--sjs-color-primary);
+}
+
+.sjs_login_captcha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 38px;
+  padding: 0;
+  background-color: #f2f7fe;
+  border: 1px solid #dbe7f4;
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sjs_login_captcha svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sjs_login_captcha_text {
+  font-size: 12px;
+  color: #9db2c9;
+}
+
+.sjs_login_form_error {
+  min-height: 18px;
+  margin: 8px 0 2px;
+  font-size: 12.5px;
+  color: #e04b4b;
+  text-align: center;
+}
+
+/* 登录 / 注册页互相跳转的链接（2026-12-07 新增） */
+.sjs_login_switch {
+  color: var(--sjs-color-primary);
+  text-decoration: none;
+}
+
+.sjs_login_switch:active {
+  opacity: .7;
+}

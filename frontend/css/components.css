@@ -1,0 +1,756 @@
+/* ==========================================================================
+   components.css —— 样式文件
+   姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. 白色卡片区块
+   -------------------------------------------------------------------------- */
+.sjs_section {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  background-color: var(--sjs-color-card);
+  border-radius: var(--sjs-radius-lg);
+  overflow: hidden;
+}
+
+.sjs_section_title {
+  padding: 14px 0 10px;
+  font-size: var(--sjs-fs-lg);
+  font-weight: 600;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_section_title_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sjs_section_more {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--sjs-fs-sm);
+  color: var(--sjs-color-text-light);
+}
+
+/* --------------------------------------------------------------------------
+   2. 按钮
+   -------------------------------------------------------------------------- */
+.sjs_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 16px;
+  font-size: var(--sjs-fs-md);
+  border-radius: var(--sjs-radius-md);
+  transition: opacity var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_btn:active {
+  opacity: .8;
+}
+
+.sjs_btn_primary {
+  color: #ffffff;
+  background-color: var(--sjs-color-primary);
+}
+
+.sjs_btn_soft {
+  color: var(--sjs-color-primary);
+  background-color: var(--sjs-color-primary-soft);
+}
+
+.sjs_btn_block {
+  display: flex;
+  width: 100%;
+}
+
+.sjs_btn_xl {
+  height: 46px;
+  font-size: var(--sjs-fs-lg);
+  font-weight: 500;
+  border-radius: var(--sjs-radius-md);
+}
+
+.sjs_btn[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   3. 角标标签（优惠 / 直降 / 上新 等）
+   -------------------------------------------------------------------------- */
+.sjs_tag {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 1;
+  color: #ffffff;
+  background-color: var(--sjs-color-accent);
+  border-radius: 8px 8px 8px 2px;
+}
+
+.sjs_tag_blue {
+  background-color: var(--sjs-color-primary);
+}
+
+.sjs_tag_gray {
+  color: var(--sjs-color-text-sub);
+  background-color: var(--sjs-color-border);
+}
+
+/* --------------------------------------------------------------------------
+   4. 列表
+   -------------------------------------------------------------------------- */
+.sjs_list_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 0;
+  font-size: var(--sjs-fs-md);
+  border-bottom: 1px solid var(--sjs-color-border);
+}
+
+.sjs_list_item:last-child {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. 骨架屏
+   -------------------------------------------------------------------------- */
+.sjs_skeleton {
+  background: linear-gradient(90deg, #f2f3f5 25%, #e8eaed 37%, #f2f3f5 63%);
+  background-size: 400% 100%;
+  border-radius: 6px;
+  animation: sjs_skeleton_loading 1.4s ease infinite;
+}
+
+.sjs_skeleton_line {
+  height: 12px;
+  margin-bottom: 8px;
+}
+
+.sjs_skeleton_block {
+  height: 72px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+@keyframes sjs_skeleton_loading {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sjs_skeleton {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. 空状态
+   -------------------------------------------------------------------------- */
+.sjs_empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 0;
+  font-size: var(--sjs-fs-sm);
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_empty_icon {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: #d5d8dd;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   7. 轻提示
+   -------------------------------------------------------------------------- */
+.sjs_toast {
+  position: fixed;
+  bottom: calc(var(--sjs-tabbar-h) + 30px);
+  left: 50%;
+  z-index: 999;
+  max-width: 76%;
+  padding: 9px 18px;
+  font-size: var(--sjs-fs-sm);
+  color: #ffffff;
+  text-align: center;
+  background-color: rgba(0, 0, 0, .76);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--sjs-duration) var(--sjs-ease),
+              transform var(--sjs-duration) var(--sjs-ease);
+  pointer-events: none;
+}
+
+.sjs_toast.is_show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   8. 全国城市选择器（components 级公共组件）
+   使用场景：首页定位城市、首页出发站 / 到达站、车票查询页出发站 / 到达站
+   由 js/citypicker.js 动态创建，这里只定义样式
+   ========================================================================== */
+
+.sjs_cp {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 400;
+}
+
+.sjs_cp[hidden] {
+  display: none;
+}
+
+.sjs_cp_panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  max-width: var(--sjs-page-max);
+  flex-direction: column;
+  background-color: var(--sjs-color-card);
+  transform: translateX(-50%) translateX(100%);
+  transition: transform .28s var(--sjs-ease);
+}
+
+.sjs_cp.is_open .sjs_cp_panel {
+  transform: translateX(-50%) translateX(0);
+}
+
+/* 顶栏 */
+.sjs_cp_head {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  color: #ffffff;
+  background: var(--sjs-header-flat);
+}
+
+.sjs_cp_title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.sjs_cp_close {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #ffffff;
+}
+
+.sjs_cp_close_icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sjs_cp_count {
+  position: absolute;
+  right: 14px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .85);
+}
+
+/* 搜索框 */
+.sjs_cp_search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin: 10px 12px 6px;
+  padding: 0 14px;
+  background-color: var(--sjs-color-bg);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_cp_search_icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--sjs-color-text-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sjs_cp_search_input {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.sjs_cp_search_input::placeholder {
+  font-size: 14px;
+  color: var(--sjs-color-text-weak);
+}
+
+.sjs_cp_clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+  background-color: var(--sjs-color-text-weak);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_cp_search.is_filled .sjs_cp_clear {
+  display: flex;
+}
+
+.sjs_cp_clear_icon {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* 列表主体 */
+.sjs_cp_body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 12px 30px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sjs_cp_label {
+  padding: 14px 2px 8px;
+  font-size: 12.5px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_cp_located_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--sjs-color-primary);
+  background-color: var(--sjs-color-primary-soft);
+  border-radius: var(--sjs-radius-md);
+}
+
+.sjs_cp_located_icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_cp_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.sjs_cp_city {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 4px;
+  font-size: 14px;
+  color: var(--sjs-color-text-strong);
+  background-color: var(--sjs-color-bg);
+  border-radius: var(--sjs-radius-md);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_cp_city:active {
+  background-color: var(--sjs-color-primary-soft);
+}
+
+.sjs_cp_city.is_active {
+  color: var(--sjs-color-primary);
+  font-weight: 500;
+  background-color: var(--sjs-color-primary-soft);
+}
+
+.sjs_cp_city em {
+  font-style: normal;
+  color: var(--sjs-color-primary);
+}
+
+/* A-Z 分组 */
+.sjs_cp_group_head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 2px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sjs-color-text-soft);
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_cp_group {
+  margin-bottom: 4px;
+}
+
+.sjs_cp_empty {
+  padding: 46px 0;
+  font-size: 13.5px;
+  text-align: center;
+  color: var(--sjs-color-text-light);
+}
+
+/* 右侧字母索引 */
+.sjs_cp_index {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  transform: translateY(-50%);
+}
+
+.sjs_cp_index_item {
+  padding: 0 4px;
+  font-size: 10.5px;
+  line-height: 1.32;
+  color: #5f6b7a;
+  border-radius: var(--sjs-radius-sm);
+}
+
+.sjs_cp_index_item:active {
+  color: #ffffff;
+  background-color: var(--sjs-color-primary);
+}
+
+.sjs_cp_index_item.is_active {
+  color: var(--sjs-color-primary);
+  font-weight: 600;
+}
+
+/* 搜索结果超出单次渲染上限时的提示 */
+.sjs_cp_more {
+  padding: 12px 2px 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sjs-color-text-light);
+  text-align: center;
+}
+
+/* ==========================================================================
+   9. 日期选择器（components 级公共组件）
+   按 12306「选择日期」页还原，由 js/datepicker.js 动态创建，这里只定义样式
+   ========================================================================== */
+
+.sjs_dp {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 400;
+}
+
+.sjs_dp[hidden] {
+  display: none;
+}
+
+.sjs_dp_panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  max-width: var(--sjs-page-max);
+  flex-direction: column;
+  background-color: var(--sjs-color-card);
+  transform: translateX(-50%) translateX(100%);
+  transition: transform .28s var(--sjs-ease);
+}
+
+.sjs_dp.is_open .sjs_dp_panel {
+  transform: translateX(-50%) translateX(0);
+}
+
+/* ---------- 顶栏 ---------- */
+.sjs_dp_head {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-bottom: 1px solid var(--sjs-color-border);
+}
+
+.sjs_dp_title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--sjs-color-text);
+}
+
+.sjs_dp_close {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_dp_close svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 星期表头 ---------- */
+.sjs_dp_weekdays {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 10px 0 8px;
+  border-bottom: 1px solid var(--sjs-color-border);
+}
+
+.sjs_dp_weekdays span {
+  font-size: 13px;
+  text-align: center;
+  color: var(--sjs-color-text-light);
+}
+
+/* ---------- 日期网格 ---------- */
+.sjs_dp_body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 6px 26px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sjs_dp_month_title {
+  padding: 14px 0 10px;
+  font-size: 17px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_dp_grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px 0;
+}
+
+.sjs_dp_blank {
+  height: 54px;
+}
+
+.sjs_dp_day {
+  display: flex;
+  width: 44px;
+  height: 54px;
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 10px;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_dp_day b {
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--sjs-color-text);
+  line-height: 1.1;
+}
+
+.sjs_dp_day s {
+  font-size: 10.5px;
+  text-decoration: none;
+  color: var(--sjs-color-text-weak);
+  line-height: 1;
+}
+
+.sjs_dp_day s.is_rest {
+  color: #e05a4d;
+}
+
+.sjs_dp_day.is_today b {
+  font-weight: 500;
+}
+
+.sjs_dp_day.is_today s {
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_dp_day.is_selected {
+  background-color: var(--sjs-color-primary);
+}
+
+.sjs_dp_day.is_selected b,
+.sjs_dp_day.is_selected s {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.sjs_dp_day.is_disabled b,
+.sjs_dp_day.is_disabled s {
+  color: #d2d2d2;
+}
+
+.sjs_dp_day.is_disabled {
+  background-color: transparent;
+}
+
+/* 日期选择器：月份分组容器与预售标记 */
+.sjs_dp_month {
+  padding-bottom: 4px;
+}
+
+.sjs_dp_day s.is_presale {
+  color: var(--sjs-color-text-weak);
+}
+
+/* ==========================================================================
+   10. 语义容器类
+   以下类只承担「结构分组」与「脚本选取钩子」的职责，具体视觉由内部元素实现。
+   显式声明 min-width: 0，避免作为 flex/grid 子项时被内容撑破。
+   ========================================================================== */
+
+.sjs_cp_located,
+.sjs_cp_hot,
+.sjs_cp_groups,
+.sjs_od_list,
+.sjs_od_station,
+.sjs_td_seat_list,
+.sjs_td_station,
+.sjs_td_stop_list,
+.sjs_td_bar_info,
+.sjs_ad_train_list,
+.sjs_ad_order_list,
+.sjs_news_related_list,
+.sjs_special,
+.sjs_check_list,
+.sjs_query_student_text {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   补充动画（2026-12-03）
+   时长与缓动统一引用 --sjs-duration / --sjs-ease，不硬编码
+   -------------------------------------------------------------------------- */
+
+/* 1. 骨架屏呼吸：数据加载时的占位条 */
+@keyframes sjs_breath {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+.sjs_skeleton {
+  animation: sjs_breath 1.4s var(--sjs-ease) infinite;
+}
+
+/* 2. 标签淡入：宫格角标「优惠 / 直降 / 上新」出现时 */
+@keyframes sjs_tag_in {
+  from { opacity: 0; transform: translateY(-3px) scale(.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sjs_services_tag {
+  animation: sjs_tag_in .4s var(--sjs-ease) both;
+}
+
+/* 3. 返回顶部浮现：滚动 240px 后按钮出现 */
+@keyframes sjs_backtop_in {
+  from { opacity: 0; transform: translateY(10px) scale(.86); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sjs_backtop.is_show {
+  animation: sjs_backtop_in .26s var(--sjs-ease) both;
+}
+
+/* 4. 按钮按下回弹：所有主按钮 */
+@keyframes sjs_btn_press {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(.965); }
+  100% { transform: scale(1); }
+}
+
+.sjs_btn_primary:active,
+.sjs_book_btn:active,
+.sjs_query_submit:active {
+  animation: sjs_btn_press .22s var(--sjs-ease);
+}
+
+/* 5. 骨架屏微光扫过：比纯呼吸更有「正在加载」的暗示 */
+@keyframes sjs_shimmer {
+  from { background-position: -180px 0; }
+  to   { background-position: 180px 0; }
+}
+
+.sjs_services_placeholder {
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, .8) 50%,
+    rgba(255, 255, 255, 0) 80%);
+  background-size: 180px 100%;
+  background-repeat: no-repeat;
+  animation: sjs_shimmer 1.5s var(--sjs-ease) infinite;
+}

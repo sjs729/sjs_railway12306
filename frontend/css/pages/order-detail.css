@@ -1,0 +1,145 @@
+/* ==========================================================================
+   order-detail.css —— 样式文件
+   姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+.sjs_od_main {
+  padding: 10px 10px 88px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 状态区
+   -------------------------------------------------------------------------- */
+.sjs_od_status {
+  margin-bottom: 10px;
+  padding: 20px 16px;
+  color: #ffffff;
+  background: linear-gradient(120deg, var(--sjs-color-primary) 0%, #2f7ef0 100%);
+  border-radius: 14px;
+}
+
+.sjs_od_status_text {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.sjs_od_status_tip {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .88);
+}
+
+/* --------------------------------------------------------------------------
+   2. 车次信息
+   -------------------------------------------------------------------------- */
+.sjs_od_train {
+  padding-bottom: 16px;
+}
+
+.sjs_od_train_head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 12px;
+}
+
+.sjs_od_no {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_od_date {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_od_route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sjs-color-border);
+}
+
+.sjs_od_station_right {
+  text-align: right;
+}
+
+.sjs_od_time {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_od_station_name {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_od_duration {
+  font-size: 12px;
+  color: var(--sjs-color-text-light);
+}
+
+/* --------------------------------------------------------------------------
+   3. 通用键值行
+   -------------------------------------------------------------------------- */
+.sjs_od_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--sjs-color-bg);
+}
+
+.sjs_od_row:last-child {
+  border-bottom: 0;
+}
+
+.sjs_od_row_label {
+  flex-shrink: 0;
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_od_row_value {
+  min-width: 0;
+  color: var(--sjs-color-text-strong);
+  text-align: right;
+}
+
+.sjs_od_row_value strong {
+  font-size: 16px;
+  color: var(--sjs-color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   4. 底部操作栏
+   -------------------------------------------------------------------------- */
+.sjs_od_bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  max-width: var(--sjs-page-max);
+  padding: 10px 14px;
+  background-color: var(--sjs-color-card);
+  border-top: 1px solid #ececec;
+  transform: translateX(-50%);
+}
+
+.sjs_od_bar .sjs_btn {
+  height: 40px;
+  padding: 0 22px;
+  font-size: 15px;
+}

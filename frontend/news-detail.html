@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 高级网页设计I · 姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 公告资讯详情页面模仿 —— 高级网页设计I 课程项目">
+  <title>公告资讯 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/news-detail.css">
+</head>
+<body>
+  <div class="sjs_page sjs_page_no_tabbar">
+    <header class="sjs_header">
+      <a class="sjs_header_back sjs_header_action_left" href="./index.html" aria-label="返回首页">
+        <svg class="sjs_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4.8 7.8 12 15 19.2"/>
+        </svg>
+      </a>
+      <h1 class="sjs_header_title">公告资讯</h1>
+      <button class="sjs_header_action sjs_header_action_right" id="sjsNewsShare" type="button">分享</button>
+    </header>
+
+    <main class="sjs_main sjs_news_main">
+      <article class="sjs_news_article" id="sjsNewsArticle">
+        <h2 class="sjs_news_title" id="sjsNewsTitle">加载中……</h2>
+        <p class="sjs_news_meta">
+          <span id="sjsNewsSource">—</span>
+          <span id="sjsNewsDate">—</span>
+        </p>
+        <img class="sjs_news_cover" id="sjsNewsCover" src="./images/news/news-01.svg"
+             alt="" width="120" height="90">
+        <div class="sjs_news_content" id="sjsNewsContent">
+          <p>正在获取资讯内容……</p>
+        </div>
+      </article>
+
+      <section class="sjs_section sjs_news_related" aria-labelledby="sjsNewsRelatedTitle">
+        <h2 class="sjs_section_title" id="sjsNewsRelatedTitle">相关资讯</h2>
+        <ul class="sjs_news_related_list" id="sjsNewsRelated">
+          <li class="sjs_skeleton sjs_skeleton_block"></li>
+        </ul>
+      </section>
+
+      <footer class="sjs_footer">
+        <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+        <p>资讯内容为演示用虚构文本</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pages/news-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 高级网页设计I · 姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 用户注册页面 —— 高级网页设计I 课程项目">
+  <title>注册 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/login.css">
+</head>
+<body>
+  <div class="sjs_page sjs_page_no_tabbar">
+    <header class="sjs_login_head">
+      <a class="sjs_login_back" href="./login.html" aria-label="返回登录">
+        <svg class="sjs_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4.8 7.8 12 15 19.2"/>
+        </svg>
+      </a>
+      <p class="sjs_login_brand">
+        <svg class="sjs_login_logo" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#ffffff" opacity=".2"/>
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <path d="M32 12v40" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M20 24h24" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M20 40h24" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </p>
+      <h1 class="sjs_login_title">注册铁路12306 账号</h1>
+      <p class="sjs_login_sub">注册后可查询车票、管理订单与会员权益</p>
+    </header>
+
+    <main class="sjs_main sjs_login_main">
+      <form class="sjs_login_form" id="sjsRegisterForm" novalidate>
+        <!-- 用户名 -->
+        <div class="sjs_login_field" id="sjsRegFieldUser">
+          <label class="sjs_login_label" for="sjsRegUser">用户名</label>
+          <div class="sjs_login_control">
+            <input class="sjs_login_input" id="sjsRegUser" name="username" type="text"
+                   maxlength="20" placeholder="3-20 个字符，中英文或数字"
+                   autocomplete="username">
+          </div>
+          <p class="sjs_login_error" id="sjsRegUserError"></p>
+        </div>
+
+        <!-- 昵称 -->
+        <div class="sjs_login_field" id="sjsRegFieldNick">
+          <label class="sjs_login_label" for="sjsRegNick">昵称</label>
+          <div class="sjs_login_control">
+            <input class="sjs_login_input" id="sjsRegNick" name="nickname" type="text"
+                   maxlength="16" placeholder="不填则与用户名相同">
+          </div>
+          <p class="sjs_login_error" id="sjsRegNickError"></p>
+        </div>
+
+        <!-- 手机号 -->
+        <div class="sjs_login_field" id="sjsRegFieldPhone">
+          <label class="sjs_login_label" for="sjsRegPhone">手机号（选填）</label>
+          <div class="sjs_login_control">
+            <span class="sjs_login_prefix">+86</span>
+            <input class="sjs_login_input" id="sjsRegPhone" name="phone" type="tel"
+                   inputmode="numeric" maxlength="11" placeholder="11 位手机号"
+                   autocomplete="tel">
+          </div>
+          <p class="sjs_login_error" id="sjsRegPhoneError"></p>
+        </div>
+
+        <!-- 密码 -->
+        <div class="sjs_login_field" id="sjsRegFieldPass">
+          <label class="sjs_login_label" for="sjsRegPass">密码</label>
+          <div class="sjs_login_control">
+            <input class="sjs_login_input" id="sjsRegPass" name="password" type="password"
+                   maxlength="32" placeholder="至少 6 位" autocomplete="new-password">
+            <button class="sjs_login_eye" id="sjsRegEye" type="button"
+                    aria-label="显示或隐藏密码">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="2.8"/>
+              </svg>
+            </button>
+          </div>
+          <p class="sjs_login_error" id="sjsRegPassError"></p>
+        </div>
+
+        <!-- 确认密码 -->
+        <div class="sjs_login_field" id="sjsRegFieldPass2">
+          <label class="sjs_login_label" for="sjsRegPass2">确认密码</label>
+          <div class="sjs_login_control">
+            <input class="sjs_login_input" id="sjsRegPass2" name="password2" type="password"
+                   maxlength="32" placeholder="再次输入密码" autocomplete="new-password">
+          </div>
+          <p class="sjs_login_error" id="sjsRegPass2Error"></p>
+        </div>
+
+        <!-- 图形验证码 -->
+        <div class="sjs_login_field" id="sjsRegFieldCap">
+          <label class="sjs_login_label" for="sjsRegCap">图形验证码</label>
+          <div class="sjs_login_control">
+            <input class="sjs_login_input" id="sjsRegCap" name="captcha" type="text"
+                   maxlength="4" inputmode="numeric" placeholder="输入右侧 4 位数字"
+                   autocomplete="off">
+            <button class="sjs_login_captcha" id="sjsRegCaptcha" type="button"
+                    aria-label="点击刷新验证码">
+              <span class="sjs_login_captcha_text">加载中</span>
+            </button>
+          </div>
+          <p class="sjs_login_error" id="sjsRegCapError"></p>
+        </div>
+
+        <!-- 协议 -->
+        <label class="sjs_login_agree">
+          <input class="sjs_login_agree_input" id="sjsRegAgree" type="checkbox">
+          <span class="sjs_login_agree_text">
+            我已阅读并同意
+            <a class="sjs_login_link" href="#" data-name="服务协议">《服务协议》</a>
+            与
+            <a class="sjs_login_link" href="#" data-name="隐私政策">《隐私政策》</a>
+          </span>
+        </label>
+
+        <p class="sjs_login_form_error" id="sjsRegFormError"></p>
+
+        <button class="sjs_btn sjs_btn_primary sjs_btn_block sjs_login_submit"
+                id="sjsRegSubmit" type="submit">注册</button>
+
+        <p class="sjs_login_tip">
+          已有账号？<a class="sjs_login_switch" href="./login.html">返回登录</a>
+        </p>
+      </form>
+    </main>
+
+    <footer class="sjs_footer">
+      <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+      <p>本页面为教学模仿作品，密码经加盐哈希存储，不保存明文</p>
+    </footer>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pages/register.js"></script>
+</body>
+</html>

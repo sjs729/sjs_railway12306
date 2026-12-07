@@ -4,6 +4,65 @@
 > 作者：申家硕　学号：24001011009　班级：计算机24010
 >
 > **本文件只追加，不覆盖。** 每一条记录包含：时间、使用模型、提示词全文、产出与修改说明。
+> 第 0 条为项目总规则（最早的第一条），编号从 0 起是为了留存全部历史记录、不改动既有编号。
+
+---
+
+## 第 0 条 · 2026-10-08 08:50 —— 项目总规则（最早的第一条）
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+【项目总规则 · 本项目所有开发必须遵守】
+
+## 项目结构与技术栈
+- 前端：frontend/ 目录
+  - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接
+  - 目录结构：frontend/ 下建 css/、js/、fonts/、images/ 子目录；
+    fonts/ 存放 iconfont 图标文件（如果有）
+- 后端：backend/ 目录，Node.js + Express，RESTful+MVC 风格，
+  所有接口以 /api/ 为前缀，端口固定为 8xxx（xxx 为本人学号最后三位，
+  本人学号 24001011009，最后三位 009，故端口为 8009）
+- 使用 express.static 托管 frontend/ 静态资源目录
+- 后端通过 cors 中间件开放全部跨域访问，本配置仅用于课程作业
+- 后端依赖安装：预先将 npm 源切换为国内镜像
+  npm config set registry https://registry.npmmirror.com
+- 后端依赖安装：npm i 包名
+- 数据库：MySQL（用户名 root、密码：****）
+- 数据库凭据写入 backend/.env（变量名：DB_USER、DB_PASSWORD、DB_HOST、DB_NAME），
+  不得出现在代码或 AGENTS.md 中；.env 同时加入 .gitignore
+- 根据后端的要求自行建立和修改数据库表，每张表建立后，
+  插入至少 8 条有真实业务意义的测试数据
+
+## 命名与注释
+- CSS 类名、JS 变量名、JS 函数名、数据库表名（及字段相关命名）一律以 sjs_ 开头
+- 每个文件头部包含注释块：
+  姓名：sjs | 学号：24001011009 | 时间：yyyy-mm-dd | 大模型：DeepSeek-V4.1-Flash
+
+## 记录文件（一律追加写入，禁止覆盖已有内容）
+- sjs_prompt.md（项目根目录）：每次向 AI 发出开发指令后，
+  追加记录：时间 | 提示词全文 | 大模型名称
+- backend/sjs_interface.md：每次创建或修改接口后，追加：
+  接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间
+- backend/sjs_database.md：每次建表、改表或插入数据后，
+  按执行顺序追加对应 SQL 语句（含测试数据的 INSERT），
+  要求仅凭此文件即可在新机器上完整重建数据库
+- 统一 JSON 响应格式：{ "code": 0, "msg": "提示信息", "data": {...} }
+  code=0 表示成功，非 0 表示失败
+
+## 前端约定
+- 服务器返回的数据和错误信息输出到浏览器控制台（console.log / console.error）
+- 新建 HTML 页面后，在 frontend/index.html 中追加超链接入口；
+  文件名包含 detail 的页面除外
+```
+
+- **产出与修改**：本条目是项目的最早规则，后续所有开发均受此约束。
+  说明两点：
+  1. 原始模板中的 `wy_` 前缀（老师姓名）与 `wangyao_prompt.md`、
+     `wy_interface.md`、`wy_database.md` 三个文件名，已按本人姓名拼音统一替换为
+     `sjs_` 前缀与 `sjs_prompt.md` / `sjs_interface.md` / `sjs_database.md`；
+  2. 同时生成了根目录 `AGENTS.md`，内容与本条一致，便于人和 AI 直接查阅。
 
 ---
 
@@ -636,3 +695,44 @@ Gitee 进行项目版本管理一定注意要有提交多次的痕迹
   2. 底部预订栏文案原本写死「二等座」，改为取实际选中席别；
   3. 经停站只有 K558 一个车次有数据，其余 7 个车次为空白 ——
      补 `sjs_train_stops` 数据，让每趟车都有完整经停站。
+
+
+---
+
+## 第 35 条 · 2026-12-07 18:40 —— 项目规则全面重构为 frontend/backend 结构
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+`
+在我的项目根目录创建 AGENTS.md，写入以下规则（节选）：
+- 前端：frontend/ 目录，原生 HTML/CSS/JS，禁止第三方库、框架、CDN
+- 后端：backend/ 目录，Node.js + Express，RESTful+MVC，接口 /api/ 前缀，
+  端口 8xxx（学号后三位 009 -> 8009）
+- express.static 托管 frontend/，cors 开放跨域
+- 数据库凭据写入 backend/.env，不得出现在代码中
+- 每张表至少 8 条真实业务意义的测试数据
+- 类名、变量、函数、表名一律 sjs_ 开头
+- 文件头：姓名 | 学号 | 时间 | 大模型
+- 统一响应 {code, msg, data}
+- sjs_prompt.md 追加记录提示词
+- backend/sjs_interface.md、sjs_database.md 追加记录
+我的学号为 009，姓名为 sjs，wy 是老师的名字要换成 sjs。
+你看一下我的代码符不符合上述要求，并且上述要求要放到 prompt 最早的第一条。
+`
+
+- **产出与修改**：按方案 A 全面重构。
+  1. 建立 rontend/（css/js/fonts/images/data + 19 个 HTML）与 ackend/（Node.js + Express + MVC 七层）；
+  2. 后端用 express.static 托管前端、cors 开放跨域，端口统一 8009；
+  3. 数据库凭据移入 ackend/.env 并加入 .gitignore；
+  4. 统一响应字段由 message 改为 msg；
+  5. 35 张表全部补足 8 条以上测试数据（共 3437 行）；
+  6. 81 个源文件头统一为规定格式；
+  7. 生成 ackend/sjs_interface.md 与 ackend/sjs_database.md；
+  8. 首页补齐全部页面超链接入口，接口层补 console.log / console.error；
+  9. 删除旧 Python 后端与一次性重构脚本；
+  10. 规则写入本文件第 0 条（最早的第一条），wy_ 全部替换为 sjs_。
+
+  重构中修复的两个缺陷：
+  · 验证码时间用 UTC 写入、本地时间读取，导致刚生成就判过期 → 统一改用本地时间工具；
+  · Express 4 不捕获 async 异常导致进程崩溃 → 全部路由加 syncHandler 包装。

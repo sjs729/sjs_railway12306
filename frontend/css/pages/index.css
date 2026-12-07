@@ -1,0 +1,737 @@
+/* ==========================================================================
+   index.css —— 样式文件
+   姓名：sjs | 学号：24001011009 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. 顶部区域（渐变蓝 + 城市 / 搜索 / 工具 + 通知条）
+   -------------------------------------------------------------------------- */
+.sjs_home_header {
+  position: relative;
+  padding: 4px 12px 24px;
+  background: var(--sjs-header-gradient);
+  overflow: hidden;
+}
+
+.sjs_home_topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+}
+
+.sjs_home_city {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sjs_home_city_arrow {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_home_search {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  background-color: rgba(255, 255, 255, .26);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_home_search_icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.sjs_home_search_input {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.sjs_home_search_input::placeholder {
+  color: rgba(255, 255, 255, .82);
+}
+
+.sjs_home_search_input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sjs_home_tools {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.sjs_home_tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, .38);
+  border-radius: var(--sjs-radius-full);
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_home_tool:active {
+  background-color: rgba(255, 255, 255, .42);
+}
+
+.sjs_home_tool_icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 通知条 */
+.sjs_home_notice {
+  position: relative;
+  z-index: 1;
+  min-height: 76px;
+  margin-top: 2px;
+  padding-right: 76px;
+}
+
+.sjs_home_notice_title {
+  position: relative;
+  z-index: 2;
+  max-width: 232px;   /* 与真机一致：文字区宽度受限后自然换行，而不是写死 <br> */
+  padding-top: 3px;
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.26;
+  color: #ffffff;
+  letter-spacing: .3px;
+  /* 真机是「白字 + 深蓝描边」：用多重 text-shadow 做外描边 */
+  text-shadow:
+    -2px -2px 0 #1e5eb8, 2px -2px 0 #1e5eb8,
+    -2px  2px 0 #1e5eb8, 2px  2px 0 #1e5eb8,
+    -2px  0   0 #1e5eb8, 2px  0   0 #1e5eb8,
+     0   -2px 0 #1e5eb8, 0    2px 0 #1e5eb8,
+     0      2px   5px rgba(12, 46, 94, .34);
+}
+
+.sjs_home_notice_hl {
+  color: #ffb020;
+}
+
+.sjs_home_notice_tag {
+  position: absolute;
+  top: 6px;
+  right: 92px;   /* 移到插画左侧，避免压住手机屏幕内容（与真机一致） */
+  z-index: 3;
+  padding: 2px 7px;
+  font-size: 11px;
+  color: var(--sjs-color-primary);
+  background-color: rgba(255, 255, 255, .92);
+  border-radius: var(--sjs-radius-sm);
+}
+
+.sjs_home_notice_sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, .24);
+  border-radius: var(--sjs-radius-full);
+}
+
+/* 通知条轮播指示点 */
+.sjs_home_notice_dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.sjs_home_notice_dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, .58);
+}
+
+.sjs_home_notice_dots span.is_active {
+  background-color: #ffffff;
+}
+
+.sjs_home_notice_art {
+  position: absolute;
+  top: -26px;
+  right: 2px;
+  width: 98px;
+  height: 126px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. 车票查询卡片
+   -------------------------------------------------------------------------- */
+.sjs_query {
+  position: relative;
+  z-index: 2;
+  margin: 0 10px 10px;
+}
+
+.sjs_query_tabs {
+  display: flex;
+  align-items: flex-end;
+  height: 52px;
+  background-color: var(--sjs-color-tabstrip);
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+
+.sjs_query_tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333940;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_query_tab_icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sjs_query_tab.is_active {
+  position: relative;
+  height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--sjs-color-primary);
+  background-color: var(--sjs-color-card);
+  border-radius: 14px 0 0 0;
+}
+
+.sjs_query_tab.is_active::after {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  width: 26px;
+  height: 3px;
+  background-color: var(--sjs-color-primary);
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.sjs_query_body {
+  /* 内边距按真机量得：卡片左边缘 10px + 内边距 28px = 内容左起 38px */
+  padding: 0 28px 14px;
+  background-color: var(--sjs-color-card);
+  border-radius: 0 0 14px 14px;
+}
+
+.sjs_query_cities {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid var(--sjs-color-border);
+}
+
+.sjs_query_city {
+  flex: 1;
+  min-width: 0;
+  font-size: 32px;
+  font-weight: 600;
+  color: #1b1b1b;
+  letter-spacing: 1px;
+}
+
+.sjs_query_city_right {
+  text-align: right;
+}
+
+.sjs_query_swap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_query_swap_icon {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_query_swap.is_spin .sjs_query_swap_icon {
+  transform: rotate(180deg);
+}
+
+.sjs_query_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0 14px;
+}
+
+.sjs_query_date {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.sjs_query_date_main {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1b1b1b;
+}
+
+.sjs_query_date_week {
+  font-size: 14px;
+  color: var(--sjs-color-text-soft);
+}
+
+.sjs_query_student {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--sjs-color-text-strong);
+  cursor: pointer;
+}
+
+.sjs_query_checkbox {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--sjs-color-primary);
+}
+
+.sjs_query_submit {
+  height: 52px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border-radius: 10px;
+}
+
+.sjs_query_history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10.5px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_query_history_item,
+.sjs_query_history_clear {
+  font-size: 13px;
+  color: var(--sjs-color-text-light);
+}
+
+/* 真机里相邻两条历史之间是 31.5px，“清除历史”紧跟在末条之后（10.5px） */
+.sjs_query_history_cell + .sjs_query_history_cell:not(:last-child) {
+  margin-left: 21px;
+}
+
+/* --------------------------------------------------------------------------
+   3. 预约购票试点专区
+   -------------------------------------------------------------------------- */
+.sjs_book {
+  position: relative;
+  margin: 0 10px 10px;
+  padding: 0 12px 12px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sjs_book_art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 56px;
+  pointer-events: none;
+}
+
+.sjs_book_title {
+  position: relative;
+  padding: 12px 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.sjs_book_body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sjs_book_icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.sjs_book_text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sjs_book_head {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_book_desc {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4c4c4c;
+}
+
+.sjs_book_btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 15px;
+  font-size: 15px;
+  color: #ffffff;
+  background-color: #62a9f8;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: var(--sjs-radius-md);
+}
+
+.sjs_book_btn:active {
+  background-color: var(--sjs-color-primary-dark);
+}
+
+.sjs_book_btn_icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   4. 常用功能宫格（5 列 × 3 行，共 15 项）
+   -------------------------------------------------------------------------- */
+.sjs_services {
+  margin: 0 10px 10px;
+  padding: 4px 0 10px;
+  background-color: var(--sjs-color-card);
+  border-radius: 14px;
+}
+
+.sjs_services_grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 0;
+}
+
+.sjs_services_item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 8px;
+  transition: transform var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_services_item:active {
+  transform: scale(.94);
+}
+
+.sjs_services_icon {
+  width: 30px;
+  height: 30px;
+  color: var(--sjs-color-primary);
+}
+
+.sjs_services_icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sjs_services_name {
+  font-size: clamp(10.5px, 3.05vw, 13px);
+  line-height: 1.15;
+  color: var(--sjs-color-text-strong);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sjs_services_tag {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 2;
+  margin-left: 5px;
+}
+
+.sjs_services_placeholder {
+  height: 62px;
+  margin: 4px 6px;
+  border-radius: var(--sjs-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   5. 小屏适配
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .sjs_home_notice_title {
+    font-size: 17px;
+  }
+
+  .sjs_query_city {
+    font-size: 26px;
+  }
+
+  .sjs_query_date_main {
+    font-size: 22px;
+  }
+
+  .sjs_home_notice {
+    padding-right: 66px;
+  }
+
+  .sjs_home_notice_art {
+    width: 82px;
+    height: 98px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   粒子背景画布（2026-12-03 新增）
+   铺满顶部渐变区，pointer-events: none 保证不影响按钮点击
+   -------------------------------------------------------------------------- */
+.sjs_particle_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --------------------------------------------------------------------------
+   宫格项可点击（2026-12-03 新增）
+   li 负责占位，内部的 a / button 铺满整格，保证点击热区正常
+   -------------------------------------------------------------------------- */
+.sjs_services_link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sjs_services_item .sjs_services_tag {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   铁路资讯（2026-12-07 新增）
+   首页展示资讯摘要，点击进入 news-detail.html?id=xxx
+   -------------------------------------------------------------------------- */
+.sjs_news {
+  margin-top: 10px;
+  padding: 0 0 8px;
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_news_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 14px 8px;
+}
+
+.sjs_news_head_title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_news_more {
+  font-size: 11.5px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_news_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sjs_news_item {
+  border-top: 1px solid #f5f7f9;
+}
+
+.sjs_news_link {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  text-decoration: none;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_news_link:active {
+  background-color: #f7f9fb;
+}
+
+.sjs_news_thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: var(--sjs-radius-md);
+  background-color: #eef3f9;
+}
+
+.sjs_news_thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sjs_news_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sjs_news_item_title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--sjs-color-text);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sjs_news_item_meta {
+  font-size: 11px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_news_placeholder {
+  height: 72px;
+  margin: 8px 14px;
+  border-radius: var(--sjs-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   页面导航入口（2026-12-07 新增）
+   规则要求：新建页面后需在首页追加超链接入口
+   -------------------------------------------------------------------------- */
+.sjs_pages_nav {
+  margin-top: 10px;
+  padding: 14px 14px 16px;
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_pages_nav_title {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_pages_nav_list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sjs_pages_nav_link {
+  display: block;
+  padding: 9px 4px;
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--sjs-color-text-strong);
+  text-decoration: none;
+  background-color: #f5f8fb;
+  border-radius: 6px;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_pages_nav_link:active {
+  background-color: var(--sjs-color-primary-soft);
+}
