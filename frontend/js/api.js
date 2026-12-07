@@ -194,7 +194,7 @@ window.SjsApi = (function () {
 
     if (result.code !== 0) {
       console.error('[接口失败]', path, result.msg);
-      throw new Error(result.msg || result.message || '接口返回异常');
+      throw new Error(result.msg || '接口返回异常');
     }
 
     console.log('[接口响应]', path, result.data);
@@ -240,7 +240,7 @@ window.SjsApi = (function () {
     const result = await response.json();
 
     if (result.code !== 0) {
-      throw new Error(result.message || '操作失败');
+      throw new Error(result.msg || '操作失败');
     }
 
     return result.data;

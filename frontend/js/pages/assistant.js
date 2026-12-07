@@ -138,7 +138,7 @@
       var result = await response.json();
 
       if (result.code !== 0) {
-        throw new Error(result.message || '生成失败');
+        throw new Error(result.msg || '生成失败');
       }
 
       renderResult(result.data);
