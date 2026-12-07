@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="铁路12306 站内搜索 —— 高级网页设计I 课程项目">
+  <!-- 高级网页设计I · 申家硕 24001011009 · 计算机24010 · 创建 2026-12-07 · 修改 2026-12-07 -->
+  <title>搜索 - 铁路12306 | 24001011009 申家硕</title>
+  <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/search.css">
+</head>
+<body>
+  <div class="sjs_page sjs_page_no_tabbar">
+    <header class="sjs_header sjs_search_head">
+      <a class="sjs_header_back sjs_header_action_left" href="./index.html" aria-label="返回首页">
+        <svg class="sjs_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4.8 7.8 12 15 19.2"/>
+        </svg>
+      </a>
+      <form class="sjs_search_form" id="sjsSearchForm" role="search">
+        <div class="sjs_search_box">
+          <svg class="sjs_search_icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.6"/><path d="m15.8 15.8 4.4 4.4"/>
+          </svg>
+          <input class="sjs_search_input" id="sjsSearchInput" type="search"
+                 placeholder="搜索车次、站点或资讯" aria-label="搜索关键词"
+                 autocomplete="off">
+        </div>
+        <button class="sjs_search_btn" type="submit">搜索</button>
+      </form>
+    </header>
+
+    <main class="sjs_main sjs_search_main">
+      <!-- 类型筛选 -->
+      <nav class="sjs_search_types" id="sjsSearchTypes" role="tablist" hidden>
+        <button class="sjs_search_type is_active" type="button" role="tab"
+                aria-selected="true" data-type="all">全部</button>
+        <button class="sjs_search_type" type="button" role="tab"
+                aria-selected="false" data-type="train">车次</button>
+        <button class="sjs_search_type" type="button" role="tab"
+                aria-selected="false" data-type="news">资讯</button>
+      </nav>
+
+      <!-- 结果统计 -->
+      <p class="sjs_search_summary" id="sjsSearchSummary" hidden>
+        找到 <em id="sjsSearchTotal">0</em> 条结果
+      </p>
+
+      <!-- 车次结果 -->
+      <section class="sjs_search_block" id="sjsSearchTrainBlock" hidden
+               aria-labelledby="sjsSearchTrainTitle">
+        <h2 class="sjs_search_block_title" id="sjsSearchTrainTitle">车次</h2>
+        <ul class="sjs_search_list" id="sjsSearchTrains"></ul>
+      </section>
+
+      <!-- 资讯结果 -->
+      <section class="sjs_search_block" id="sjsSearchNewsBlock" hidden
+               aria-labelledby="sjsSearchNewsTitle">
+        <h2 class="sjs_search_block_title" id="sjsSearchNewsTitle">资讯</h2>
+        <ul class="sjs_search_list" id="sjsSearchNews"></ul>
+      </section>
+
+      <!-- 空 / 初始状态 -->
+      <div class="sjs_search_empty" id="sjsSearchEmpty">
+        <svg class="sjs_search_empty_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.6"/><path d="m15.8 15.8 4.4 4.4"/>
+        </svg>
+        <p class="sjs_search_empty_text" id="sjsSearchEmptyText">
+          输入车次号、站点名或资讯关键词开始搜索
+        </p>
+      </div>
+
+      <footer class="sjs_footer">
+        <p>高级网页设计I 课程项目 · 24001011009 申家硕</p>
+        <p>本页面为教学模仿作品，数据均为演示用虚构内容</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/pages/search.js"></script>
+</body>
+</html>

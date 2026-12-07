@@ -1,0 +1,229 @@
+/* ==========================================================================
+   pages/search.css —— 站内搜索页专属样式
+   项目：铁路12306 移动端网站模仿
+   作者：申家硕　学号：24001011009　班级：计算机24010
+   创建：2026-12-07　修改：2026-12-07
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 顶部搜索栏
+   -------------------------------------------------------------------------- */
+.sjs_search_head {
+  gap: 8px;
+}
+
+.sjs_search_form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.sjs_search_box {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  min-width: 0;
+  background-color: rgba(255, 255, 255, .92);
+  border-radius: var(--sjs-radius-full);
+}
+
+.sjs_search_icon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #9aa9ba;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sjs_search_input {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--sjs-color-text);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.sjs_search_input::placeholder {
+  color: #a9b6c5;
+}
+
+.sjs_search_btn {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--sjs-color-primary);
+  background-color: #ffffff;
+  border: 0;
+  border-radius: var(--sjs-radius-full);
+  cursor: pointer;
+  transition: opacity var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_search_btn:active {
+  opacity: .75;
+}
+
+/* --------------------------------------------------------------------------
+   2. 类型筛选
+   -------------------------------------------------------------------------- */
+.sjs_search_types {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_search_types[hidden] {
+  display: none;
+}
+
+.sjs_search_type {
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--sjs-color-text-soft);
+  background-color: var(--sjs-color-bg);
+  border: 0;
+  border-radius: var(--sjs-radius-full);
+  cursor: pointer;
+  transition: all var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_search_type.is_active {
+  color: #ffffff;
+  background-color: var(--sjs-color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. 结果统计
+   -------------------------------------------------------------------------- */
+.sjs_search_main {
+  padding-bottom: 10px;
+}
+
+.sjs_search_summary {
+  padding: 10px 14px 4px;
+  font-size: 12.5px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_search_summary[hidden] {
+  display: none;
+}
+
+.sjs_search_summary em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--sjs-color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. 结果列表
+   -------------------------------------------------------------------------- */
+.sjs_search_block {
+  margin-top: 10px;
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_search_block[hidden] {
+  display: none;
+}
+
+.sjs_search_block_title {
+  padding: 12px 14px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_search_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sjs_search_item {
+  border-top: 1px solid #f4f6f8;
+}
+
+.sjs_search_link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  text-decoration: none;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_search_link:active {
+  background-color: #f7f9fb;
+}
+
+.sjs_search_no {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_search_route {
+  font-size: 13.5px;
+  color: var(--sjs-color-text-strong);
+}
+
+.sjs_search_news_title {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sjs-color-text);
+}
+
+.sjs_search_meta {
+  font-size: 11.5px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_search_placeholder {
+  height: 58px;
+  margin: 8px 12px;
+  border-radius: var(--sjs-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   5. 空状态
+   -------------------------------------------------------------------------- */
+.sjs_search_empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 30px;
+}
+
+.sjs_search_empty[hidden] {
+  display: none;
+}
+
+.sjs_search_empty_icon {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: #cfd8e3;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.sjs_search_empty_text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--sjs-color-text-light);
+  text-align: center;
+}
