@@ -1127,4 +1127,4 @@ INSERT INTO `sjs_users` (`id`, `nickname`, `avatar`) VALUES
 
 | 时间 | 变更内容 |
 |---|---|
-| 2026-12-07 18:40 | 后端重构为 Node.js + Express；共 35 张表、3437 行测试数据，每表均不少于 8 条 |
+| 2026-12-07 18:40 | 后端重构为 Node.js + Express；共 35 张表、3439 行测试数据，每表均不少于 8 条 |

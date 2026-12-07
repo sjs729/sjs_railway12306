@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 =============================================================================
- build_cities.py —— 生成全国城市数据 data/cities.json
+ build_cities.py —— 生成全国城市数据 frontend/data/cities.json
  项目：铁路12306 移动端模仿
    作者：申家硕　学号：24001011009　班级：计算机24010
    创建：2026-10-12　修改：2026-12-03
@@ -33,7 +33,7 @@ from pypinyin import lazy_pinyin
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SOURCE = BASE_DIR / 'tools' / 'data' / 'divisions.json'
-OUTPUT = BASE_DIR / 'data' / 'cities.json'
+OUTPUT = BASE_DIR / 'frontend' / 'data' / 'cities.json'
 
 # ---------------------------------------------------------------------------
 # 1. 热门城市（选择器首屏展示）

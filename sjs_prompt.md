@@ -736,3 +736,24 @@ Gitee 进行项目版本管理一定注意要有提交多次的痕迹
   重构中修复的两个缺陷：
   · 验证码时间用 UTC 写入、本地时间读取，导致刚生成就判过期 → 统一改用本地时间工具；
   · Express 4 不捕获 async 异常导致进程崩溃 → 全部路由加 syncHandler 包装。
+
+---
+
+## 第 36 条 · 2026-12-07 22:20 —— 补齐重构后遗留的过时文档与失效脚本
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+除了报告视频和llm换可用key 其他的都要修
+```
+
+- **产出与修改**：重构为 frontend/backend 后，有 6 处遗留问题需要处理：
+  1. 根目录 4 份交付文档仍是 Python 版（8000 端口、message 字段、34 张表），
+     与当前 Node.js 后端矛盾；
+  2. `docs/` 下 5 份文档全部指向旧命令（run-web.sh、server/app.py、8123 端口）；
+  3. `tools/build_cities.py` 输出路径仍是 `data/`，该目录已移到 `frontend/data/`；
+  4. `tools/take_test_shots.py` 输出目录同样是旧结构；
+  5. `mine.html` 没有登录/退出入口，且用户名写死不判断登录态；
+  6. `24001011009-申家硕.sql` 只导出了 34 张表，缺 `sjs_passengers`。
+

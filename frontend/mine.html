@@ -34,13 +34,22 @@
       </div>
 
       <div class="sjs_mine_profile">
-        <img class="sjs_mine_avatar" id="sjsMineAvatar" src="./images/icons/avatar.svg"
-             alt="用户头像" width="64" height="64">
+        <a class="sjs_mine_avatar_link" id="sjsMineAvatarLink" href="./login.html"
+           aria-label="点击登录">
+          <img class="sjs_mine_avatar" id="sjsMineAvatar" src="./images/icons/avatar.svg"
+               alt="用户头像" width="64" height="64">
+        </a>
         <div class="sjs_mine_info">
-          <p class="sjs_mine_name" id="sjsMineName">申家硕</p>
-          <ul class="sjs_mine_badges" id="sjsMineBadges">
+          <p class="sjs_mine_name" id="sjsMineName">点击登录</p>
+          <p class="sjs_mine_login_hint" id="sjsMineLoginHint">
+            登录后可查询车票、管理订单与会员权益
+          </p>
+          <ul class="sjs_mine_badges" id="sjsMineBadges" hidden>
             <li class="sjs_skeleton sjs_mine_badge_placeholder"></li>
           </ul>
+          <button class="sjs_mine_logout" id="sjsMineLogout" type="button" hidden>
+            退出登录
+          </button>
         </div>
       </div>
     </header>

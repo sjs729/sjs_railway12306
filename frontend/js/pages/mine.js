@@ -107,12 +107,69 @@
     });
   }
 
+
+  /* ------------------------------------------------------------------
+     登录态：未登录显示「点击登录」，已登录显示昵称与退出按钮
+     ------------------------------------------------------------------ */
+
+  function renderLoginState() {
+    var loggedIn = api.isLoggedIn();
+    var saved = api.getSavedUser();
+
+    var link = ui.$('#sjsMineAvatarLink');
+    var name = ui.$('#sjsMineName');
+    var hint = ui.$('#sjsMineLoginHint');
+    var badges = ui.$('#sjsMineBadges');
+    var logout = ui.$('#sjsMineLogout');
+
+    if (loggedIn && saved) {
+      if (name) name.textContent = saved.nickname || saved.username || '已登录';
+      if (hint) {
+        hint.textContent = '账号 ' + (saved.username || '') +
+          (saved.role === 'admin' ? '　系统管理员' : '');
+      }
+      if (link) link.setAttribute('href', './settings.html');
+      if (link) link.setAttribute('aria-label', '进入个人设置');
+      if (badges) badges.hidden = false;
+      if (logout) logout.hidden = false;
+    } else {
+      if (name) name.textContent = '点击登录';
+      if (hint) hint.textContent = '登录后可查询车票、管理订单与会员权益';
+      if (link) link.setAttribute('href', './login.html?redirect=mine.html');
+      if (link) link.setAttribute('aria-label', '点击登录');
+      if (badges) badges.hidden = true;
+      if (logout) logout.hidden = true;
+    }
+
+    return loggedIn;
+  }
+
+  /** 退出登录 */
+  function initLogout() {
+    var button = ui.$('#sjsMineLogout');
+    if (!button) return;
+
+    button.addEventListener('click', async function () {
+      if (!window.confirm('确定退出登录吗？')) return;
+
+      await api.logout();
+      ui.toast('已退出登录');
+      window.setTimeout(function () {
+        window.location.reload();
+      }, 500);
+    });
+  }
+
   async function bootstrap() {
     var container = ui.$('#sjsMineGuides');
+    var loggedIn = renderLoginState();
 
     try {
       var data = await api.getUser();
-      renderProfile(data);
+
+      /* 未登录时保留「点击登录」的文案，不覆盖成接口里的演示昵称 */
+      if (loggedIn) renderProfile(data);
+
       renderShortcuts(data.shortcuts);
       renderBanner(data.banner);
       renderGuides(data.guides);
@@ -124,5 +181,6 @@
   }
 
   initDemoActions();
+  initLogout();
   bootstrap();
 })();

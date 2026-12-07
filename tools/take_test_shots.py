@@ -16,7 +16,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8009"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "screenshots", "report")
 os.makedirs(OUT, exist_ok=True)
 
