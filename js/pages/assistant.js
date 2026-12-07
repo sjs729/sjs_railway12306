@@ -5,8 +5,8 @@
    创建：2026-12-03　修改：2026-12-03
 
    调用链路：
-     本页 → http://127.0.0.1:8010/api/assistant（本地代理）
-           → 模型服务（密钥只在代理里，前端拿不到）
+     本页 → /api/assistant（同源，由 server/sjs_server.py 提供）
+           → 模型服务（密钥只在服务端，前端拿不到）
 
    本页实现的 JavaScript 效果：
    1. 打开页面先探测代理是否在线，并显示当前是「真实调用」还是「演示模式」
@@ -19,8 +19,12 @@
 
   var ui = window.SjsUI;
 
-  /* 代理地址。与页面不同端口，属于跨域，代理已开 CORS。 */
-  var PROXY_BASE = 'http://127.0.0.1:8010';
+  /*
+     大模型接口与页面同源（都由 server/sjs_server.py 在 8009 端口提供），
+     所以这里留空字符串，请求 /api/assistant 即可。
+     若将来要单独部署代理，把这里改成完整地址即可。
+  */
+  var PROXY_BASE = '';
 
   var form = ui.$('#sjsAiForm');
   var submitBtn = ui.$('#sjsAiSubmit');
@@ -47,7 +51,7 @@
 
   async function probeProxy() {
     try {
-      var response = await fetch(PROXY_BASE + '/api/health', { cache: 'no-store' });
+      var response = await fetch(PROXY_BASE + '/api/assistant/health', { cache: 'no-store' });
       if (!response.ok) throw new Error('代理未响应');
 
       var result = await response.json();

@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-sjs_rename.py —— 全局命名重构：sjs → sjs
-项目：铁路12306 移动端网站模仿 · 24001011009 申家硕
+sjs_rename.py —— 全局命名重构：shen 统一改为 sjs
+项目：铁路12306 移动端网站模仿
+ 作者：申家硕　学号：24001011009　班级：计算机24010
+创建：2026-10-23　修改：2026-12-07
 
-把遗留的 sjs 前缀统一改为 sjs 前缀，覆盖四种形态：
-  sjs_xxx     类名 / id          -> sjs_xxx
-  --sjs-xxx   CSS 自定义属性      -> --sjs-xxx
-  sjsXxx      驼峰 id / JS 变量   -> sjsXxx
-  SjsXxx      全局命名空间        -> SjsXxx
+把早期遗留的 shen 前缀统一改为 sjs 前缀，覆盖四种形态：
+  shen_xxx     类名 / id          -> sjs_xxx
+  --shen-xxx   CSS 自定义属性      -> --sjs-xxx
+  shenXxx      驼峰 id / JS 变量   -> sjsXxx
+  ShenXxx      全局命名空间        -> SjsXxx
 
 刻意排除：
   data/*.json      地名拼音含 sjs（神池 sjschi、嵊州 sjsgzhou 等），替换会破坏数据

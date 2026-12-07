@@ -3,8 +3,9 @@
 """
 =============================================================================
  app.py —— 铁路12306 项目接口服务
- 项目：铁路12306 移动端模仿
- 作者：24001011009 申家硕
+ 项目：铁路12306 移动端网站模仿
+ 作者：申家硕　学号：24001011009　班级：计算机24010
+ 创建：2026-10-14　修改：2026-12-07
 
  作用：把 MySQL 里的数据以 /api/* 形式提供给前端，返回结构与前端
        data/*.json 完全一致，因此前端切换数据源无需改动任何页面代码。
@@ -517,6 +518,83 @@ def api_news(_params):
     }
 
 
+
+def api_search(params):
+    """
+    前台统一搜索：同时检索车次与资讯。
+
+    参数：
+      kw    关键词，必填；支持车次号、站点名、资讯标题与摘要
+      type  可选，all（默认）/ train / news
+
+    返回：
+      { kw, type, total, trains: [...], news: [...] }
+
+    安全：关键词里的 LIKE 通配符（% _ ）会被转义，避免用户输入 % 把全表捞出。
+    """
+    raw_kw = (params.get('kw') or [''])[0].strip()
+    search_type = (params.get('type') or ['all'])[0].strip().lower()
+
+    if search_type not in ('all', 'train', 'news'):
+        search_type = 'all'
+
+    # 空关键词直接返回空结果，不查库
+    if not raw_kw:
+        return {'kw': '', 'type': search_type, 'total': 0,
+                'trains': [], 'news': []}
+
+    # 转义 LIKE 通配符
+    escaped = (raw_kw.replace('\\', '\\\\')
+                     .replace('%', '\\%')
+                     .replace('_', '\\_'))
+    like = '%' + escaped + '%'
+
+    trains = []
+    news = []
+
+    if search_type in ('all', 'train'):
+        rows = query(
+            'SELECT no, type, from_station, to_station, depart_time, '
+            'arrive_time, duration, travel_date FROM sjs_trains '
+            'WHERE no LIKE %s OR from_station LIKE %s OR to_station LIKE %s '
+            'OR type LIKE %s ORDER BY depart_time LIMIT 20',
+            (like, like, like, like))
+
+        trains = [{
+            'no': r['no'],
+            'type': r['type'],
+            'fromStation': r['from_station'],
+            'toStation': r['to_station'],
+            'departTime': r['depart_time'],
+            'arriveTime': r['arrive_time'],
+            'duration': r['duration'],
+            'travelDate': r['travel_date'],
+        } for r in rows]
+
+    if search_type in ('all', 'news'):
+        rows = query(
+            'SELECT id, title, summary, publish_date, source, cover '
+            'FROM sjs_news WHERE title LIKE %s OR summary LIKE %s '
+            'ORDER BY sort_order LIMIT 20', (like, like))
+
+        news = [{
+            'id': r['id'],
+            'title': r['title'],
+            'summary': r['summary'],
+            'date': r['publish_date'],
+            'source': r['source'],
+            'cover': r['cover'],
+        } for r in rows]
+
+    return {
+        'kw': raw_kw,
+        'type': search_type,
+        'total': len(trains) + len(news),
+        'trains': trains,
+        'news': news,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 路由
 # ---------------------------------------------------------------------------
@@ -534,6 +612,7 @@ ROUTES = [
     (re.compile(r'^/api/trains/([^/]+)$'),     lambda p, m: api_train_detail(p, m.group(1))),
     (re.compile(r'^/api/admin/stats$'),        lambda p, m: api_admin_stats(p)),
     (re.compile(r'^/api/news$'),               lambda p, m: api_news(p)),
+    (re.compile(r'^/api/search$'),             lambda p, m: api_search(p)),
 ]
 
 

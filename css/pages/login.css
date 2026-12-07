@@ -281,3 +281,13 @@
   color: #e04b4b;
   text-align: center;
 }
+
+/* 登录 / 注册页互相跳转的链接（2026-12-07 新增） */
+.sjs_login_switch {
+  color: var(--sjs-color-primary);
+  text-decoration: none;
+}
+
+.sjs_login_switch:active {
+  opacity: .7;
+}

@@ -12,10 +12,10 @@
 ## 一、项目简介
 
 本项目模仿铁路12306 手机客户端的视觉与信息结构，覆盖首页、车票查询、车次详情、
-订单、个人中心、后台管理、行程助手等 **15 个页面**，并实现 **30 项 JavaScript 交互效果**。
+订单、个人中心、后台管理、行程助手等 **17 个页面**，并实现 **32 项 JavaScript 交互效果**。
 
-- 页面数量：15 页（含一级 / 二级 / 三级页面、后台管理页与行程助手页）
-- 数据接口：12 个（`/api/home`、`/api/trains` 等），统一使用 `fetch` 访问
+- 页面数量：17 页（含一级 / 二级 / 三级页面、登录页、注册页、后台管理页、搜索页与行程助手页）
+- 数据接口：31 个（`/api/home`、`/api/trains`、`/api/search` 等），统一使用 `fetch` 访问
 - JavaScript 效果：24 项，均有明确的使用意义
 - 第三方依赖：**无**
 
@@ -32,7 +32,7 @@
 
 ```bash
 ./run-web.sh
-# 然后在浏览器访问 http://127.0.0.1:8123/index.html
+# 然后在浏览器访问 http://127.0.0.1:8009/index.html
 ```
 
 首次运行会自动创建 Python 虚拟环境 `venv/` 并安装依赖，**之后直接启动，不用再管环境**。
@@ -103,11 +103,11 @@ macOS 会保护「桌面 / 文稿 / 下载」三个文件夹，终端默认没�
 
 **③ 报 `Address already in use`**
 
-端口被占用了，多半是服务已经在跑。先打开 `http://127.0.0.1:8123/index.html`
+端口被占用了，多半是服务已经在跑。先打开 `http://127.0.0.1:8009/index.html`
 看看能不能访问；打不开就先停掉旧进程再重启：
 
 ```bash
-lsof -ti:8123 | xargs kill      # 停页面服务
+lsof -ti:8009 | xargs kill      # 停页面服务
 lsof -ti:8000 | xargs kill      # 停接口服务
 ```
 
@@ -208,7 +208,9 @@ railway12306/
 ├── order-detail.html       订单详情 ················· 三级页面
 ├── settings.html           个人设置 ················· 二级页面
 ├── admin.html              后台管理 ················· 后台页面
-├── login.html              登录 / 注册 ·············· 自选
+├── login.html              登录 ····················· 自选
+├── register.html           注册 ····················· 自选
+├── search.html             站内搜索 ················· 自选
 ├── news-detail.html        公告资讯详情 ············· 三级页面
 ├── assistant.html          行程助手（LLM）··········· 自选
 ├── icon-nav.html           底部导航图标复刻比对页 ··· 开发辅助
@@ -216,6 +218,11 @@ railway12306/
 ├── agents.md               项目规则（命名 / 目录 / 代码风格约定）
 ├── sjs_prompt.md           提示词记录（只追加，不覆盖）
 ├── README.md               本文件
+│
+├── 24001011009-申家硕-prompt.md      提示词记录（32 条）
+├── 24001011009-申家硕-interface.md   接口文档（31 个接口，含请求响应示例）
+├── 24001011009-申家硕-database.md    数据库文档（34 张表，可据此重建）
+├── 24001011009-申家硕.sql            数据库导出文件
 │
 ├── run-web.sh              一键启动页面服务（macOS / Linux）
 ├── run-api.sh              一键启动接口服务（macOS / Linux）
@@ -261,10 +268,11 @@ railway12306/
 │   ├── schema.sql          34 张表的建表脚本
 │   ├── init_db.py          建库建表 + 灌入演示数据
 │   ├── app.py              /api/* 接口服务（Python + MySQL）
+│   ├── sjs_server.py       统一服务：静态页面 + 大模型接口（单端口 8009）
 │   ├── sjs_auth.py         密码加盐哈希、令牌、图形验证码
 │   ├── sjs_api_auth.py     注册 / 登录 / 注销 / 鉴权校验
 │   ├── sjs_admin.py        后台三实体增删改查 + 仪表盘统计
-│   ├── sjs_llm_proxy.py    大模型行程助手代理（密钥不进前端）
+│   ├── sjs_llm_proxy.py    大模型代理（独立进程版，可选）
 │   ├── check_database.sql  数据库查看脚本（10 组现成查询）
 │   └── demo-database.sql   演示脚本（现场改数据 → 刷新看变化 → 还原）
 │
@@ -375,7 +383,7 @@ railway12306/
 > 🔒 标记的接口需要携带 `Authorization: Bearer <token>`，未登录返回 `401`，
 > 前端接口层统一拦截并跳转登录页。
 
-### 5.2 大模型接口（本地代理 `server/sjs_llm_proxy.py`，端口 8010）
+### 5.2 大模型接口（`server/sjs_server.py` 提供，端口 8009，与页面同源）
 
 | 接口 | 方法 | 说明 |
 |---|---|---|
@@ -527,7 +535,7 @@ railway12306/
 ### 5. 大模型能力（行程助手）
 
 - 页面：`assistant.html`
-- 代理：`server/sjs_llm_proxy.py`（端口 8010）
+- 服务：`server/sjs_server.py`（端口 8009，与页面同一个进程）
 - 模型：`DeepSeek-V4.1-Flash`
 - 密钥：只放服务端（环境变量 `SJS_LLM_KEY` 或 `server/.sjs_llm_key`），**不进前端**
 - 未配置密钥时返回明确标注的「演示模式」内容，页面可正常演示
@@ -564,11 +572,8 @@ start-web.bat
 set DB_PASSWORD=你的MySQL密码
 .venv-win\Scripts\python.exe server\app.py
 
-:: 2. 启动页面服务（8123）
-.venv-win\Scripts\python.exe tools\serve.py
-
-:: 3. 可选：启动大模型代理（8010）
-.venv-win\Scripts\python.exe server\sjs_llm_proxy.py
+:: 2. 启动页面 + 大模型统一服务（8009，含后台与行程助手）
+.venv-win\Scripts\python.exe server\sjs_server.py
 ```
 
 数据库初始化（首次或需重置时）：

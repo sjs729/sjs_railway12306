@@ -44,7 +44,8 @@ window.SjsApi = (function () {
     { pattern: /^\/api\/orders\/[^/]+$/, file: 'order-detail' },
     { pattern: /^\/api\/user$/,          file: 'user' },
     { pattern: /^\/api\/admin\/stats$/,  file: 'admin-stats' },
-    { pattern: /^\/api\/news$/,          file: 'news' }
+    { pattern: /^\/api\/news$/,          file: 'news' },
+    { pattern: /^\/api\/search$/,        file: 'search' }
   ];
 
   /**
@@ -311,6 +312,15 @@ window.SjsApi = (function () {
     return request('/api/news');
   }
 
+  /**
+   * 站内搜索：同时检索车次与资讯
+   * @param {string} kw 关键词
+   * @param {string} [type] all / train / news
+   */
+  function search(kw, type) {
+    return request('/api/search', { kw: kw, type: type || 'all' });
+  }
+
   /* ---------------- 账号接口 ---------------- */
 
   /** 取图形验证码 */
@@ -393,6 +403,7 @@ window.SjsApi = (function () {
     getUser: getUser,
     getAdminStats: getAdminStats,
     getNews: getNews,
+    search: search,
 
     getCaptcha: getCaptcha,
     register: register,

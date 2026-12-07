@@ -17,7 +17,7 @@ cd "/Users/mac/Desktop/高级网页设计/项目铁路12306/railway12306"
 ./run-web.sh
 ```
 
-看到 `页面服务启动中 → http://127.0.0.1:8123/index.html` 即成功。
+看到 `页面服务启动中 → http://127.0.0.1:8009/index.html` 即成功。
 
 **□ 0-2　开终端 2 · 接口服务**（新开的终端也要先 cd）
 
@@ -31,13 +31,13 @@ cd "/Users/mac/Desktop/高级网页设计/项目铁路12306/railway12306"
 **□ 0-3　确认两个服务都通**（终端 2 里敲）
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8123/index.html   # 应为 200
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8009/index.html   # 应为 200
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/api/health   # 应为 200
 ```
 
 ⚠️ 报 `502` 或 `Connection refused` = 服务没起来。**别硬上**，先看第 9 节把旧进程清掉再重开。
 
-**□ 0-4　浏览器标签 1**：打开 `http://127.0.0.1:8123/index.html`
+**□ 0-4　浏览器标签 1**：打开 `http://127.0.0.1:8009/index.html`
 按 `⌥⌘I` 打开开发者工具 → `Console`，**让这行日志留在屏幕上**：
 
 ```
@@ -191,7 +191,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/api/health   # �
 ### 方法 B：一条命令清掉两个端口
 
 ```bash
-lsof -ti:8123,8000 | xargs kill
+lsof -ti:8009,8000 | xargs kill
 ```
 
 说明：`lsof -ti:端口` 是「找出占用这个端口的进程号」，`| xargs kill` 是把找出来的进程号交给 kill 结束掉。两个端口写一起，一条命令搞定。
@@ -199,15 +199,15 @@ lsof -ti:8123,8000 | xargs kill
 ### 方法 C：只关某一个
 
 ```bash
-lsof -ti:8123 | xargs kill    # 只关页面服务
+lsof -ti:8009 | xargs kill    # 只关页面服务
 lsof -ti:8000 | xargs kill    # 只关接口服务
 ```
 
 ### 验证真的关干净了
 
 ```bash
-lsof -ti:8123,8000            # 没有任何输出 = 两个端口都空了
-curl -s --max-time 2 http://127.0.0.1:8123/index.html || echo "已关闭"
+lsof -ti:8009,8000            # 没有任何输出 = 两个端口都空了
+curl -s --max-time 2 http://127.0.0.1:8009/index.html || echo "已关闭"
 curl -s --max-time 2 http://127.0.0.1:8000/api/health || echo "已关闭"
 ```
 
@@ -226,7 +226,7 @@ curl -s --max-time 2 http://127.0.0.1:8000/api/health || echo "已关闭"
 | 接口服务起不来 | 刷新页面，页面照常显示 | 「正好演示一下**降级机制**——后端没起来，页面自动读本地数据，功能完全一致。」 |
 | MySQL 连不上 | 终端敲 `brew services start mysql` | 「数据库服务重启一下，稍等。」 |
 | 样式不对 | 按 `⌘⇧R` 强制刷新 | 「强刷一下缓存。」 |
-| 端口被占用 | `lsof -ti:8123 \| xargs kill` 后重开 | （不用解释，做完继续） |
+| 端口被占用 | `lsof -ti:8009 \| xargs kill` 后重开 | （不用解释，做完继续） |
 | 线上链接打不开 | 切回本地地址 | 「线上环境网络问题，我用本地演示。」 |
 | 老师让现场改代码 | 改 `css/base.css` 里 `:root` 的 `--sjs-color-primary`，`⌘R` | 「我把主色改一下……全站跟着变，这是 CSS 变量的好处。」 |
 | 忘词了 | 停一秒，看一眼当前页面 | 「我接着说一下这个页面的数据是怎么来的。」（用这句重新起头） |

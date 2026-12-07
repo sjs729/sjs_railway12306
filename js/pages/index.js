@@ -119,7 +119,61 @@
       if (dateWeek) dateWeek.textContent = describeDate(date);
     }
 
-    renderHistory(data.history || []);
+    ensureHistory(data.history);
+    renderHistory(readHistory() || []);
+  }
+
+  /* ------------------------------------------------------------------
+     历史搜索记录：持久化到 localStorage
+     ------------------------------------------------------------------ */
+
+  var HISTORY_KEY = 'sjs_query_history';
+  var HISTORY_MAX = 5;
+
+  /** 读取本地保存的历史记录；未初始化过则返回 null（区别于「用户清空后的空数组」） */
+  function readHistory() {
+    try {
+      var raw = window.localStorage.getItem(HISTORY_KEY);
+      if (raw === null) return null;
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /** 把历史记录写回本地存储 */
+  function saveHistory(list) {
+    try {
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+    } catch (error) {
+      /* 隐私模式写入失败时忽略，页面仍可正常使用 */
+    }
+  }
+
+  /**
+   * 首次进入时用接口返回的记录做初始化。
+   * 只要本地已经有过记录（哪怕是空数组），就以本地为准，
+   * 否则用户清除后再刷新又会看到接口里的演示数据。
+   */
+  function ensureHistory(seedList) {
+    if (readHistory() !== null) return;
+
+    var seed = (seedList || []).slice(0, HISTORY_MAX);
+    saveHistory(seed);
+  }
+
+  /** 把一次查询的线路记入历史：去重后置顶，超出上限截断 */
+  function pushHistory(route) {
+    if (!route || route.indexOf('--') < 0) return;
+
+    var current = readHistory() || [];
+    var rest = current.filter(function (item) {
+      return item !== route;
+    });
+
+    rest.unshift(route);
+    saveHistory(rest.slice(0, HISTORY_MAX));
   }
 
   /** 历史记录列表 */
@@ -201,6 +255,45 @@
   }
 
   /* ------------------------------------------------------------------
+     铁路资讯
+     ------------------------------------------------------------------ */
+
+  /**
+   * 渲染首页资讯列表。
+   * 数据来自 /api/news，点击进入 news-detail.html?id=xxx，
+   * 这样资讯详情页就有了真实入口，不再是孤岛页面。
+   */
+  function renderNews(list) {
+    var box = ui.$('#sjsHomeNews');
+    if (!box) return;
+
+    if (!list || !list.length) {
+      box.innerHTML = '';
+      return;
+    }
+
+    box.innerHTML = list.slice(0, 6).map(function (item) {
+      return '<li class="sjs_news_item">' +
+               '<a class="sjs_news_link" href="./news-detail.html?id=' +
+                 encodeURIComponent(item.id) + '">' +
+                 '<span class="sjs_news_thumb">' +
+                   '<img src="' + ui.escapeHtml(item.cover) + '" alt="" ' +
+                     'width="72" height="52" loading="lazy">' +
+                 '</span>' +
+                 '<span class="sjs_news_text">' +
+                   '<span class="sjs_news_item_title">' +
+                     ui.escapeHtml(item.title) + '</span>' +
+                   '<span class="sjs_news_item_meta">' +
+                     ui.escapeHtml(item.date) + '　' +
+                     ui.escapeHtml(item.source) +
+                   '</span>' +
+                 '</span>' +
+               '</a>' +
+             '</li>';
+    }).join('');
+  }
+
+  /* ------------------------------------------------------------------
      交互
      ------------------------------------------------------------------ */
 
@@ -274,7 +367,9 @@
     box.addEventListener('click', function (event) {
       var clearBtn = event.target.closest('#sjsHistoryClear');
       if (clearBtn) {
-        box.innerHTML = '';
+        /* 先落盘再清视图，否则刷新后接口数据又会把它填回来 */
+        saveHistory([]);
+        renderHistory([]);
         ui.toast('已清除搜索历史');
         return;
       }
@@ -289,6 +384,54 @@
       to.value = parts[1];
       ui.toast('已填入 ' + parts[0] + ' → ' + parts[1]);
     });
+  }
+
+  /**
+   * 效果：提交查询时把当前线路记入历史
+   * 表单本身是 GET 提交到 tickets.html，这里只负责写入记录，
+   * 不阻止默认行为，页面会正常跳转。
+   */
+  function initRecordHistory() {
+    var form = ui.$('#sjsQueryForm');
+    var from = ui.$('#sjsQueryFrom');
+    var to = ui.$('#sjsQueryTo');
+    if (!form || !from || !to) return;
+
+    form.addEventListener('submit', function () {
+      var fromValue = from.value.trim();
+      var toValue = to.value.trim();
+      if (!fromValue || !toValue) return;
+
+      pushHistory(fromValue + '--' + toValue);
+    });
+  }
+
+  /**
+   * 顶部搜索框：回车后跳转搜索页。
+   * 搜索本身在 search.html 里通过 /api/search 发起，
+   * 这里只负责把关键词带过去。
+   */
+  function initHomeSearch() {
+    var input = ui.$('#sjsHomeSearch');
+    if (!input) return;
+
+    function go() {
+      var kw = input.value.trim();
+      if (!kw) {
+        ui.toast('请输入要搜索的内容');
+        return;
+      }
+      window.location.href = './search.html?kw=' + encodeURIComponent(kw);
+    }
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        go();
+      }
+    });
+
+    input.addEventListener('search', go);
   }
 
   /** 顶部工具按钮：演示反馈 */
@@ -387,6 +530,14 @@
       renderBook(data.book);
       renderServices(data.services);
 
+      /* 资讯单独取，失败不影响首页主体 */
+      try {
+        var news = await api.getNews();
+        renderNews(news.list);
+      } catch (newsError) {
+        renderNews([]);
+      }
+
       locatedCity = data.city || '';
       window.SjsCityPicker.preload();
       initHistory();
@@ -403,5 +554,7 @@
   initTools();
   initCitySelect();
   initStationSelect();
+  initRecordHistory();
+  initHomeSearch();
   bootstrap();
 })();

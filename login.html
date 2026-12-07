@@ -34,14 +34,6 @@
     </header>
 
     <main class="sjs_main sjs_login_main">
-      <!-- 登录 / 注册 切换 -->
-      <div class="sjs_login_tabs" role="tablist">
-        <button class="sjs_login_tab is_active" type="button" role="tab"
-                aria-selected="true" data-mode="login">登录</button>
-        <button class="sjs_login_tab" type="button" role="tab"
-                aria-selected="false" data-mode="register">注册</button>
-      </div>
-
       <form class="sjs_login_form" id="sjsLoginForm" novalidate>
         <!-- 用户名 -->
         <div class="sjs_login_field" id="sjsFieldUser">
@@ -51,16 +43,6 @@
                    maxlength="20" placeholder="3-20 个字符" autocomplete="username">
           </div>
           <p class="sjs_login_error" id="sjsUserError"></p>
-        </div>
-
-        <!-- 昵称（仅注册时显示） -->
-        <div class="sjs_login_field is_hidden" id="sjsFieldNick">
-          <label class="sjs_login_label" for="sjsLoginNick">昵称</label>
-          <div class="sjs_login_control">
-            <input class="sjs_login_input" id="sjsLoginNick" name="nickname" type="text"
-                   maxlength="16" placeholder="不填则与用户名相同">
-          </div>
-          <p class="sjs_login_error" id="sjsNickError"></p>
         </div>
 
         <!-- 密码 -->
@@ -112,6 +94,10 @@
                 id="sjsLoginSubmit" type="submit">登录</button>
 
         <p class="sjs_login_tip" id="sjsLoginTip">演示账号：sjsadmin / admin123456</p>
+
+        <p class="sjs_login_tip">
+          还没有账号？<a class="sjs_login_switch" href="./register.html">立即注册</a>
+        </p>
       </form>
     </main>
 

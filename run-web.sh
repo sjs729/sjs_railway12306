@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-#  run-web.sh —— 启动页面服务（静态资源，端口 8123）
+#  run-web.sh —— 启动页面服务（静态资源，端口 8009）
 #  项目：铁路12306 移动端模仿 · 高级网页设计I · 24001011009 申家硕
 #
 #  用法：在项目根目录执行
@@ -42,19 +42,19 @@ if [ ! -x "venv/bin/python" ]; then
 fi
 
 # ---------- 检查端口是否已被占用 ----------
-if lsof -ti:8123 >/dev/null 2>&1; then
-  echo "⚠️  8123 端口已被占用——页面服务可能已经在运行了。"
+if lsof -ti:8009 >/dev/null 2>&1; then
+  echo "⚠️  8009 端口已被占用——页面服务可能已经在运行了。"
   echo ""
-  echo "   先直接打开看看：http://127.0.0.1:8123/index.html"
+  echo "   先直接打开看看：http://127.0.0.1:8009/index.html"
   echo "   如果能打开，就不用重复启动（一个终端跑一个就够）。"
   echo "   如果打不开，先停掉旧进程再重试："
   echo ""
-  echo "      lsof -ti:8123 | xargs kill"
+  echo "      lsof -ti:8009 | xargs kill"
   echo ""
   exit 1
 fi
 
-echo "页面服务启动中 → http://127.0.0.1:8123/index.html"
+echo "页面服务启动中 → http://127.0.0.1:8009/index.html"
 echo "（按 Control + C 停止）"
 echo ""
 

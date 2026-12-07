@@ -154,8 +154,15 @@ window.SjsCityPicker = (function () {
     var list = cityData.list;
 
     hotNode.hidden = false;
-    ui.$('.sjs_cp_hot_grid', root).innerHTML =
-      cityData.hot.map(function (name) { return cityButton(name, ''); }).join('');
+
+    /* 热门城市的容器是 build() 里那个 <ul class="sjs_cp_grid">，
+       必须查 .sjs_cp_grid 而不是 .sjs_cp_hot_grid */
+    var hotGrid = ui.$('.sjs_cp_grid', hotNode);
+    if (hotGrid) {
+      hotGrid.innerHTML = cityData.hot
+        .map(function (name) { return cityButton(name, ''); })
+        .join('');
+    }
 
     var groups = {};
     list.forEach(function (item) {
@@ -164,6 +171,8 @@ window.SjsCityPicker = (function () {
     });
 
     var letters = Object.keys(groups).sort();
+
+    if (!groupsNode) return;
 
     groupsNode.innerHTML = letters.map(function (letter) {
       return '<section class="sjs_cp_group" data-letter="' + letter + '">' +
@@ -174,12 +183,14 @@ window.SjsCityPicker = (function () {
              '</section>';
     }).join('');
 
-    indexBar.innerHTML = letters.map(function (letter) {
-      return '<li><button class="sjs_cp_index_item" type="button" data-letter="' +
-             letter + '">' + letter + '</button></li>';
-    }).join('');
+    if (indexBar) {
+      indexBar.innerHTML = letters.map(function (letter) {
+        return '<li><button class="sjs_cp_index_item" type="button" data-letter="' +
+               letter + '">' + letter + '</button></li>';
+      }).join('');
+      indexBar.hidden = false;
+    }
 
-    indexBar.hidden = false;
     body.scrollTop = 0;
     setActiveLetter(letters[0]);
   }
@@ -199,9 +210,10 @@ window.SjsCityPicker = (function () {
     var shown = matched.slice(0, MAX_RESULT);
     var rest = matched.length - shown.length;
 
-    hotNode.hidden = true;
-    indexBar.hidden = true;
-    emptyNode.hidden = matched.length > 0;
+    if (hotNode) hotNode.hidden = true;
+    if (indexBar) indexBar.hidden = true;
+    if (emptyNode) emptyNode.hidden = matched.length > 0;
+    if (!groupsNode) return;
 
     groupsNode.innerHTML = shown.length
       ? '<section class="sjs_cp_group">' +
@@ -350,14 +362,31 @@ window.SjsCityPicker = (function () {
 
     var data = await preload();
 
-    if (!data) {
-      groupsNode.innerHTML =
-        '<p class="sjs_cp_empty">站点数据加载失败，请确认接口服务或本地数据文件可用</p>';
+    if (!data || !data.list || !data.list.length) {
+      if (groupsNode) {
+        groupsNode.innerHTML =
+          '<p class="sjs_cp_empty">站点数据加载失败，请确认接口服务或本地数据文件可用</p>';
+      }
+      var countFail = ui.$('.sjs_cp_count', root);
+      if (countFail) countFail.textContent = '加载失败';
       return;
     }
 
-    ui.$('.sjs_cp_count', root).textContent = '共 ' + data.total + ' 个站点';
-    render('');
+    var countNode = ui.$('.sjs_cp_count', root);
+    if (countNode) countNode.textContent = '共 ' + data.total + ' 个站点';
+
+    try {
+      render('');
+    } catch (error) {
+      /* 渲染出错时给出明确提示，而不是让用户一直等「加载中」 */
+      if (groupsNode) {
+        groupsNode.innerHTML =
+          '<p class="sjs_cp_empty">站点渲染出错：' + ui.escapeHtml(error.message) + '</p>';
+      }
+      if (window.console && window.console.error) {
+        window.console.error('[城市选择器] 渲染失败：', error);
+      }
+    }
   }
 
   function close() {

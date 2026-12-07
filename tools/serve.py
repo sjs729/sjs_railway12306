@@ -13,7 +13,7 @@
    本脚本对所有响应加上 no-store，改完立刻生效。
 
  运行：
-   python tools/serve.py            # 默认 127.0.0.1:8123
+   python tools/serve.py            # 默认 127.0.0.1:8009
    PORT=8080 python tools/serve.py
 =============================================================================
 """
@@ -26,7 +26,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 HOST = os.environ.get('HOST', '127.0.0.1')
-PORT = int(os.environ.get('PORT', '8123'))
+PORT = int(os.environ.get('PORT', '8009'))
 
 # 补充常见静态资源的 MIME 类型，避免 .json/.svg 被当成 octet-stream
 SimpleHTTPRequestHandler.extensions_map.update({

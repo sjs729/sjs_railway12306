@@ -60,7 +60,7 @@ docs: 补充 README 与接口文档
 cd "/Users/mac/Desktop/高级网页设计/项目铁路12306/railway12306"
 
 # 终端 1：页面服务
-./run-web.sh                     # → http://127.0.0.1:8123/index.html
+./run-web.sh                     # → http://127.0.0.1:8009/index.html
 
 # 终端 2：接口服务（读 MySQL）—— 新开的终端也要先 cd 到上面这个目录
 ./run-api.sh                     # → http://127.0.0.1:8000/api/health
@@ -70,7 +70,7 @@ cd "/Users/mac/Desktop/高级网页设计/项目铁路12306/railway12306"
 
 | # | 打开什么 | 用途 |
 |---|---|---|
-| 1 | 浏览器标签：`http://127.0.0.1:8123/index.html` | 主演示窗口 |
+| 1 | 浏览器标签：`http://127.0.0.1:8009/index.html` | 主演示窗口 |
 | 2 | 浏览器标签：线上发布地址 | 第一幕展示 |
 | 3 | MySQL Workbench，已连上 railway12306 | 第三幕展示数据库 |
 | 4 | Workbench 里打开 `server/demo-database.sql` | 第三幕现场改数据 |
@@ -137,7 +137,7 @@ cd "/Users/mac/Desktop/高级网页设计/项目铁路12306/railway12306"
 |---|---|
 | 终端 1 | `./run-web.sh`（页面服务） |
 | 终端 2 | `./run-api.sh`（接口服务，读 MySQL） |
-| 浏览器 | `http://127.0.0.1:8123/index.html`，按 `⌥⌘I` 打开控制台放在旁边 |
+| 浏览器 | `http://127.0.0.1:8009/index.html`，按 `⌥⌘I` 打开控制台放在旁边 |
 | MySQL Workbench | `File → Open SQL Script…` 打开 **`server/demo-database.sql`** |
 
 > **这一段不要背概念，直接「改数据库 → 刷新页面 → 页面跟着变」。**
@@ -319,7 +319,7 @@ Workbench 里把光标放在脚本「第 0 步」那两条 SELECT 上，按 `⌘
 | 接口服务起不来 | 页面**照常能用**（自动降级读 JSON）。直接说：「这里正好演示一下降级机制」 |
 | MySQL 没启动 | `brew services start mysql`，或 `mysqld_safe --datadir=/opt/homebrew/var/mysql &` |
 | 页面样式没更新 | 用的是 `tools/serve.py`（带 `no-store`），不会缓存。如果还不对，`⌘ + Shift + R` 强刷 |
-| 端口被占用 | `lsof -ti:8123 \| xargs kill` / `lsof -ti:8000 \| xargs kill` |
+| 端口被占用 | `lsof -ti:8009 \| xargs kill` / `lsof -ti:8000 \| xargs kill` |
 | 网络不通打不开线上链接 | 提前把首页截图存一份放桌面兜底 |
 | 老师要求现场改代码 | 开 VS Code，改 `css/base.css` 的 `:root` 主色，刷新即可看到全站变色——**这是 CSS 变量的好处，能当亮点说** |
 

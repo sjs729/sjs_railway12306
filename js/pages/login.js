@@ -19,15 +19,11 @@
 
   var USER_RE = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/;
 
-  /* 当前模式：login / register */
-  var mode = 'login';
-
   /* 当前验证码编号 */
   var captchaId = '';
 
   var form = ui.$('#sjsLoginForm');
   var userInput = ui.$('#sjsLoginUser');
-  var nickInput = ui.$('#sjsLoginNick');
   var passInput = ui.$('#sjsLoginPass');
   var capInput = ui.$('#sjsLoginCap');
   var agree = ui.$('#sjsLoginAgree');
@@ -50,40 +46,6 @@
 
   function showFormError(message) {
     if (formError) formError.textContent = message || '';
-  }
-
-  /* ---------------- 模式切换 ---------------- */
-
-  function setMode(next) {
-    mode = next;
-
-    ui.$$('.sjs_login_tab').forEach(function (tab) {
-      var active = tab.getAttribute('data-mode') === next;
-      tab.classList.toggle('is_active', active);
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-
-    var nickField = ui.$('#sjsFieldNick');
-    if (nickField) nickField.classList.toggle('is_hidden', next !== 'register');
-
-    if (submitBtn) submitBtn.textContent = next === 'register' ? '注册' : '登录';
-
-    var tip = ui.$('#sjsLoginTip');
-    if (tip) {
-      tip.textContent = next === 'register'
-        ? '注册成功后请用新账号登录'
-        : '演示账号：sjsadmin / admin123456';
-    }
-
-    if (passInput) {
-      passInput.setAttribute('autocomplete',
-        next === 'register' ? 'new-password' : 'current-password');
-    }
-
-    showFormError('');
-    clearError('#sjsFieldUser', '#sjsUserError');
-    clearError('#sjsFieldPass', '#sjsPassError');
-    clearError('#sjsFieldCap', '#sjsCapError');
   }
 
   /* ---------------- 验证码 ---------------- */
@@ -187,34 +149,22 @@
       captcha: capInput.value.trim()
     };
 
-    if (mode === 'register') {
-      payload.nickname = (nickInput && nickInput.value.trim()) || payload.username;
-    }
-
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = mode === 'register' ? '注册中…' : '登录中…';
+      submitBtn.textContent = '登录中…';
     }
 
     try {
-      if (mode === 'register') {
-        await api.register(payload);
-        ui.toast('注册成功，请登录');
-        setMode('login');
-        if (passInput) passInput.value = '';
-        await refreshCaptcha();
-      } else {
-        await api.login(payload);
+      await api.login(payload);
 
-        var params = new URLSearchParams(window.location.search);
-        var redirect = params.get('redirect');
-        var target = redirect ? './' + redirect : './mine.html';
+      var params = new URLSearchParams(window.location.search);
+      var redirect = params.get('redirect');
+      var target = redirect ? './' + redirect : './mine.html';
 
-        ui.toast('登录成功');
-        window.setTimeout(function () {
-          window.location.href = target;
-        }, 400);
-      }
+      ui.toast('登录成功');
+      window.setTimeout(function () {
+        window.location.href = target;
+      }, 400);
     } catch (error) {
       showFormError(error.message);
       /* 验证码是一次性的，失败后必须换一张 */
@@ -222,21 +172,12 @@
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = mode === 'register' ? '注册' : '登录';
+        submitBtn.textContent = '登录';
       }
     }
   }
 
   /* ---------------- 交互绑定 ---------------- */
-
-  function initTabs() {
-    ui.$$('.sjs_login_tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        if (tab.classList.contains('is_active')) return;
-        setMode(tab.getAttribute('data-mode'));
-      });
-    });
-  }
 
   function initInputs() {
     if (userInput) {
@@ -291,7 +232,6 @@
 
   /* ---------------- 启动 ---------------- */
 
-  initTabs();
   initInputs();
   initCaptcha();
   if (form) form.addEventListener('submit', onSubmit);

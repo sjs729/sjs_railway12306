@@ -602,3 +602,99 @@
 .sjs_services_item .sjs_services_tag {
   pointer-events: none;
 }
+
+/* --------------------------------------------------------------------------
+   铁路资讯（2026-12-07 新增）
+   首页展示资讯摘要，点击进入 news-detail.html?id=xxx
+   -------------------------------------------------------------------------- */
+.sjs_news {
+  margin-top: 10px;
+  padding: 0 0 8px;
+  background-color: var(--sjs-color-card);
+}
+
+.sjs_news_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 14px 8px;
+}
+
+.sjs_news_head_title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sjs-color-text);
+}
+
+.sjs_news_more {
+  font-size: 11.5px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_news_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sjs_news_item {
+  border-top: 1px solid #f5f7f9;
+}
+
+.sjs_news_link {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  text-decoration: none;
+  transition: background-color var(--sjs-duration) var(--sjs-ease);
+}
+
+.sjs_news_link:active {
+  background-color: #f7f9fb;
+}
+
+.sjs_news_thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: var(--sjs-radius-md);
+  background-color: #eef3f9;
+}
+
+.sjs_news_thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sjs_news_text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sjs_news_item_title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--sjs-color-text);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sjs_news_item_meta {
+  font-size: 11px;
+  color: var(--sjs-color-text-light);
+}
+
+.sjs_news_placeholder {
+  height: 72px;
+  margin: 8px 14px;
+  border-radius: var(--sjs-radius-md);
+}

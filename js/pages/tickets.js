@@ -31,8 +31,29 @@
     sort: 'none',
     onlyHighSpeed: false,
     onlySlow: false,
-    onlyAvailable: false
+    onlyAvailable: false,
+    /* 首页查询卡带过来的出发站 / 到达站；未带参数时留空，走接口兜底 */
+    from: '',
+    to: ''
   };
+
+  /* ---------------- 读取首页带来的查询条件 ---------------- */
+
+  /**
+   * 从地址栏读取首页表单提交的 from / to / date。
+   * 首页表单以 method="get" 提交到本页，这里解析 query string 即可。
+   */
+  function readQueryParams() {
+    var params = new URLSearchParams(window.location.search);
+
+    var from = (params.get('from') || '').trim();
+    var to = (params.get('to') || '').trim();
+    var date = (params.get('date') || '').trim();
+
+    if (from) state.from = from;
+    if (to) state.to = to;
+    if (date && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) state.date = date;
+  }
 
   /* ---------------- 工具 ---------------- */
 
@@ -165,11 +186,13 @@
                  right +
 
                  '<span class="sjs_tk_st">' +
-                   stationTag(item.fromTag) + ui.escapeHtml(item.fromStation) +
+                   stationTag(item.fromTag) +
+                   ui.escapeHtml(state.from || item.fromStation) +
                  '</span>' +
                  '<span class="sjs_tk_dur">' + ui.escapeHtml(item.duration) + '</span>' +
                  '<span class="sjs_tk_st">' +
-                   stationTag(item.toTag) + ui.escapeHtml(item.toStation) +
+                   stationTag(item.toTag) +
+                   ui.escapeHtml(state.to || item.toStation) +
                  '</span>' +
                '</div>' +
 
@@ -246,7 +269,9 @@
 
   function renderList(data) {
     allTrains = data.list || [];
-    renderTitle(data.from || '郑州东', data.to || '上海');
+    /* 优先用首页带来的地名，没有才用接口返回值 */
+    renderTitle(state.from || data.from || '郑州东',
+                state.to || data.to || '上海');
 
     /* 接口返回的 total 是用真实数据的条数，这里沿用接口口径 */
     paint();
@@ -366,6 +391,17 @@
     var box = ui.$('#sjsTkStations');
     if (!box) return;
 
+    /* 把首页带来的地名同步到快捷标签，避免「标题是北京、标签还是郑州东」 */
+    var buttons = ui.$$('button', box);
+    if (state.from && buttons[0]) {
+      buttons[0].setAttribute('data-city', state.from);
+      buttons[0].textContent = state.from;
+    }
+    if (state.to && buttons[1]) {
+      buttons[1].setAttribute('data-city', state.to);
+      buttons[1].textContent = state.to;
+    }
+
     box.addEventListener('click', function (event) {
       var btn = event.target.closest('button');
       if (!btn) return;
@@ -385,6 +421,7 @@
   /* ---------------- 启动 ---------------- */
 
   state.date = toISO(new Date());
+  readQueryParams();
   renderDateBar();
   initDateBar();
   initModes();
