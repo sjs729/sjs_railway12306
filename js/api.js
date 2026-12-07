@@ -45,7 +45,8 @@ window.SjsApi = (function () {
     { pattern: /^\/api\/user$/,          file: 'user' },
     { pattern: /^\/api\/admin\/stats$/,  file: 'admin-stats' },
     { pattern: /^\/api\/news$/,          file: 'news' },
-    { pattern: /^\/api\/search$/,        file: 'search' }
+    { pattern: /^\/api\/search$/,        file: 'search' },
+    { pattern: /^\/api\/passengers$/,    file: 'passengers' }
   ];
 
   /**
@@ -321,6 +322,19 @@ window.SjsApi = (function () {
     return request('/api/search', { kw: kw, type: type || 'all' });
   }
 
+  /** 常用乘车人列表（确认订单页的「选择乘车人」） */
+  function getPassengers() {
+    return request('/api/passengers');
+  }
+
+  /**
+   * 提交订单
+   * @param {{trainNo:string,travelDate:string,seatName:string,passengers:string[]}} payload
+   */
+  function createOrder(payload) {
+    return mutate('POST', '/api/orders/create', payload);
+  }
+
   /* ---------------- 账号接口 ---------------- */
 
   /** 取图形验证码 */
@@ -404,6 +418,8 @@ window.SjsApi = (function () {
     getAdminStats: getAdminStats,
     getNews: getNews,
     search: search,
+    getPassengers: getPassengers,
+    createOrder: createOrder,
 
     getCaptcha: getCaptcha,
     register: register,

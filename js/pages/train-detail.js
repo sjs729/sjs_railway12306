@@ -114,8 +114,11 @@
     sync(box.querySelector('.sjs_td_seat_radio:checked'));
   }
 
-  /** 立即预订 */
-  function initBook() {
+  /**
+   * 立即预订：跳转确认订单页，并把车次号、日期、席别带过去。
+   * 席别参数只是用来预选的，确认订单页仍会按车次重新拉取席别与余票。
+   */
+  function initBook(trainInfo) {
     var button = ui.$('#sjsTdBook');
     if (!button) return;
 
@@ -125,7 +128,13 @@
         ui.toast('当前车次所选席别无票，请更换席别');
         return;
       }
-      ui.toast('已选择 ' + input.getAttribute('data-name') + '，提交订单功能为演示占位');
+
+      var params = new URLSearchParams();
+      params.set('no', trainInfo.no || 'K558');
+      if (trainInfo.date) params.set('date', trainInfo.date);
+      params.set('seat', input.getAttribute('data-name'));
+
+      window.location.href = './booking.html?' + params.toString();
     });
   }
 
@@ -143,7 +152,7 @@
       renderStops(data.stops);
 
       initSeatPicker();
-      initBook();
+      initBook({ no: data.no, date: data.date });
     } catch (error) {
       ui.renderError(box, error.message);
       ui.toast(error.message);

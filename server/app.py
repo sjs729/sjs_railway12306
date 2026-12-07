@@ -595,6 +595,116 @@ def api_search(params):
     }
 
 
+
+def api_passengers(_params):
+    """常用乘车人列表：确认订单页的「选择乘车人」数据源"""
+    rows = query('SELECT id, name, id_type, id_no, phone, ticket_type '
+                 'FROM sjs_passengers ORDER BY sort_order, id')
+
+    return {
+        'total': len(rows),
+        'list': [{
+            'id': r['id'],
+            'name': r['name'],
+            'idType': r['id_type'],
+            'idNo': r['id_no'],
+            'phone': r['phone'] or '',
+            'ticketType': r['ticket_type'],
+        } for r in rows],
+    }
+
+
+def api_create_order(params, payload):
+    """
+    提交订单。
+
+    流程：
+      1. 校验车次号、日期、席别、乘车人
+      2. 按席别查价（从 sjs_train_seats 取真实票价，不信任前端传值）
+      3. 写入 sjs_orders，再逐条写入 sjs_order_passengers
+      4. 返回新订单号，前端跳转订单详情页
+    """
+    train_no = (payload.get('trainNo') or '').strip()
+    travel_date = (payload.get('travelDate') or '').strip()
+    seat_name = (payload.get('seatName') or '').strip()
+    names = payload.get('passengers') or []
+
+    if not train_no:
+        raise ValueError('缺少车次号')
+    if not travel_date:
+        raise ValueError('缺少乘车日期')
+    if not seat_name:
+        raise ValueError('请选择席别')
+    if not names:
+        raise ValueError('请选择乘车人')
+
+    train = query_one('SELECT * FROM sjs_trains WHERE no = %s', (train_no,))
+    if not train:
+        raise ValueError('车次 %s 不存在' % train_no)
+
+    seat = query_one(
+        'SELECT * FROM sjs_train_seats WHERE train_no = %s AND seat_name = %s',
+        (train_no, seat_name))
+    if not seat:
+        raise ValueError('该车次没有「%s」这一席别' % seat_name)
+    if seat['remain'] <= 0:
+        raise ValueError('「%s」已无余票' % seat_name)
+
+    price = seat['price']
+    amount = float(price) * len(names)
+
+    # 生成订单号：E + 年月日时分秒
+    order_id = 'E' + datetime.now().strftime('%Y%m%d%H%M%S')
+
+    # 星期文案
+    weekday = '周' + '一二三四五六日'[
+        datetime.strptime(travel_date, '%Y-%m-%d').weekday()]
+
+    conn = pymysql.connect(**DB_CONFIG)
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                'INSERT INTO sjs_orders (id, status, status_text, train_no, '
+                'train_type, travel_date, weekday, from_station, to_station, '
+                'depart_time, arrive_time, duration, passenger, seat_name, '
+                'seat_no, amount, status_tip, created_at) '
+                'VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, '
+                '%s, %s, %s, %s, %s, %s)',
+                (order_id, 'unpaid', '待支付', train_no, train['type'],
+                 travel_date, weekday, train['from_station'], train['to_station'],
+                 train['depart_time'], train['arrive_time'], train['duration'],
+                 names[0], seat_name, '待分配', amount,
+                 '请在 30 分钟内完成支付', datetime.now()))
+
+            for index, name in enumerate(names):
+                cur.execute(
+                    'INSERT INTO sjs_order_passengers (order_id, name, id_type, '
+                    'id_no, ticket_type, seat_name, seat_no, price) '
+                    'VALUES (%s, %s, %s, %s, %s, %s, %s, %s)',
+                    (order_id, name, '中国居民身份证', '待补充', '成人票',
+                     seat_name, '待分配', price))
+
+            # 余票减一（按乘车人数）
+            cur.execute(
+                'UPDATE sjs_train_seats SET remain = remain - %s '
+                'WHERE train_no = %s AND seat_name = %s',
+                (len(names), train_no, seat_name))
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+    return {
+        'id': order_id,
+        'trainNo': train_no,
+        'seatName': seat_name,
+        'passengers': names,
+        'amount': amount,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 路由
 # ---------------------------------------------------------------------------
@@ -613,6 +723,7 @@ ROUTES = [
     (re.compile(r'^/api/admin/stats$'),        lambda p, m: api_admin_stats(p)),
     (re.compile(r'^/api/news$'),               lambda p, m: api_news(p)),
     (re.compile(r'^/api/search$'),             lambda p, m: api_search(p)),
+    (re.compile(r'^/api/passengers$'),         lambda p, m: api_passengers(p)),
 ]
 
 
@@ -677,8 +788,13 @@ def _profile(conn, params, match, payload, account):
     return sjs_api_auth.api_profile(conn, account)
 
 
+def _create_order(conn, params, match, payload, account):
+    return api_create_order(params, payload)
+
+
 AUTH_ROUTES = [
     ('GET',    re.compile(r'^/api/profile$'),            _profile),
+    ('POST',   re.compile(r'^/api/orders/create$'),     _create_order),
     ('GET',    re.compile(r'^/api/admin/dashboard$'),    _dashboard),
 
     ('GET',    re.compile(r'^/api/admin/trains$'),       _train_list),

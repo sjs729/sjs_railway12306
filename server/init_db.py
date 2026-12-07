@@ -358,6 +358,19 @@ def seed_admin(conn, admin):
                   t['sold'], t['capacity']) for t in trains], '后台车次管理')
 
 
+def seed_passengers(conn):
+    """常用乘车人：确认订单页选择乘车人的数据源"""
+    rows = [
+        ('申家硕', '中国居民身份证', '2102**********0037', '138****6271', '成人票'),
+        ('李晓雨', '中国居民身份证', '2102**********2145', '139****8830', '成人票'),
+        ('申国强', '中国居民身份证', '2102**********5516', '137****4412', '成人票'),
+        ('王梓涵', '中国居民身份证', '2102**********0082', '150****3325', '儿童票'),
+    ]
+    insert_many(conn, 'sjs_passengers',
+                ['name', 'id_type', 'id_no', 'phone', 'ticket_type'],
+                rows, '常用乘车人')
+
+
 def seed_accounts(conn):
     """
     建立演示账号。
@@ -431,6 +444,7 @@ def main():
         seed_admin(conn, load_json('admin-stats'))
         seed_news(conn, load_json('news'))
         seed_accounts(conn)
+        seed_passengers(conn)
 
         with conn.cursor() as cur:
             cur.execute('SET FOREIGN_KEY_CHECKS = 1')

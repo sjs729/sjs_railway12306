@@ -39,7 +39,7 @@ DROP TABLE IF EXISTS sjs_news_paragraphs, sjs_news, sjs_admin_trains, sjs_admin_
                      sjs_home_book, sjs_order_businesses,
                      sjs_service_featured, sjs_member_activity, sjs_admin_profile,
                      sjs_query_history, sjs_notices, sjs_cities,
-                     sjs_captchas, sjs_tokens, sjs_accounts;
+                     sjs_captchas, sjs_tokens, sjs_accounts, sjs_passengers;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -430,3 +430,18 @@ CREATE TABLE sjs_captchas (
   created_at DATETIME NOT NULL,
   used       TINYINT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='图形验证码';
+
+
+-- -----------------------------------------------------------------------------
+-- 十一、常用乘车人（确认订单页的「选择乘车人」数据源）
+-- -----------------------------------------------------------------------------
+
+CREATE TABLE sjs_passengers (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  name        VARCHAR(32) NOT NULL COMMENT '姓名',
+  id_type     VARCHAR(32) NOT NULL DEFAULT '中国居民身份证',
+  id_no       VARCHAR(32) NOT NULL COMMENT '证件号，中间位已脱敏',
+  phone       VARCHAR(16) DEFAULT NULL,
+  ticket_type VARCHAR(16) NOT NULL DEFAULT '成人票',
+  sort_order  INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='常用乘车人';
