@@ -53,4 +53,28 @@ function parse(value) {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-module.exports = { now, format, today, parse };
+/**
+ * 把 TIME 字段截成 HH:MM
+ * MySQL 的 TIME 在 dateStrings 模式下返回 "00:18:00"，页面上只该显示 "00:18"。
+ */
+function hhmm(value) {
+  if (value === null || value === undefined) return '';
+
+  const text = String(value).trim();
+
+  /* 已经是 HH:MM 就直接返回 */
+  const short = text.match(/^(\d{1,2}):(\d{2})$/);
+  if (short) {
+    return String(short[1]).padStart(2, '0') + ':' + short[2];
+  }
+
+  /* HH:MM:SS 截掉秒 */
+  const full = text.match(/^(\d{1,2}):(\d{2}):\d{2}/);
+  if (full) {
+    return String(full[1]).padStart(2, '0') + ':' + full[2];
+  }
+
+  return text;
+}
+
+module.exports = { now, format, today, parse, hhmm };

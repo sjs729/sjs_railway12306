@@ -56,8 +56,8 @@ function trainRow(row) {
     type: row.type,
     fromStation: row.from_station,
     toStation: row.to_station,
-    departTime: row.depart_time,
-    arriveTime: row.arrive_time,
+    departTime: dt.hhmm(row.depart_time),
+    arriveTime: dt.hhmm(row.arrive_time),
     duration: row.duration,
     travelDate: row.travel_date
   };

@@ -7,6 +7,7 @@
 const model = require('../models/sjs_train.model');
 const content = require('../models/sjs_content.model');
 const { ok } = require('../utils/response');
+const { hhmm } = require('../utils/datetime');
 
 /* 订单可执行操作由状态决定，属于业务规则而非数据，写在服务端 */
 const ORDER_ACTIONS = {
@@ -52,8 +53,8 @@ async function getTrains(req, res) {
       toStation: row.to_station,
       fromTag: row.from_tag || '',
       toTag: row.to_tag || '',
-      departTime: row.depart_time,
-      arriveTime: row.arrive_time,
+      departTime: hhmm(row.depart_time),
+      arriveTime: hhmm(row.arrive_time),
       duration: row.duration,
       seats: trainSeats
         .filter((s) => s.seat_code)
@@ -95,8 +96,8 @@ async function getTrainDetail(req, res) {
     type: row.type,
     fromStation: row.from_station,
     toStation: row.to_station,
-    departTime: row.depart_time,
-    arriveTime: row.arrive_time,
+    departTime: hhmm(row.depart_time),
+    arriveTime: hhmm(row.arrive_time),
     duration: row.duration,
     date: row.travel_date,
     mileage: row.mileage,
@@ -144,8 +145,8 @@ async function getOrders(req, res) {
       weekday: row.weekday,
       fromStation: row.from_station,
       toStation: row.to_station,
-      departTime: row.depart_time,
-      arriveTime: row.arrive_time,
+      departTime: hhmm(row.depart_time),
+      arriveTime: hhmm(row.arrive_time),
       seatName: row.seat_name,
       seatNo: row.seat_no,
       passenger: row.passenger,
@@ -180,8 +181,8 @@ async function getOrderDetail(req, res) {
     weekday: row.weekday,
     fromStation: row.from_station,
     toStation: row.to_station,
-    departTime: row.depart_time,
-    arriveTime: row.arrive_time,
+    departTime: hhmm(row.depart_time),
+    arriveTime: hhmm(row.arrive_time),
     duration: row.duration,
     passengers: passengers.map((p) => ({
       name: p.name,
