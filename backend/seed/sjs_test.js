@@ -59,8 +59,7 @@ async function main() {
   /* 1. 公开接口 */
   console.log('\n[1] 公开接口');
   for (const url of ['/api/health', '/api/home', '/api/cities', '/api/trains',
-    '/api/orders', '/api/member', '/api/user', '/api/news',
-    '/api/admin/stats', '/api/passengers']) {
+    '/api/member', '/api/user', '/api/news', '/api/search?kw=G']) {
     const { status, body } = await call('GET', url);
     check(url, status === 200 && body.code === 0, `status=${status}`);
   }
@@ -74,7 +73,11 @@ async function main() {
     ['DELETE', '/api/admin/trains/K558'],
     ['GET', '/api/admin/dashboard'],
     ['GET', '/api/profile'],
-    ['POST', '/api/orders/create']
+    ['POST', '/api/orders/create'],
+    ['GET', '/api/orders'],
+    ['GET', '/api/orders/E20261008001'],
+    ['GET', '/api/admin/stats'],
+    ['GET', '/api/passengers']
   ];
   for (const [method, url] of protectedRoutes) {
     const { status } = await call(method, url, method === 'GET' ? undefined : {});

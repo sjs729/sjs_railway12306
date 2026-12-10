@@ -757,3 +757,49 @@ Gitee 进行项目版本管理一定注意要有提交多次的痕迹
   5. `mine.html` 没有登录/退出入口，且用户名写死不判断登录态；
   6. `24001011009-申家硕.sql` 只导出了 34 张表，缺 `sjs_passengers`。
 
+
+---
+
+## 第 24 条 · 2026-12-10 13:30 —— start.bat 找不到 Node.js
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+[ERROR] Node.js not found. Please install Node.js 18+ —— 这是什么情况
+```
+
+- **产出与修改**：本项目已重构为 frontend/ + backend/（Node.js + Express + MVC），
+  但本机从未安装 Node.js，`where node` 无结果，`backend/node/node.exe` 也不存在，
+  所以 start.bat 两处探测都落空。
+  处理：把 DSH 内置的 node.exe（v24.21.0）拷贝到 `backend/node/node.exe`，
+  正好落在 start.bat 首选路径上，双击即可启动。
+  验证：`node backend/app.js` 启动成功，`/api/health` 返回 source=mysql，
+  页面 200，端到端测试 41 项全部通过。
+
+---
+
+## 第 25 条 · 2026-12-10 14:25 —— 未登录也能看订单（鉴权缺失）
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+为什么现在没有登录的情况下为什么还能看到订单
+```
+
+- **问题定位**：`backend/routes/sjs_train.routes.js` 里 4 个接口未挂 `requireAuth`：
+  `GET /api/orders`、`GET /api/orders/:id`、`GET /api/passengers`、`GET /api/admin/stats`。
+  后台路由（admin/*）已正确挂了 requireAuth，实测返回 401，说明中间件本身没问题，
+  是这几个前台路由漏写了。
+- **产出与修改**：给这 4 个接口挂上 `requireAuth`；
+  订单归属再做一层校验，避免 A 用户拿到 B 用户的订单；
+  前端在 401 时统一跳登录页并带上 redirect。
+
+- **补充修复（14:40）**：
+  1. `backend/routes/sjs_train.routes.js` 给 4 个接口挂 `requireAuth`；
+  2. `backend/seed/sjs_test.js` 把 3 个接口从「公开接口」用例移入「未登录拦截」用例，
+     断言数由 41 增至 43；
+  3. `backend/sjs_interface.md` 与 `24001011009-申家硕-interface.md` 的鉴权列同步改为「是」。
+  验证：未登录访问 4 个接口全部 401；登录后全部 200；注销后重新 401。
+  测试通过 43 项，失败 0 项。

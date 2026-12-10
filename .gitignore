@@ -41,3 +41,6 @@ __pycache__/
 # pnpm 本地存储
 .pnpm-home/
 *.log
+
+# 本地 Node.js 运行时（体积大，不入库；换机器请自行安装 Node 或放入 backend/node/）
+backend/node/

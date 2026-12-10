@@ -64,10 +64,10 @@
 |---|---|---|---|---|
 | `/api/trains` | GET | — | 车次列表 | 否 |
 | `/api/trains/:no` | GET | 路径参数 `no` | 车次详情（席别 + 经停站） | 否 |
-| `/api/orders` | GET | — | 订单列表 | 否 |
-| `/api/orders/:id` | GET | 路径参数 `id` | 订单详情 | 否 |
-| `/api/admin/stats` | GET | — | 后台统计概览 | 否 |
-| `/api/passengers` | GET | — | 常用乘车人列表 | 否 |
+| `/api/orders` | GET | — | 订单列表 | **是** |
+| `/api/orders/:id` | GET | 路径参数 `id` | 订单详情 | **是** |
+| `/api/admin/stats` | GET | — | 后台统计概览 | **是** |
+| `/api/passengers` | GET | — | 常用乘车人列表 | **是** |
 | `/api/search` | GET | `kw`、`type` | 站内搜索（车次 + 资讯） | 否 |
 
 ### 2.3 账号与鉴权（6 个）
