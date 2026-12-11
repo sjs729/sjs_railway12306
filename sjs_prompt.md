@@ -828,3 +828,25 @@ Gitee 进行项目版本管理一定注意要有提交多次的痕迹
   里所有 `departTime` / `arriveTime` 映射统一改用该函数。
   验证：车次列表、车次详情、订单列表、订单详情、后台车次管理四处
   接口返回的时间全部为 `HH:MM`；端到端测试 43 项仍全部通过。
+
+---
+
+## 第 27 条 · 2026-12-11 17:35 —— 订单页状态标签左右不对称
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词**：
+
+```
+你不感觉火车订单下面这一行图标不对称吗
+```
+
+- **问题定位**：`.sjs_order_tab` 是 `<button>` 元素，浏览器对 button 的默认宽度
+  是 `width: auto`（收缩到内容宽度），不是撑满父容器。父容器是
+  `grid-template-columns: repeat(5, 1fr)`，每个单元格宽约 78px，
+  但按钮实际只有内容宽度（约 65px），又因为没写 `justify-content`，
+  按钮贴在单元格左侧，表现为整体偏左、右侧空出一块、间距看着不匀。
+- **参照对比**：机票页 `.sjs_fl_tab` 与首页 `.sjs_query_tab` 都写了 `flex: 1`，
+  所以没有这个问题 —— 只有订单页漏了。
+- **产出与修改**：给 `.sjs_order_tab` 补 `width: 100%`，
+  并补上 `justify-content: center`、`padding: 0`、`background: none`、`border: 0`，
+  一并把 button 的默认样式重置干净。
