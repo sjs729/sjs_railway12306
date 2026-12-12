@@ -171,6 +171,14 @@
     var box = ui.$('#sjsQueryHistory');
     if (!box) return;
 
+    /* 去重：同一线路只保留第一次出现，避免数据源重复时渲染出两行相同记录 */
+    var seen = {};
+    list = (list || []).filter(function (item) {
+      if (seen[item]) return false;
+      seen[item] = true;
+      return true;
+    });
+
     if (!list.length) {
       box.innerHTML = '';
       return;

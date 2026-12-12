@@ -158,13 +158,6 @@
         "name": "出行保险",
         "icon": "insurance",
         "link": "./service.html"
-      },
-      {
-        "id": "assistant",
-        "name": "AI 行程助手",
-        "icon": "chat",
-        "tag": "AI",
-        "link": "./assistant.html"
       }
     ]
   }

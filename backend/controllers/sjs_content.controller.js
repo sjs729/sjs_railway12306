@@ -65,7 +65,8 @@ async function getHome(req, res) {
       to: hq ? hq.default_to : '',
       /* 库里存的是建库当天的演示值，可能已过期；统一返回今天 */
       date: new Date().toISOString().slice(0, 10),
-      history: history.map((h) => h.route)
+      /* 去重：库里演示数据存在重复行，接口层先收敛，避免前端出现两行相同记录 */
+      history: [...new Set(history.map((h) => h.route))]
     },
     book: {
       title: book ? book.title : '',

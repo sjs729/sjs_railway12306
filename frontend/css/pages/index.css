@@ -158,9 +158,16 @@
 .sjs_home_notice_sub {
   position: relative;
   z-index: 2;
+  display: inline-block;
+  max-width: 100%;
   margin-top: 8px;
-  padding: 6px 12px;
-  font-size: 12.5px;
+  padding: 5px 10px;
+  /* 真机是一行完整显示：字号与内边距收窄，让整句放得下 */
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: clip;
+  font-size: 11.5px;
+  line-height: 1.3;
   color: #ffffff;
   background-color: rgba(255, 255, 255, .24);
   border-radius: var(--sjs-radius-full);
@@ -366,12 +373,27 @@
 
 .sjs_query_history {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10.5px;
+  /* 真机是 4 项均分整行：3 条历史 + 清除历史，左右不贴边 */
+  justify-content: space-between;
+  gap: 0;
   margin-top: 10px;
   font-size: 13px;
   color: var(--sjs-color-text-light);
+}
+
+.sjs_query_history_cell {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.sjs_query_history_cell:first-child {
+  text-align: left;
+}
+
+.sjs_query_history_cell:last-child {
+  text-align: right;
 }
 
 .sjs_query_history_item,
@@ -734,4 +756,34 @@
 
 .sjs_pages_nav_link:active {
   background-color: var(--sjs-color-primary-soft);
+}
+
+
+/* --------------------------------------------------------------------------
+   页面索引（2026-12-11 新增）
+   课程要求首页提供其余页面入口，但真机首页没有该区块，
+   所以做成一行极简文字链接，放在页脚上方，不干扰首屏还原度。
+   -------------------------------------------------------------------------- */
+.sjs_page_index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 6px;
+  padding: 14px 16px 4px;
+}
+
+.sjs_page_index_link {
+  font-size: 11.5px;
+  color: var(--sjs-color-text-light);
+  text-decoration: none;
+}
+
+.sjs_page_index_link:active {
+  color: var(--sjs-color-primary);
+}
+
+.sjs_page_index_sep {
+  font-size: 11px;
+  color: #dddddd;
 }

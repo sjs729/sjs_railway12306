@@ -124,14 +124,13 @@
 
     if (loggedIn && saved) {
       if (name) name.textContent = saved.nickname || saved.username || '已登录';
-      if (hint) {
-        hint.textContent = '账号 ' + (saved.username || '') +
-          (saved.role === 'admin' ? '　系统管理员' : '');
-      }
+      /* 真机头部只有昵称与两个核验徽章，不显示账号与角色，也不显示退出按钮 */
+      if (hint) hint.hidden = true;
+      if (logout) logout.hidden = true;
       if (link) link.setAttribute('href', './settings.html');
       if (link) link.setAttribute('aria-label', '进入个人设置');
       if (badges) badges.hidden = false;
-      if (logout) logout.hidden = false;
+      if (logout) logout.hidden = true;
     } else {
       if (name) name.textContent = '点击登录';
       if (hint) hint.textContent = '登录后可查询车票、管理订单与会员权益';
