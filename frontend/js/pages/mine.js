@@ -85,10 +85,17 @@
     if (desc && banner.desc) desc.textContent = banner.desc;
   }
 
-  /** 顶部工具与占位入口的演示反馈 */
+  /** 顶部工具与占位入口 */
   function initDemoActions() {
+    /* 设置页是真实存在的，直接跳转；消息中心暂无页面，保留演示提示 */
+    var setting = ui.$('#sjsMineSetting');
+    if (setting) {
+      setting.addEventListener('click', function () {
+        window.location.href = './settings.html';
+      });
+    }
+
     var bindings = [
-      ['#sjsMineSetting', '个人设置：演示页面，暂未接入'],
       ['#sjsMineMessage', '消息中心：演示页面，暂未接入']
     ];
 

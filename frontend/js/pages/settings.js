@@ -6,6 +6,7 @@
   'use strict';
 
   var ui = window.SjsUI;
+  var api = window.SjsApi;
 
   /** 效果 1：模拟异步计算缓存大小 */
   function calcCacheSize() {
@@ -60,9 +61,30 @@
 
     var logout = ui.$('#sjsSetLogout');
     if (logout) {
-      logout.addEventListener('click', function () {
-        ui.toast('退出登录：演示页面，暂未接入');
+      logout.addEventListener('click', async function () {
+        if (!window.confirm('确定退出登录吗？')) return;
+
+        logout.disabled = true;
+        logout.textContent = '退出中…';
+
+        try {
+          /* 内部会 POST /api/logout 作废服务端 token，并清掉本地登录态 */
+          await api.logout();
+          ui.toast('已退出登录');
+          window.setTimeout(function () {
+            window.location.href = './index.html';
+          }, 600);
+        } catch (error) {
+          ui.toast(error.message || '退出失败');
+          logout.disabled = false;
+          logout.textContent = '退出登录';
+        }
       });
+    }
+
+    /* 未登录时把这个按钮藏掉，避免出现「没登录还能退出」的怪状态 */
+    if (logout && !api.isLoggedIn()) {
+      logout.hidden = true;
     }
   }
 
